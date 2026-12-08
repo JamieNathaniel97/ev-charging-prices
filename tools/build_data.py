@@ -1,0 +1,264 @@
+"""Fetch every usable feed, normalise to the app schema, and write data/build/.
+
+Output
+  data/build/manifest.json          feeds, counts, tile index, generation time
+  data/build/tiles/<lat>_<lon>.json  sites in each 1x1 degree tile (lat/lon = floor)
+  data/build/tariffs/<feed>.json     {tariff_id: profile} (see ocpi_tariff.py)
+  data/build/cards.json              copy of data/network_cards.json (fallback prices)
+
+Site record (short keys keep the files small):
+  i  id "feed:location_id"     f  feed id         n  name          a  address, city
+  pc postcode                  la/lo  lat, lon    op operator      pk parking type
+  c  connector groups: [{s: standard, kw, n: count, t: tariff id or null, ta: [alt tariff ids], bad: n faulty}]
+
+Feeds that fail keep their previous output (last good data) and are marked stale in the manifest.
+Only feeds with public_ok = true are written (the repo is public).
+
+Usage: python tools/build_data.py [feed_id ...]
+"""
+from __future__ import annotations
+
+import datetime as dt
+import json
+import math
+import os
+import shutil
+import sys
+import time
+import tomllib
+from collections import defaultdict
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from ocpi_tariff import headline_p_kwh, profile  # noqa: E402
+from probe_feeds import http_get, items_of, next_link, num, with_params  # noqa: E402
+
+ROOT = Path(__file__).resolve().parent.parent
+OUT = ROOT / "data" / "build"
+CACHE = ROOT / "data" / "build" / "_feeds"  # per-feed normalised output, merged into tiles
+REGISTRY = ROOT / "feeds" / "registry.toml"
+PAUSE = 0.6
+MAX_PAGES = 400
+
+STANDARDS = {  # OCPI connector standard -> app label
+    "IEC_62196_T2": "Type 2", "IEC_62196_T2_COMBO": "CCS", "CHADEMO": "CHAdeMO",
+    "DOMESTIC_G": "3-pin", "IEC_62196_T1": "Type 1", "IEC_62196_T1_COMBO": "CCS1", "TESLA_S": "Tesla",
+}
+GOOD = {"AVAILABLE", "CHARGING", "RESERVED", "BLOCKED", "WORKING"}
+BAD = {"OUTOFORDER", "INOPERATIVE", "FAULTED"}
+
+
+def in_gb(lat: float, lon: float) -> bool:
+    if not (49.8 <= lat <= 60.95 and -8.7 <= lon <= 1.9):
+        return False
+    if 54.0 <= lat <= 55.3 and lon < -5.43:  # Northern Ireland (out of scope)
+        return False
+    if 54.04 <= lat <= 54.42 and -4.85 <= lon <= -4.3:  # Isle of Man
+        return False
+    return True
+
+
+def connector_kw(con: dict) -> float | None:
+    p = num(con.get("max_electric_power"))
+    if p:
+        return round(p / 1000, 1)
+    v, i = num(con.get("max_voltage")), num(con.get("max_amperage"))
+    if v and i:
+        three = con.get("power_type") == "AC_3_PHASE"
+        return round(v * i * ((3 if v < 300 else 1.732) if three else 1) / 1000, 1)
+    return None
+
+
+# ----------------------------------------------------------------------------- fetching
+
+def http_get_retry(url: str, feed: dict) -> dict:
+    """GET with backoff for rate limiting (403/429) and server errors."""
+    res = {}
+    for wait in (0, 15, 45, 90):
+        if wait:
+            print(f"[{res.get('status')} retry in {wait}s]", end=" ", flush=True)
+            time.sleep(wait)
+        res = http_get(url, feed)
+        if res["status"] not in (403, 429, 500, 502, 503, 504) and res["status"] is not None:
+            return res
+    return res
+
+def fetch_all(url: str, feed: dict, kind: str) -> list:
+    paging, size = feed["paging"], feed.get("page_size") or 50
+    if kind == "tariffs" and paging == "offset":
+        size = max(size, 100)
+    items: list = []
+    if paging == "none":
+        res = http_get_retry(url, feed)
+        if res["status"] != 200:
+            raise RuntimeError(res["error"] or f"HTTP {res['status']}")
+        return items_of(res["body"])
+    if paging == "monta":
+        cursor = None
+        for _ in range(MAX_PAGES):
+            u = with_params(url, per_page=size, **({"after": cursor} if cursor else {}))
+            res = http_get_retry(u, feed)
+            if res["status"] != 200:
+                raise RuntimeError(res["error"] or f"HTTP {res['status']}")
+            items += items_of(res["body"])
+            pag = ((res["body"] or {}).get("meta") or {}).get("pagination") or {}
+            if not pag.get("has_more"):
+                break
+            cursor = pag.get("after")
+            time.sleep(feed.get("pause", PAUSE))
+        return items
+    # offset paging: trust X-Total-Count, fall back to Link header
+    offset, u = 0, with_params(url, limit=size, offset=0)
+    for _ in range(MAX_PAGES):
+        res = http_get_retry(u, feed)
+        if res["status"] != 200:
+            raise RuntimeError(res["error"] or f"HTTP {res['status']}")
+        page = items_of(res["body"])
+        items += page
+        total = num(res["headers"].get("x-total-count"))
+        if not page:
+            break
+        if total:
+            if len(items) >= total:
+                break
+            offset = len(items)
+            u = with_params(url, limit=size, offset=offset)
+        else:
+            u = next_link(res["headers"])
+            if not u:
+                break
+        time.sleep(feed.get("pause", PAUSE))
+    return items
+
+
+# ----------------------------------------------------------------------------- normalising
+
+def normalise(feed: dict, locations: list, tariffs: dict) -> list:
+    sites = []
+    for loc in locations:
+        if loc.get("publish") is False:
+            continue
+        c = loc.get("coordinates") or {}
+        lat, lon = num(c.get("latitude")), num(c.get("longitude"))
+        if lat is None or lon is None or not in_gb(lat, lon):
+            continue
+        groups: dict = {}
+        for evse in loc.get("evses") or []:
+            status = (evse.get("status") or "UNKNOWN").upper()
+            if status == "REMOVED":
+                continue
+            for con in evse.get("connectors") or []:
+                std = STANDARDS.get(con.get("standard"), con.get("standard") or "?")
+                kw = connector_kw(con)
+                ids = [t for t in (con.get("tariff_ids") or []) if t in tariffs]
+                # prefer an ad-hoc (contactless / no account) tariff for the headline price
+                ids.sort(key=lambda t: tariffs[t].get("type") != "AD_HOC_PAYMENT")
+                key = (std, kw, ids[0] if ids else None)
+                g = groups.setdefault(key, {"s": std, "kw": kw, "n": 0, "t": key[2], "ta": set(), "bad": 0})
+                g["n"] += 1
+                g["ta"].update(ids[1:])
+                if status in BAD:
+                    g["bad"] += 1
+        if not groups:
+            continue
+        cons = []
+        for g in groups.values():
+            g["ta"] = sorted(g["ta"])
+            cons.append({k: v for k, v in g.items() if v not in ([], 0, None) or k in ("n", "t")})
+        cons.sort(key=lambda g: -(g.get("kw") or 0))
+        op = ((loc.get("operator") or {}).get("name") or (loc.get("owner") or {}).get("name")
+              or (loc.get("suboperator") or {}).get("name") or feed["name"])
+        addr = ", ".join(x for x in (loc.get("address"), loc.get("city")) if x)
+        site = {
+            "i": f"{feed['id']}:{loc.get('id')}", "f": feed["id"], "n": (loc.get("name") or addr or "Charger").strip(),
+            "a": addr, "pc": loc.get("postal_code"), "la": round(lat, 5), "lo": round(lon, 5),
+            "op": op, "pk": loc.get("parking_type"), "c": cons,
+        }
+        sites.append({k: v for k, v in site.items() if v})
+    return sites
+
+
+def build_feed(feed: dict) -> dict:
+    t0 = time.monotonic()
+    tariffs: dict = {}
+    if feed.get("tariffs_url"):
+        for t in fetch_all(feed["tariffs_url"], feed, "tariffs"):
+            p = profile(t)
+            if p is not None and t.get("id"):
+                tariffs[t["id"]] = p
+    locations = fetch_all(feed["locations_url"], feed, "locations")
+    sites = normalise(feed, locations, tariffs)
+    used = {g["t"] for s in sites for g in s["c"] if g.get("t")} | {t for s in sites for g in s["c"] for t in g.get("ta", [])}
+    tariffs = {k: v for k, v in tariffs.items() if k in used}
+    priced = sum(1 for s in sites if any(g.get("t") for g in s["c"]))
+    prices = [headline_p_kwh(tariffs[g["t"]]) for s in sites for g in s["c"] if g.get("t")]
+    prices = [p for p in prices if p is not None]
+    return {
+        "sites": sites, "tariffs": tariffs,
+        "stats": {"locations_fetched": len(locations), "sites": len(sites), "sites_priced": priced,
+                  "tariffs": len(tariffs), "p_kwh_min": min(prices) if prices else None,
+                  "p_kwh_max": max(prices) if prices else None, "seconds": round(time.monotonic() - t0)},
+    }
+
+
+# ----------------------------------------------------------------------------- main
+
+def main(argv: list[str]) -> int:
+    feeds = [f for f in tomllib.loads(REGISTRY.read_text(encoding="utf-8"))["feed"]
+             if f.get("public_ok") and f.get("build", True)]
+    targets = [f for f in feeds if not argv or f["id"] in argv]
+    CACHE.mkdir(parents=True, exist_ok=True)
+    manifest_path = OUT / "manifest.json"
+    old = json.loads(manifest_path.read_text(encoding="utf-8")) if manifest_path.exists() else {}
+    feed_meta = {m["id"]: m for m in old.get("feeds", [])}
+    now = dt.datetime.now(dt.UTC).isoformat(timespec="seconds")
+
+    for f in targets:
+        if f.get("key_env") and not os.environ.get(f["key_env"]):
+            print(f"skip {f['id']} (no key)")
+            continue
+        print(f"build {f['id']:<12}", end=" ", flush=True)
+        try:
+            res = build_feed(f)
+            (CACHE / f"{f['id']}.json").write_text(json.dumps({"sites": res["sites"], "tariffs": res["tariffs"]},
+                                                              separators=(",", ":"), ensure_ascii=False), encoding="utf-8")
+            feed_meta[f["id"]] = {"id": f["id"], "name": f["name"], "ok": True, "updated": now, "checked": now,
+                                  "notes": f.get("notes"), **res["stats"]}
+            print(res["stats"])
+        except Exception as e:  # keep last good data
+            prev = feed_meta.get(f["id"], {"id": f["id"], "name": f["name"], "updated": None})
+            prev.update({"ok": False, "checked": now, "error": str(e)[:300]})
+            feed_meta[f["id"]] = prev
+            print(f"FAILED: {e}")
+
+    # ---- merge all cached feeds into tiles + per-feed tariff files
+    if (OUT / "tiles").exists():
+        shutil.rmtree(OUT / "tiles")
+    (OUT / "tiles").mkdir(parents=True)
+    (OUT / "tariffs").mkdir(parents=True, exist_ok=True)
+    tiles = defaultdict(list)
+    live_ids = {f["id"] for f in feeds}
+    for path in sorted(CACHE.glob("*.json")):
+        fid = path.stem
+        if fid not in live_ids:
+            continue
+        data = json.loads(path.read_text(encoding="utf-8"))
+        (OUT / "tariffs" / f"{fid}.json").write_text(json.dumps(data["tariffs"], separators=(",", ":")), encoding="utf-8")
+        for s in data["sites"]:
+            tiles[f"{math.floor(s['la'])}_{math.floor(s['lo'])}"].append(s)
+    for key, sites in tiles.items():
+        (OUT / "tiles" / f"{key}.json").write_text(json.dumps(sites, separators=(",", ":"), ensure_ascii=False), encoding="utf-8")
+    shutil.copyfile(ROOT / "data" / "network_cards.json", OUT / "cards.json")
+
+    manifest = {
+        "generated": now, "tile_deg": 1, "tiles": {k: len(v) for k, v in sorted(tiles.items())},
+        "feeds": [feed_meta[f["id"]] for f in feeds if f["id"] in feed_meta],
+        "total_sites": sum(len(v) for v in tiles.values()),
+    }
+    manifest_path.write_text(json.dumps(manifest, indent=1), encoding="utf-8")
+    print(f"\n{manifest['total_sites']} sites in {len(tiles)} tiles")
+    return 0 if all(feed_meta.get(f["id"], {}).get("ok", True) for f in targets) else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

@@ -1,0 +1,81 @@
+name: Build charger data
+
+on:
+  schedule:
+    - cron: "17 3 * * *"   # daily 03:17 UTC
+  push:
+    branches: [main]
+    paths: ["tools/**", "feeds/**", "data/network_cards.json", ".github/workflows/build-data.yml"]
+  workflow_dispatch:
+    inputs:
+      feeds:
+        description: "Feed ids to rebuild (blank = all)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-data
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Unit tests
+        run: python -m unittest discover -s tests
+
+      - name: Build data
+        id: build
+        continue-on-error: true   # a failing feed keeps its last good data; still commit the rest
+        env:
+          KEY_IONITY: ${{ secrets.KEY_IONITY }}
+          KEY_BPPULSE: ${{ secrets.KEY_BPPULSE }}
+          KEY_SHELL: ${{ secrets.KEY_SHELL }}
+          KEY_UBITRICITY: ${{ secrets.KEY_UBITRICITY }}
+          KEY_EVYVE: ${{ secrets.KEY_EVYVE }}
+          KEY_SOURCEEV: ${{ secrets.KEY_SOURCEEV }}
+          KEY_ALLEGO: ${{ secrets.KEY_ALLEGO }}
+          KEY_BLINK: ${{ secrets.KEY_BLINK }}
+          KEY_CHARGEPOINT: ${{ secrets.KEY_CHARGEPOINT }}
+          KEY_GRIDSERVE: ${{ secrets.KEY_GRIDSERVE }}
+          KEY_FASTNED: ${{ secrets.KEY_FASTNED }}
+          KEY_OSPREY: ${{ secrets.KEY_OSPREY }}
+          KEY_EVOLOGY: ${{ secrets.KEY_EVOLOGY }}
+        run: python tools/build_data.py ${{ github.event.inputs.feeds }}
+
+      - name: Summary
+        if: always()
+        run: |
+          python - <<'EOF' >> "$GITHUB_STEP_SUMMARY"
+          import json
+          m = json.load(open("data/build/manifest.json"))
+          print(f"### Charger data {m['generated']}\n\n{m['total_sites']} sites\n")
+          print("| Feed | OK | Sites | Priced | Error |\n|---|---|---|---|---|")
+          for f in m["feeds"]:
+              print(f"| {f['name']} | {'✅' if f.get('ok') else '❌'} | {f.get('sites','')} | {f.get('sites_priced','')} | {(f.get('error') or '')[:80]} |")
+          EOF
+
+      - name: Commit data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/build
+          if git diff --cached --quiet; then echo "No data changes"; exit 0; fi
+          git commit -m "Data: daily build $(date -u +%F)"
+          git push
+
+      - name: Fail if any feed failed
+        if: steps.build.outcome == 'failure'
+        run: |
+          echo "::warning::One or more feeds failed; their last good data was kept. See summary."
+          exit 1

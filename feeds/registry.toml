@@ -15,6 +15,8 @@
 #   public_ok     may this feed's data be republished in the public repo?
 #                 true for keyless OGL feeds; false until a keyed feed's T&Cs are checked
 #   request_page  where to ask for access / read the operator's PCPR statement
+#   pause         seconds between page requests (default 0.6)
+#   build         false = leave out of tools/build_data.py (default true)
 #
 # Sources: community register (github.com/osholt/tailendcharlie, docs/ev-charging-open-data-feeds.md, Oct 2026)
 # plus our own probes (see docs/feeds.md for the latest results).
@@ -31,6 +33,7 @@ locations_url = "https://char.gy/open-ocpi/locations"
 tariffs_url = "https://char.gy/open-ocpi/tariffs"
 paging = "offset"
 page_size = 50
+pause = 5.0  # rate-limits (403, then 429 "Retry later") when paged quickly; 125 pages ~ 11 min
 public_ok = true
 request_page = "https://help.char.gy/support/solutions/articles/77000576948-public-charge-point-regulations-2023"
 
@@ -43,7 +46,7 @@ auth = "none"
 locations_url = "https://info.smartcharging.uk/public_feed/locations/2463"
 tariffs_url = "https://info.smartcharging.uk/public_feed/locations/2463/tariffs"
 paging = "offset"
-page_size = 50
+page_size = 500
 public_ok = true
 request_page = "https://chargeplacescotland.org/network-performance-2/"
 notes = "Partial Scotland: four council areas moved to EZO (no feed)."
@@ -57,7 +60,7 @@ auth = "none"
 locations_url = "https://info.smartcharging.uk/public_feed/locations/3666"
 tariffs_url = "https://info.smartcharging.uk/public_feed/locations/3666/tariffs"
 paging = "offset"
-page_size = 50
+page_size = 500
 public_ok = true
 request_page = "https://evoltnetwork.co.uk/faqs/"
 
@@ -70,7 +73,7 @@ auth = "none"
 locations_url = "https://info.smartcharging.uk/public_feed/locations/4009"
 tariffs_url = "https://info.smartcharging.uk/public_feed/locations/4009/tariffs"
 paging = "offset"
-page_size = 50
+page_size = 500
 public_ok = true
 request_page = "https://pogocharge.com/faqs/"
 
@@ -83,7 +86,7 @@ auth = "none"
 locations_url = "https://api.urbanfox.network/api/opendata/locations"
 tariffs_url = "https://api.urbanfox.network/api/opendata/tariffs"
 paging = "offset"
-page_size = 50
+page_size = 100
 public_ok = true
 request_page = "https://urbanfox.network/public-charge-point-regulations-data-access/"
 
@@ -110,7 +113,7 @@ auth = "none"
 locations_url = "https://public-api.monta.com/api/v1/open-data/locations"
 tariffs_url = ""
 paging = "monta"
-page_size = 50
+page_size = 100
 public_ok = true
 request_page = "https://docs.public-api.monta.com/reference/get-open-data-locations"
 notes = "Platform hosting many small CPOs; overlaps other networks. Includes non-GB sites."
@@ -127,6 +130,7 @@ paging = "offset"
 page_size = 50
 public_ok = true
 request_page = "https://www.arnoldclark.com/charge"
+build = false  # path unconfirmed
 notes = "Fuuse platform sits behind Cloudflare rate limiting (error 1015). Exact path unconfirmed."
 
 # --------------------------------------------------------------------------- Tier B: free key on request

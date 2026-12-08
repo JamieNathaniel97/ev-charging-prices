@@ -185,11 +185,16 @@ Coverage today, without keys: ~9k locations, mostly on-street/destination AC plu
 Sanity benchmark: Zapmap Nov 2026 average PAYG is 54p (standard) and 83p (rapid/ultra), so flag feed prices far outside 10–120p.
 
 ### Phase 1: MVP, nearby & cheapest (≈ a weekend)
-- [ ] Generic OCPI 2.2.1 adapter plus Tier A adapters, with simple per-kWh tariffs only.
-- [ ] OCM fallback for locations, plus network price cards.
-- [ ] Daily Action writes tiled JSON.
-- [ ] PWA: GPS/postcode → sorted list + map, connector & speed filters, confidence badges.
+- [x] Generic OCPI 2.2.1 fetcher (offset / cursor / whole-network paging, retry with backoff) and normaliser: `tools/build_data.py`.
+- [x] Tariff → price profile engine, tested (`tools/ocpi_tariff.py`). Output is VAT-inclusive pence: a flat p/kWh, or a 7×48 half-hour grid for time-of-day tariffs, plus flat, time and idle/overstay fees. Ad-hoc tariffs are preferred when a connector lists several.
+- [x] Network price cards shown in an "Other networks" tab. OCM fallback locations are deferred until there's a key.
+- [x] Daily Action (`.github/workflows/build-data.yml`, 03:17 UTC) builds 1° tiles plus per-feed tariff files and commits them. A failing feed keeps its last good data.
+- [x] PWA: GPS/postcode (postcodes.io) → list sorted by effective p/kWh for an N-kWh session starting now; map (Leaflet/OSM, price-coloured); connector, speed and radius filters; badges (live feed, VAT assumed, check price, faulty); detail view with time-band table, fees and directions; data-status tab.
 - [ ] Deploy to GitHub Pages and test on your phone.
+- [ ] char.gy (6,201 sites, mostly London/South) missing from the first build: rate-limited during local development. Pause set to 5 s; the Action should fill it in.
+
+First build (2026-12-08, without char.gy): 5,182 GB sites; 2,242 priced (CPS 1,199, Evolt 626, GeniePoint 279, Urban Fox 138); Monta 2,603 location-only; PoGo 159 unpriced.
+Known MVP simplifications: the session estimate uses the price at the start time and ~80% of connector power; kWh/power-restricted energy prices are skipped (flag `conditional_energy`); dates on restrictions are ignored; no dedupe yet (Monta overlaps).
 
 ### Phase 2: Full tariffs & key-based feeds (≈ a week of evenings)
 - [ ] Full tariff engine with restrictions, time-of-day, and idle/flat fees.

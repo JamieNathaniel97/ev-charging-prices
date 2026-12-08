@@ -227,9 +227,9 @@ def probe(feed: dict) -> dict:
     # --- locations: first page only
     url = feed["locations_url"]
     if feed["paging"] == "offset":
-        url = with_params(url, limit=feed["page_size"], offset=0)
+        url = with_params(url, limit=min(feed["page_size"], 50), offset=0)
     elif feed["paging"] == "monta":
-        url = with_params(url, per_page=feed["page_size"])
+        url = with_params(url, per_page=min(feed["page_size"], 50))
     res = http_get(url, feed)
     locs = items_of(res["body"])
     L = {"ok": res["status"] == 200 and bool(locs), "status": res["status"], "error": res["error"],

@@ -2,17 +2,33 @@
 
 A personal PWA that finds the cheapest public EV charging nearby anywhere in Great Britain. Prices come from operators' statutory open-data feeds (Public Charge Point Regulations 2023, OCPI 2.2.1), with fallbacks for networks that don't publish.
 
-**Status:** Phase 0 (data access verification). See [PLAN.md](PLAN.md).
+**Status:** Phase 1 MVP. See [PLAN.md](PLAN.md).
 
 ## Layout
 
 | Path | What |
 |---|---|
+| `index.html`, `app.js`, `pricing.js`, `styles.css`, `sw.js` | The PWA (served by GitHub Pages from the repo root) |
+| `tools/build_data.py` | Fetches all public feeds, writes `data/build/` (run daily by `.github/workflows/build-data.yml`) |
+| `tools/ocpi_tariff.py` | OCPI tariff → VAT-inclusive price profile |
+| `data/build/` | Generated: `manifest.json`, `tiles/<lat>_<lon>.json`, `tariffs/<feed>.json`, `cards.json` |
 | `feeds/registry.toml` | Every known operator feed: endpoint, auth, paging, whether it may be republished |
 | `tools/probe_feeds.py` | Probes all feeds and writes `docs/feeds.md` + `data/probe/report.json` (stdlib only) |
 | `tests/fixtures/` | Trimmed real samples from each working feed, for parser tests |
 | `data/network_cards.json` | Flat national prices for networks without a usable feed |
 | `docs/key-requests.md` | Which operators need an API key, and where to ask |
+
+## Building and running locally
+
+```sh
+python tools/build_data.py             # all public feeds (~10 min; char.gy is slow by design)
+python tools/build_data.py cps evolt   # just some
+python -m http.server 8000             # then open http://localhost:8000
+python -m unittest discover -s tests   # Python tests
+node --test tests/pricing.test.mjs     # JS tests
+```
+
+When app shell files change, bump `CACHE` in `sw.js`.
 
 ## Running the probe
 

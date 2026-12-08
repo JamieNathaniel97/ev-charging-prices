@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>EV Charging Prices</title>
+  <meta name="description" content="Find the cheapest public EV charging near you in Great Britain, from operators' open data.">
+  <meta name="theme-color" content="#0f766e">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <h1>⚡ EV Charging Prices</h1>
+    <form id="where" class="where" autocomplete="off">
+      <button type="button" id="gps" class="btn primary" title="Use my location">📍 Near me</button>
+      <input id="postcode" type="text" inputmode="text" placeholder="or postcode, e.g. G5 8DU" aria-label="Postcode">
+      <button type="submit" class="btn">Go</button>
+    </form>
+    <p id="status" class="status" role="status"></p>
+  </header>
+
+  <section class="filters" aria-label="Filters">
+    <label>Within
+      <select id="radius">
+        <option value="2">2 mi</option><option value="5" selected>5 mi</option>
+        <option value="10">10 mi</option><option value="25">25 mi</option><option value="50">50 mi</option>
+      </select>
+    </label>
+    <label>Speed
+      <select id="minkw">
+        <option value="0">any</option><option value="7">7 kW+</option><option value="22">22 kW+</option>
+        <option value="50">50 kW+ (rapid)</option><option value="150">150 kW+ (ultra)</option>
+      </select>
+    </label>
+    <label>Session
+      <select id="kwh">
+        <option value="10">10 kWh</option><option value="20">20 kWh</option><option value="30" selected>30 kWh</option>
+        <option value="50">50 kWh</option>
+      </select>
+    </label>
+    <label>Sort
+      <select id="sort"><option value="price">cheapest</option><option value="dist">nearest</option></select>
+    </label>
+    <div class="chips" id="connectors" role="group" aria-label="Connector types"></div>
+    <label class="check"><input type="checkbox" id="unknown"> show chargers with unknown price</label>
+  </section>
+
+  <nav class="tabs" role="tablist">
+    <button role="tab" data-tab="list" aria-selected="true">List</button>
+    <button role="tab" data-tab="map">Map</button>
+    <button role="tab" data-tab="networks">Other networks</button>
+    <button role="tab" data-tab="about">Data</button>
+  </nav>
+
+  <main>
+    <section id="tab-list" class="tab"><ol id="results" class="results"></ol></section>
+    <section id="tab-map" class="tab" hidden><div id="map"></div></section>
+    <section id="tab-networks" class="tab" hidden><div id="networks"></div></section>
+    <section id="tab-about" class="tab" hidden><div id="about"></div></section>
+  </main>
+
+  <dialog id="detail" class="detail"><div id="detail-body"></div>
+    <form method="dialog"><button class="btn">Close</button></form>
+  </dialog>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
