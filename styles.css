@@ -68,3 +68,21 @@ caption { text-align: left; font-weight: 600; padding: .5rem 0; }
 .detail::backdrop { background: rgb(0 0 0 / .45); }
 .groups { padding-left: 1.1rem; }
 .groups li { margin: .4rem 0; }
+
+/* header + profile */
+.titlebar { display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
+.titlebar h1 { margin: 0; }
+.profile-summary { margin: .2rem 0 .5rem; }
+.profile-form { display: grid; gap: .75rem; }
+.profile-form label { display: grid; gap: .25rem; font-size: .9rem; }
+.profile-form label.chip { display: inline-flex; margin: .15rem .2rem 0 0; }
+.profile-form input[type=number], .profile-form input[type=text] { font: inherit; padding: .45rem .6rem; border: 1px solid var(--line); border-radius: .5rem; background: var(--bg); color: var(--fg); }
+.profile-form fieldset { border: 1px solid var(--line); border-radius: .6rem; padding: .5rem .7rem .7rem; }
+.profile-form legend { font-size: .9rem; padding: 0 .3rem; }
+.hint { font-size: .78rem; color: var(--muted); }
+.mrow { display: grid; grid-template-columns: 1fr 5.5rem 5.5rem auto; gap: .35rem; margin-bottom: .4rem; }
+.mrow input { min-width: 0; }
+.row { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+.row .spacer { flex: 1; }
+.estimate { background: var(--bg); border: 1px solid var(--line); border-radius: .6rem; padding: .6rem .7rem; margin: .5rem 0; }
+.estimate strong { font-size: 1.3rem; }

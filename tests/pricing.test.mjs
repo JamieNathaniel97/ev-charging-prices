@@ -1,14 +1,16 @@
-// Run: node --test tests/   (or VS Code's Electron with ELECTRON_RUN_AS_NODE=1)
+// Run: node --test tests/pricing.test.mjs   (or VS Code's Code.exe with ELECTRON_RUN_AS_NODE=1)
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
-import { energyNow, haversineMi, sessionCost, slotIndex } from "../pricing.js";
+import {
+  chargeKw, DEFAULT_PROFILE, energyNow, haversineMi, membershipFor, minuteOfWeek, nextPenalty, simulate, slotIndex,
+} from "../pricing.js";
 
-test("slotIndex uses UK local time, Monday first", () => {
+test("slotIndex / minuteOfWeek use UK local time, Monday first", () => {
   assert.equal(slotIndex(new Date("2026-12-07T00:00:00Z")), 0);             // Mon 00:00 GMT
   assert.equal(slotIndex(new Date("2026-12-09T17:45:00Z")), 2 * 48 + 35);   // Wed 17:45 GMT
   assert.equal(slotIndex(new Date("2026-07-05T22:59:00Z")), 6 * 48 + 47);   // Sun 23:59 BST
-  assert.equal(slotIndex(new Date("2026-07-05T23:00:00Z")), 0);             // Mon 00:00 BST
+  assert.equal(minuteOfWeek(new Date("2026-07-05T23:00:00Z")), 0);          // Mon 00:00 BST
 });
 
 test("energyNow handles flat, grid and missing prices", () => {
@@ -19,11 +21,52 @@ test("energyNow handles flat, grid and missing prices", () => {
   assert.equal(energyNow(null, 3), null);
 });
 
-test("sessionCost adds flat and time fees", () => {
-  // 30 kWh at 45p + £1 flat = £14.50
-  assert.equal(sessionCost({ e: 45, f: 100 }, 22, 30, 0), 1450);
-  // time fee 120p/hr, 50 kW connector -> 40 kW avg -> 0.75 h -> 90p
-  assert.equal(sessionCost({ e: 50, t: 120 }, 50, 30, 0), 1500 + 90);
+test("chargeKw respects car limits and connector type", () => {
+  const car = { ...DEFAULT_PROFILE, acKw: 7.4, dcKw: 50 };
+  assert.equal(chargeKw({ s: "Type 2", kw: 22 }, car), 7.4 * 0.95);    // car's AC limit
+  assert.equal(chargeKw({ s: "CCS", kw: 350 }, car), 50 * 0.75);       // car's DC limit
+  assert.equal(chargeKw({ s: "CCS", kw: 350 }, { ...car, dcKw: 0 }), null); // can't rapid charge
+  assert.equal(chargeKw({ s: "Type 2", kw: 3.7 }, car), 3.7 * 0.95);   // charger is the limit
+});
+
+test("simulate: flat price, flat fee, time fee", () => {
+  const r = simulate({ e: 45, f: 100 }, { kw: 10, kwh: 30, startMin: 0 });
+  assert.equal(r.minutes, 180);
+  assert.equal(Math.round(r.cost), 1450);
+  const t = simulate({ e: 50, t: 120 }, { kw: 40, kwh: 30, startMin: 0 });
+  assert.equal(Math.round(t.cost), 1500 + 90);  // 45 min at 120p/h
+});
+
+test("simulate: session crossing a time band is priced per step", () => {
+  const grid = Array(336).fill(60);
+  for (let s = 0; s < 14; s++) grid[s] = 40; // Mon 00:00-07:00 at 40p
+  // 10 kWh at 10 kW starting Mon 06:30: 30 min at 40p (5 kWh) + 30 min at 60p (5 kWh) = 500p
+  const r = simulate({ e: grid }, { kw: 10, kwh: 10, startMin: 6 * 60 + 30 });
+  assert.equal(Math.round(r.cost), 500);
+});
+
+test("simulate: overstay penalties apply only to long sessions", () => {
+  const p = { e: 70, dur: [{ after_min: 60, flat: 3000 }] };
+  const fast = simulate(p, { kw: 37.5, kwh: 20, startMin: 0 });   // 32 min
+  assert.equal(fast.penalties.length, 0);
+  assert.equal(nextPenalty(p, fast.minutes).after_min, 60);
+  const slow = simulate(p, { kw: 7, kwh: 20, startMin: 0 });      // 172 min
+  assert.equal(slow.penalties[0].amount, 3000);
+  assert.equal(Math.round(slow.cost), 1400 + 3000);
+  const perHr = simulate({ e: 50, dur: [{ after_min: 60, per_hr: 6000, until_min: 120 }] }, { kw: 10, kwh: 30, startMin: 0 });
+  assert.equal(Math.round(perHr.penalties[0].amount), 6000); // 60 min charged between 60 and 120
+});
+
+test("memberships match on operator name and only ever lower the price", () => {
+  const ms = [{ network: "GeniePoint", p_kwh: 40 }];
+  assert.equal(membershipFor(["GeniePoint", "GeniePoint (Equans)"], ms).p_kwh, 40);
+  assert.equal(membershipFor(["Urban Fox"], ms), null);
+  const r = simulate({ e: 60 }, { kw: 10, kwh: 10, startMin: 0, member: ms[0] });
+  assert.equal(Math.round(r.cost), 400);
+  assert.ok(r.memberUsed);
+  const cheaper = simulate({ e: 30 }, { kw: 10, kwh: 10, startMin: 0, member: ms[0] });
+  assert.equal(Math.round(cheaper.cost), 300);
+  assert.ok(!cheaper.memberUsed);
 });
 
 test("haversine: Glasgow to Edinburgh ~42 miles", () => {

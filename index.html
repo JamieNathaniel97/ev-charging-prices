@@ -14,7 +14,11 @@
 </head>
 <body>
   <header class="top">
-    <h1>⚡ EV Charging Prices</h1>
+    <div class="titlebar">
+      <h1>⚡ EV Charging Prices</h1>
+      <button type="button" id="profile-btn" class="btn">🚗 My car</button>
+    </div>
+    <p id="profile-summary" class="small profile-summary"></p>
     <form id="where" class="where" autocomplete="off">
       <button type="button" id="gps" class="btn primary" title="Use my location">📍 Near me</button>
       <input id="postcode" type="text" inputmode="text" placeholder="or postcode, e.g. G5 8DU" aria-label="Postcode">
@@ -36,10 +40,11 @@
         <option value="50">50 kW+ (rapid)</option><option value="150">150 kW+ (ultra)</option>
       </select>
     </label>
-    <label>Session
-      <select id="kwh">
-        <option value="10">10 kWh</option><option value="20">20 kWh</option><option value="30" selected>30 kWh</option>
-        <option value="50">50 kWh</option>
+    <label>Start
+      <select id="start">
+        <option value="now" selected>now</option><option value="+1">in 1 hour</option><option value="+3">in 3 hours</option>
+        <option value="07:00">07:00</option><option value="12:00">12:00</option><option value="18:00">18:00</option>
+        <option value="20:00">20:00</option><option value="00:00">midnight</option>
       </select>
     </label>
     <label>Sort
@@ -62,6 +67,44 @@
     <section id="tab-networks" class="tab" hidden><div id="networks"></div></section>
     <section id="tab-about" class="tab" hidden><div id="about"></div></section>
   </main>
+
+  <dialog id="profile" class="detail">
+    <form id="profile-form" class="profile-form">
+      <h2>Your car</h2>
+      <p id="profile-intro" class="small" hidden>Tell the app about your car so prices, charging times and overstay fees are worked out for you.
+        This stays on this device. You can change it any time from “🚗 My car”.</p>
+      <label>Name (optional) <input name="name" type="text" maxlength="40" placeholder="e.g. Sam's Kona"></label>
+      <fieldset><legend>Connectors your car can use</legend>
+        <label class="chip"><input type="checkbox" name="conn" value="Type 2"> Type 2</label>
+        <label class="chip"><input type="checkbox" name="conn" value="CCS"> CCS</label>
+        <label class="chip"><input type="checkbox" name="conn" value="CHAdeMO"> CHAdeMO</label>
+        <label class="chip"><input type="checkbox" name="conn" value="3-pin"> 3-pin</label>
+      </fieldset>
+      <label>Max AC charging (kW)
+        <input name="acKw" type="number" min="1" max="43" step="0.1" list="ac-list" required>
+        <span class="hint">On-board charger. Most cars: 7.4 or 11.</span></label>
+      <datalist id="ac-list"><option value="3.7"><option value="7.4"><option value="11"><option value="22"></datalist>
+      <label>Max rapid (DC) charging (kW)
+        <input name="dcKw" type="number" min="0" max="400" step="1" required>
+        <span class="hint">From the car's spec sheet. 0 if it can't rapid charge.</span></label>
+      <label>Typical top-up (kWh)
+        <input name="kwh" type="number" min="1" max="150" step="1" required>
+        <span class="hint">e.g. 10–80% of a 64 kWh battery ≈ 45 kWh.</span></label>
+      <fieldset><legend>Memberships &amp; subscriptions</legend>
+        <p class="small">Add any network where you pay a member price. It's used wherever it's cheaper than pay-as-you-go.</p>
+        <div id="memberships"></div>
+        <datalist id="networks-list"></datalist>
+        <button type="button" id="add-membership" class="btn">+ Add membership</button>
+      </fieldset>
+      <div class="row">
+        <button type="submit" class="btn primary">Save</button>
+        <button type="button" id="profile-cancel" class="btn">Cancel</button>
+        <span class="spacer"></span>
+        <button type="button" id="profile-export" class="btn" title="Save profile to a file">Export</button>
+        <label class="btn" title="Load profile from a file">Import<input id="profile-import" type="file" accept="application/json,.json" hidden></label>
+      </div>
+    </form>
+  </dialog>
 
   <dialog id="detail" class="detail"><div id="detail-body"></div>
     <form method="dialog"><button class="btn">Close</button></form>

@@ -43,7 +43,7 @@ class SimpleTariffs(unittest.TestCase):
         t = {"currency": "EUR", "elements": [{"price_components": [{"type": "ENERGY", "price": 0.5}]}]}
         self.assertIsNone(profile(t))
 
-    def test_overstay_time_fee_becomes_idle(self):
+    def test_overstay_time_fee_is_duration_triggered(self):
         t = {"currency": "GBP", "elements": [
             {"price_components": [{"type": "ENERGY", "price": 0.5, "vat": 20}]},
             {"price_components": [{"type": "TIME", "price": 5.0, "vat": 20}], "restrictions": {"min_duration": 2700}},
@@ -51,7 +51,26 @@ class SimpleTariffs(unittest.TestCase):
         p = profile(t)
         self.assertEqual(p["e"], 60.0)
         self.assertNotIn("t", p)
-        self.assertEqual(p["idle"], [{"after_min": 45, "p_per_hr": 600.0}])
+        self.assertEqual(p["dur"], [{"after_min": 45, "per_hr": 600.0}])
+
+    def test_cps_flat_overstay_penalty(self):
+        # Real CPS tariff: £25 + VAT flat if session lasts 60+ min, 58.3p + VAT per kWh
+        t = {"currency": "GBP", "elements": [
+            {"price_components": [{"type": "FLAT", "price": 25, "vat": 20}], "restrictions": {"min_duration": 3600}},
+            {"price_components": [{"type": "ENERGY", "price": 0.583, "vat": 20}], "restrictions": None}]}
+        p = profile(t)
+        self.assertEqual(p["e"], 70.0)
+        self.assertNotIn("f", p)  # not charged on every session
+        self.assertEqual(p["dur"], [{"after_min": 60, "flat": 3000.0}])
+
+    def test_parking_time_kept_separate(self):
+        t = load("geniepoint_tariffs.json")[0]
+        t = json.loads(json.dumps(t))
+        t["elements"][1]["price_components"][0]["price"] = 2.08
+        t["elements"][1]["restrictions"]["min_duration"] = 14400
+        p = profile(t)
+        self.assertEqual(p["park"], [{"after_min": 240, "per_hr": 249.6}])
+        self.assertNotIn("dur", p)
 
     def test_power_restricted_energy_flagged(self):
         t = {"currency": "GBP", "elements": [

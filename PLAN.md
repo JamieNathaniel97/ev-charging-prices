@@ -197,6 +197,15 @@ First build (2026-12-08, without char.gy): 5,182 GB sites; 2,242 priced (CPS 1,1
 Known MVP simplifications: the session estimate uses the price at the start time and ~80% of connector power; kWh/power-restricted energy prices are skipped (flag `conditional_energy`); dates on restrictions are ignored; no dedupe yet (Monta overlaps).
 
 ### Phase 2: Full tariffs & key-based feeds (≈ a week of evenings)
+**Done 2026-12-08:**
+- [x] In-app car profile (stored on device, export/import, first-run setup): connectors, max AC kW, max DC kW, typical top-up kWh, memberships (network + p/kWh + monthly fee).
+- [x] Session simulator (`pricing.js`, tested): 5-minute steps at the car's real speed (DC ×0.75 taper, AC ×0.95), price per step so sessions crossing time bands are right, chosen start time.
+- [x] Duration-triggered fees modelled. CPS/Evolt publish overstay penalties (e.g. £30 if 60+ min, £60/h after 1 h) that Phase 1 ignored. Parking (PARKING_TIME) is kept separate as a note.
+- [x] Memberships override the energy price where cheaper; shown on the "Other networks" cards too.
+- [x] Shareable search link `?pc=POSTCODE`. Headless Edge used for UI checks (`msedge --headless=new --screenshot/--dump-dom`).
+- Power/kWh-conditional energy prices: none in current data, deferred until the keyed feeds arrive.
+
+**Remaining:**
 - [ ] Full tariff engine with restrictions, time-of-day, and idle/flat fees.
 - [ ] Eco-Movement, GRIDSERVE, Fastned and Osprey adapters as keys arrive.
 - [ ] Car profile, memberships and session-cost estimate.

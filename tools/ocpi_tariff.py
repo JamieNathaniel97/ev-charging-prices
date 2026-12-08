@@ -5,7 +5,9 @@ Profile (all money in pence, VAT included):
       "e":   44.0 | [336 floats]   # energy p/kWh; list = 7 days x 48 half-hour slots (Mon 00:00 first)
       "f":   100.0                 # flat fee per session (omitted if 0)
       "t":   120.0                 # time fee per hour while charging (omitted if 0)
-      "idle": [{"after_min": 45, "p_per_hr": 600.0}]   # time/parking fees that start after a delay
+      "dur": [{"after_min": 60, "flat": 3000.0},        # fees triggered by session length (overstay);
+              {"after_min": 60, "per_hr": 6000.0, "until_min": 120}]   # flat once, or per hour beyond
+      "park": [{"after_min": 0, "per_hr": 250.0}]       # PARKING_TIME: only while plugged in, not charging
       "type": "AD_HOC_PAYMENT" | "REGULAR" | ...
       "flags": ["vat_assumed", "conditional_energy", "suspect_price", "free"]
     }
@@ -100,34 +102,43 @@ def profile(tariff: dict) -> dict | None:
     else:
         e = grid  # may contain None for slots with no energy price
 
-    # ---- flat, time, idle fees (first matching unconditional element per type)
+    # ---- flat and time fees
+    # Unconditional (no restriction, or min_duration 0): first matching element per type -> "f" / "t".
+    # Duration-triggered (min_duration > 0, e.g. overstay penalties): every such element -> "dur".
     out: dict = {}
-    idle = []
+    dur = []
     for kind, key in (("FLAT", "f"), ("TIME", "t")):
+        found = False
         for el in elements:
             comps = [pc for pc in el.get("price_components") or [] if pc.get("type") == kind]
             if not comps:
                 continue
             r = _restrictions(el)
             delay = r.get("min_duration")
-            if kind == "TIME" and delay not in (None, 0, "0"):
+            if delay not in (None, 0, "0") and not (_is_session_dependent({k: v for k, v in r.items()
+                                                                          if k not in ("min_duration", "max_duration")})):
                 p = _inc_vat(comps[0], flags)
                 if p:
-                    idle.append({"after_min": round(int(delay) / 60), "p_per_hr": p})
+                    d = {"after_min": round(int(delay) / 60), ("flat" if kind == "FLAT" else "per_hr"): p}
+                    if r.get("max_duration"):
+                        d["until_min"] = round(int(r["max_duration"]) / 60)
+                    dur.append(d)
                 continue
-            if _is_session_dependent(r):
-                continue
+            if found or _is_session_dependent(r) or r.get("start_time") or r.get("day_of_week"):
+                continue  # time-of-day flat/time fees are rare; not modelled
             p = _inc_vat(comps[0], flags)
             if p:
                 out[key] = p
-            break
+            found = True
+    # Parking fees apply only while plugged in but NOT charging: shown as a note, not in the session cost.
+    park = []
     for el in elements:
         for pc in el.get("price_components") or []:
             if pc.get("type") == "PARKING_TIME":
                 p = _inc_vat(pc, flags)
                 if p:
                     delay = _restrictions(el).get("min_duration") or 0
-                    idle.append({"after_min": round(int(delay) / 60), "p_per_hr": p})
+                    park.append({"after_min": round(int(delay) / 60), "per_hr": p})
 
     if e is None and not out:
         return None
@@ -138,8 +149,10 @@ def profile(tariff: dict) -> dict | None:
         if any(v and (v < 10 or v > 120) for v in values):
             flags.add("suspect_price")
     res = {"e": e, **out}
-    if idle:
-        res["idle"] = sorted(idle, key=lambda x: x["after_min"])
+    if dur:
+        res["dur"] = sorted(dur, key=lambda x: x["after_min"])
+    if park:
+        res["park"] = sorted(park, key=lambda x: x["after_min"])
     if tariff.get("type"):
         res["type"] = tariff["type"]
     if flags:
