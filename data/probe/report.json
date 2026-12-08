@@ -1,0 +1,667 @@
+{
+ "generated": "2026-12-08 21:59 UTC",
+ "results": [
+  {
+   "id": "chargy",
+   "name": "char.gy",
+   "tier": "A",
+   "platform": "char.gy",
+   "public_ok": true,
+   "checked_at": "2026-12-08T21:59:16+00:00",
+   "locations": {
+    "ok": true,
+    "status": 200,
+    "error": null,
+    "bytes": 50804,
+    "ms": 1157,
+    "total_count_header": "6201",
+    "has_next_link": true,
+    "locations": 50,
+    "with_coords": 50,
+    "in_gb": 50,
+    "with_postcode": 50,
+    "evses": 50,
+    "connectors": 50,
+    "connectors_power_derived": 50,
+    "connectors_with_tariff_ids": 50,
+    "standards": {
+     "IEC_62196_T2": 50
+    },
+    "statuses": {
+     "WORKING": 48,
+     "FAULTED": 2
+    },
+    "parking_types": {
+     "ON_STREET": 50
+    },
+    "power_kw": {
+     "min": 3.7,
+     "max": 5.1
+    },
+    "tariff_ids_seen": 1
+   },
+   "tariff_link_pct": 100,
+   "tariffs": {
+    "ok": true,
+    "status": 200,
+    "error": null,
+    "pages": 1,
+    "total_count_header": "3",
+    "tariffs": 3,
+    "currencies": {
+     "EUR": 1,
+     "USD": 1,
+     "GBP": 1
+    },
+    "types": {
+     "-": 3
+    },
+    "component_types": {
+     "ENERGY": 7
+    },
+    "vat_values": {
+     "missing": 7
+    },
+    "restriction_keys": {
+     "start_time": 5,
+     "end_time": 5,
+     "day_of_week": 5
+    },
+    "energy_price": {
+     "min": 0.3667,
+     "median": 0.525,
+     "max": 0.625,
+     "n": 7
+    }
+   },
+   "verdict": "usable: locations + priced tariffs, linked"
+  },
+  {
+   "id": "cps",
+   "name": "ChargePlace Scotland",
+   "tier": "A",
+   "platform": "smartcharging",
+   "public_ok": true,
+   "checked_at": "2026-12-08T21:59:20+00:00",
+   "locations": {
+    "ok": true,
+    "status": 200,
+    "error": null,
+    "bytes": 301147,
+    "ms": 956,
+    "total_count_header": "1477",
+    "has_next_link": false,
+    "locations": 50,
+    "with_coords": 50,
+    "in_gb": 50,
+    "with_postcode": 50,
+    "evses": 220,
+    "connectors": 220,
+    "connectors_with_tariff_ids": 220,
+    "standards": {
+     "IEC_62196_T2": 164,
+     "IEC_62196_T2_COMBO": 28,
+     "CHADEMO": 28
+    },
+    "statuses": {
+     "AVAILABLE": 129,
+     "UNKNOWN": 64,
+     "CHARGING": 19,
+     "INOPERATIVE": 8
+    },
+    "parking_types": {
+     "-": 50
+    },
+    "power_kw": {
+     "min": 7.0,
+     "max": 51.0
+    },
+    "tariff_ids_seen": 35
+   },
+   "tariff_link_pct": 91,
+   "tariffs": {
+    "ok": true,
+    "status": 200,
+    "error": null,
+    "pages": 4,
+    "total_count_header": "319",
+    "tariffs": 319,
+    "currencies": {
+     "GBP": 319
+    },
+    "types": {
+     "-": 319
+    },
+    "component_types": {
+     "ENERGY": 319,
+     "FLAT": 200,
+     "TIME": 33
+    },
+    "vat_values": {
+     "20": 552
+    },
+    "restriction_keys": {
+     "min_duration": 150
+    },
+    "energy_price": {
+     "min": 0.083,
+     "median": 0.392,
+     "max": 0.833,
+     "n": 319
+    }
+   },
+   "verdict": "usable: locations + priced tariffs, linked"
+  },
+  {
+   "id": "evolt",
+   "name": "Evolt (SWARCO E.Connect)",
+   "tier": "A",
+   "platform": "smartcharging",
+   "public_ok": true,
+   "checked_at": "2026-12-08T21:59:30+00:00",
+   "locations": {
+    "ok": true,
+    "status": 200,
+    "error": null,
+    "bytes": 308954,
+    "ms": 756,
+    "total_count_header": "723",
+    "has_next_link": false,
+    "locations": 50,
+    "with_coords": 50,
+    "in_gb": 50,
+    "with_postcode": 50,
+    "evses": 224,
+    "connectors": 224,
+    "connectors_with_tariff_ids": 224,
+    "standards": {
+     "IEC_62196_T2": 184,
+     "IEC_62196_T2_COMBO": 20,
+     "CHADEMO": 20
+    },
+    "statuses": {
+     "UNKNOWN": 210,
+     "AVAILABLE": 8,
+     "INOPERATIVE": 6
+    },
+    "parking_types": {
+     "-": 50
+    },
+    "power_kw": {
+     "min": 3.0,
+     "max": 75.0
+    },
+    "tariff_ids_seen": 34
+   },
+   "tariff_link_pct": 100,
+   "tariffs": {
+    "ok": true,
+    "status": 200,
+    "error": null,
+    "pages": 3,
+    "total_count_header": "298",
+    "tariffs": 298,
+    "currencies": {
+     "GBP": 298
+    },
+    "types": {
+     "-": 298
+    },
+    "component_types": {
+     "ENERGY": 307,
+     "FLAT": 128,
+     "TIME": 13
+    },
+    "vat_values": {
+     "20": 448
+    },
+    "restriction_keys": {
+     "min_duration": 69
+    },
+    "energy_price": {
+     "min": 0.025,
+     "median": 0.417,
+     "max": 1.667,
+     "n": 307
+    }
+   },
+   "verdict": "usable: locations + priced tariffs, linked"
+  },
+  {
+   "id": "pogo",
+   "name": "PoGo Charge",
+   "tier": "A",
+   "platform": "smartcharging",
+   "public_ok": true,
+   "checked_at": "2026-12-08T21:59:39+00:00",
+   "locations": {
+    "ok": true,
+    "status": 200,
+    "error": null,
+    "bytes": 260790,
+    "ms": 964,
+    "total_count_header": "163",
+    "has_next_link": false,
+    "locations": 50,
+    "with_coords": 50,
+    "in_gb": 50,
+    "with_postcode": 50,
+    "evses": 185,
+    "connectors": 185,
+    "connectors_with_tariff_ids": 185,
+    "standards": {
+     "IEC_62196_T2": 73,
+     "IEC_62196_T2_COMBO": 56,
+     "CHADEMO": 56
+    },
+    "statuses": {
+     "AVAILABLE": 155,
+     "UNKNOWN": 15,
+     "INOPERATIVE": 8,
+     "CHARGING": 7
+    },
+    "parking_types": {
+     "-": 50
+    },
+    "power_kw": {
+     "min": 16.0,
+     "max": 150.0
+    },
+    "tariff_ids_seen": 5
+   },
+   "tariff_link_pct": 0,
+   "tariffs": {
+    "ok": true,
+    "status": 200,
+    "error": null,
+    "pages": 1,
+    "total_count_header": "13",
+    "tariffs": 13,
+    "currencies": {
+     "GBP": 13
+    },
+    "types": {
+     "-": 13
+    },
+    "component_types": {
+     "ENERGY": 12,
+     "FLAT": 1
+    },
+    "vat_values": {
+     "20": 13
+    },
+    "restriction_keys": {},
+    "energy_price": {
+     "min": 0.408,
+     "median": 0.6,
+     "max": 0.658,
+     "n": 12
+    }
+   },
+   "verdict": "partial: priced tariffs, weak linkage"
+  },
+  {
+   "id": "urbanfox",
+   "name": "Urban Fox",
+   "tier": "A",
+   "platform": "urbanfox",
+   "public_ok": true,
+   "checked_at": "2026-12-08T21:59:43+00:00",
+   "locations": {
+    "ok": true,
+    "status": 200,
+    "error": null,
+    "bytes": 45202,
+    "ms": 635,
+    "total_count_header": "138",
+    "has_next_link": true,
+    "locations": 50,
+    "with_coords": 50,
+    "in_gb": 50,
+    "evses": 78,
+    "connectors": 78,
+    "connectors_power_derived": 78,
+    "connectors_with_tariff_ids": 78,
+    "standards": {
+     "IEC_62196_T2": 78
+    },
+    "statuses": {
+     "AVAILABLE": 72,
+     "CHARGING": 4,
+     "OUTOFORDER": 2
+    },
+    "parking_types": {
+     "-": 50
+    },
+    "power_kw": {
+     "min": 5.1,
+     "max": 6.9
+    },
+    "tariff_ids_seen": 2
+   },
+   "tariff_link_pct": 100,
+   "tariffs": {
+    "ok": true,
+    "status": 200,
+    "error": null,
+    "pages": 1,
+    "total_count_header": "22",
+    "tariffs": 22,
+    "currencies": {
+     "GBP": 22
+    },
+    "types": {
+     "-": 22
+    },
+    "component_types": {
+     "ENERGY": 22
+    },
+    "vat_values": {
+     "0.0": 22
+    },
+    "restriction_keys": {},
+    "energy_price": {
+     "min": 0.0,
+     "median": 0.36,
+     "max": 0.5,
+     "n": 22
+    }
+   },
+   "verdict": "usable: locations + priced tariffs, linked"
+  },
+  {
+   "id": "geniepoint",
+   "name": "GeniePoint (Equans)",
+   "tier": "A",
+   "platform": "geniepoint",
+   "public_ok": true,
+   "checked_at": "2026-12-08T21:58:11+00:00",
+   "locations": {
+    "ok": true,
+    "status": 200,
+    "error": null,
+    "bytes": 1044898,
+    "ms": 3150,
+    "total_count_header": "281",
+    "has_next_link": false,
+    "locations": 281,
+    "with_coords": 281,
+    "in_gb": 280,
+    "with_postcode": 281,
+    "evses": 1036,
+    "connectors": 1036,
+    "connectors_with_tariff_ids": 1031,
+    "standards": {
+     "IEC_62196_T2": 587,
+     "IEC_62196_T2_COMBO": 233,
+     "CHADEMO": 216
+    },
+    "statuses": {
+     "AVAILABLE": 743,
+     "OUTOFORDER": 188,
+     "CHARGING": 66,
+     "BLOCKED": 17,
+     "INOPERATIVE": 15,
+     "UNKNOWN": 7
+    },
+    "parking_types": {
+     "PARKING_LOT": 236,
+     "ALONG_MOTORWAY": 45
+    },
+    "power_kw": {
+     "min": 3.0,
+     "max": 120.0
+    },
+    "tariff_ids_seen": 89
+   },
+   "tariff_link_pct": 100,
+   "tariffs": {
+    "ok": true,
+    "status": 200,
+    "error": null,
+    "pages": 1,
+    "total_count_header": "530",
+    "tariffs": 530,
+    "currencies": {
+     "GBP": 530
+    },
+    "types": {
+     "REGULAR": 434,
+     "AD_HOC_PAYMENT": 96
+    },
+    "component_types": {
+     "ENERGY": 530,
+     "TIME": 530,
+     "FLAT": 530,
+     "PARKING_TIME": 530
+    },
+    "vat_values": {
+     "20.0": 2120
+    },
+    "restriction_keys": {
+     "start_time": 530,
+     "end_time": 530,
+     "start_date": 530,
+     "end_date": 530,
+     "min_kwh": 530,
+     "max_kwh": 530,
+     "min_current": 530,
+     "max_current": 530,
+     "min_power": 530,
+     "max_power": 530,
+     "min_duration": 530,
+     "day_of_week": 530,
+     "reservation": 530
+    },
+    "energy_price": {
+     "min": 0.0,
+     "median": 0.47,
+     "max": 0.81,
+     "n": 530
+    }
+   },
+   "verdict": "usable: locations + priced tariffs, linked"
+  },
+  {
+   "id": "monta",
+   "name": "Monta (platform)",
+   "tier": "A",
+   "platform": "monta",
+   "public_ok": true,
+   "checked_at": "2026-12-08T21:58:18+00:00",
+   "locations": {
+    "ok": true,
+    "status": 200,
+    "error": null,
+    "bytes": 91404,
+    "ms": 961,
+    "total_count_header": null,
+    "has_next_link": false,
+    "locations": 50,
+    "with_coords": 50,
+    "in_gb": 45,
+    "with_postcode": 50,
+    "evses": 50,
+    "connectors": 50,
+    "connectors_with_tariff_ids": 50,
+    "standards": {
+     "IEC_62196_T2": 50
+    },
+    "statuses": {
+     "REMOVED": 33,
+     "UNKNOWN": 8,
+     "AVAILABLE": 8,
+     "CHARGING": 1
+    },
+    "parking_types": {
+     "-": 48,
+     "PARKING_LOT": 2
+    },
+    "power_kw": {
+     "min": 7.0,
+     "max": 22.08
+    },
+    "tariff_ids_seen": 19
+   },
+   "tariffs": {
+    "ok": false
+   },
+   "verdict": "locations only (no prices)"
+  },
+  {
+   "id": "arnoldclark",
+   "name": "Arnold Clark Charge",
+   "tier": "A",
+   "platform": "fuuse",
+   "public_ok": true,
+   "checked_at": "2026-12-08T21:58:21+00:00",
+   "locations": {
+    "ok": false,
+    "status": 404,
+    "error": "HTTP 404: ",
+    "bytes": 0,
+    "ms": 233,
+    "total_count_header": null,
+    "has_next_link": false
+   },
+   "tariffs": {
+    "ok": false,
+    "status": 429,
+    "error": "HTTP 429: <!DOCTYPE html>\r\n<html>\r\n\r\n<head>\r\n  <title>The Fuuse API is currently being rate limited</title>\r\n\r\n  <link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin>\r\n  <style>/* devanagari */\n@",
+    "pages": 1,
+    "total_count_header": null
+   },
+   "verdict": "locations failing"
+  },
+  {
+   "id": "ionity",
+   "name": "IONITY",
+   "tier": "B",
+   "platform": "eco-movement",
+   "public_ok": false,
+   "checked_at": "2026-12-08T21:58:24+00:00",
+   "skipped": true,
+   "verdict": "skipped (no key)"
+  },
+  {
+   "id": "bppulse",
+   "name": "BP Pulse",
+   "tier": "B",
+   "platform": "eco-movement",
+   "public_ok": false,
+   "checked_at": "2026-12-08T21:58:26+00:00",
+   "skipped": true,
+   "verdict": "skipped (no key)"
+  },
+  {
+   "id": "shell",
+   "name": "Shell Recharge",
+   "tier": "B",
+   "platform": "eco-movement",
+   "public_ok": false,
+   "checked_at": "2026-12-08T21:58:27+00:00",
+   "skipped": true,
+   "verdict": "skipped (no key)"
+  },
+  {
+   "id": "ubitricity",
+   "name": "ubitricity (Shell)",
+   "tier": "B",
+   "platform": "eco-movement",
+   "public_ok": false,
+   "checked_at": "2026-12-08T21:58:29+00:00",
+   "skipped": true,
+   "verdict": "skipped (no key)"
+  },
+  {
+   "id": "evyve",
+   "name": "EVYVE",
+   "tier": "B",
+   "platform": "eco-movement",
+   "public_ok": false,
+   "checked_at": "2026-12-08T21:58:30+00:00",
+   "skipped": true,
+   "verdict": "skipped (no key)"
+  },
+  {
+   "id": "sourceev",
+   "name": "Source EV",
+   "tier": "B",
+   "platform": "eco-movement",
+   "public_ok": false,
+   "checked_at": "2026-12-08T21:58:32+00:00",
+   "skipped": true,
+   "verdict": "skipped (no key)"
+  },
+  {
+   "id": "allego",
+   "name": "Allego",
+   "tier": "B",
+   "platform": "eco-movement",
+   "public_ok": false,
+   "checked_at": "2026-12-08T21:58:33+00:00",
+   "skipped": true,
+   "verdict": "skipped (no key)"
+  },
+  {
+   "id": "blink",
+   "name": "Blink",
+   "tier": "B",
+   "platform": "eco-movement",
+   "public_ok": false,
+   "checked_at": "2026-12-08T21:58:35+00:00",
+   "skipped": true,
+   "verdict": "skipped (no key)"
+  },
+  {
+   "id": "chargepoint",
+   "name": "ChargePoint (platform)",
+   "tier": "B",
+   "platform": "eco-movement",
+   "public_ok": false,
+   "checked_at": "2026-12-08T21:58:36+00:00",
+   "skipped": true,
+   "verdict": "skipped (no key)"
+  },
+  {
+   "id": "gridserve",
+   "name": "GRIDSERVE Electric Highway",
+   "tier": "B",
+   "platform": "gridserve",
+   "public_ok": false,
+   "checked_at": "2026-12-08T21:58:38+00:00",
+   "skipped": true,
+   "verdict": "skipped (no key)"
+  },
+  {
+   "id": "fastned",
+   "name": "Fastned",
+   "tier": "B",
+   "platform": "fastned",
+   "public_ok": false,
+   "checked_at": "2026-12-08T21:58:39+00:00",
+   "skipped": true,
+   "verdict": "skipped (no key)"
+  },
+  {
+   "id": "osprey",
+   "name": "Osprey",
+   "tier": "B",
+   "platform": "osprey",
+   "public_ok": false,
+   "checked_at": "2026-12-08T21:58:41+00:00",
+   "skipped": true,
+   "verdict": "skipped (no key)"
+  },
+  {
+   "id": "evology",
+   "name": "Evology",
+   "tier": "B",
+   "platform": "evology",
+   "public_ok": false,
+   "checked_at": "2026-12-08T21:58:42+00:00",
+   "skipped": true,
+   "verdict": "skipped (no key)"
+  }
+ ]
+}

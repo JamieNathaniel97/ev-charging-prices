@@ -1,0 +1,192 @@
+[
+ {
+  "country_code": "GB",
+  "party_id": "UFX",
+  "id": "1a755ee3-6232-426a-a95f-41d750b0500c",
+  "currency": "GBP",
+  "elements": [
+   {
+    "price_components": [
+     {
+      "type": "ENERGY",
+      "price": 0.45,
+      "vat": 0.0,
+      "step_size": 1
+     }
+    ]
+   }
+  ],
+  "last_updated": "2024-11-25T15:41:25Z"
+ },
+ {
+  "country_code": "GB",
+  "party_id": "UFX",
+  "id": "75064fc1-1101-42aa-b452-53511634503a",
+  "currency": "GBP",
+  "elements": [
+   {
+    "price_components": [
+     {
+      "type": "ENERGY",
+      "price": 0.36,
+      "vat": 0.0,
+      "step_size": 1
+     }
+    ]
+   }
+  ],
+  "last_updated": "2025-06-23T15:32:47Z"
+ },
+ {
+  "country_code": "GB",
+  "party_id": "UFX",
+  "id": "74aa4c53-3e50-44d1-9a3b-eb3c796f72aa",
+  "currency": "GBP",
+  "elements": [
+   {
+    "price_components": [
+     {
+      "type": "ENERGY",
+      "price": 0.0,
+      "vat": 0.0,
+      "step_size": 1
+     }
+    ]
+   }
+  ],
+  "last_updated": "2025-07-15T11:30:56Z"
+ },
+ {
+  "country_code": "GB",
+  "party_id": "UFX",
+  "id": "677cb968-f82f-4692-8aaa-29fbe8db0d55",
+  "currency": "GBP",
+  "elements": [
+   {
+    "price_components": [
+     {
+      "type": "ENERGY",
+      "price": 0.36,
+      "vat": 0.0,
+      "step_size": 1
+     }
+    ]
+   }
+  ],
+  "last_updated": "2025-10-07T08:41:03Z"
+ },
+ {
+  "country_code": "GB",
+  "party_id": "UFX",
+  "id": "0ae8884b-6a09-4e85-be2f-be25d078fe76",
+  "currency": "GBP",
+  "elements": [
+   {
+    "price_components": [
+     {
+      "type": "ENERGY",
+      "price": 0.0,
+      "vat": 0.0,
+      "step_size": 1
+     }
+    ]
+   }
+  ],
+  "last_updated": "2025-10-09T10:34:57Z"
+ },
+ {
+  "country_code": "GB",
+  "party_id": "UFX",
+  "id": "6485ef6d-4c1a-4d7c-bdcb-00af0c27991c",
+  "currency": "GBP",
+  "elements": [
+   {
+    "price_components": [
+     {
+      "type": "ENERGY",
+      "price": 0.36,
+      "vat": 0.0,
+      "step_size": 1
+     }
+    ]
+   }
+  ],
+  "last_updated": "2026-08-17T12:00:33Z"
+ },
+ {
+  "country_code": "GB",
+  "party_id": "UFX",
+  "id": "1d2bba7a-8861-4a10-b69c-9d9de55ba34e",
+  "currency": "GBP",
+  "elements": [
+   {
+    "price_components": [
+     {
+      "type": "ENERGY",
+      "price": 0.36,
+      "vat": 0.0,
+      "step_size": 1
+     }
+    ]
+   }
+  ],
+  "last_updated": "2026-12-08T21:29:58Z"
+ },
+ {
+  "country_code": "GB",
+  "party_id": "UFX",
+  "id": "07d00761-1fab-44b5-821d-d50d4d69e053",
+  "currency": "GBP",
+  "elements": [
+   {
+    "price_components": [
+     {
+      "type": "ENERGY",
+      "price": 0.36,
+      "vat": 0.0,
+      "step_size": 1
+     }
+    ]
+   }
+  ],
+  "last_updated": "2026-12-08T21:31:13Z"
+ },
+ {
+  "country_code": "GB",
+  "party_id": "UFX",
+  "id": "3e2dd8e4-6307-4f04-a8ae-bff55becbc5b",
+  "currency": "GBP",
+  "elements": [
+   {
+    "price_components": [
+     {
+      "type": "ENERGY",
+      "price": 0.36,
+      "vat": 0.0,
+      "step_size": 1
+     }
+    ]
+   }
+  ],
+  "last_updated": "2026-12-08T21:32:17Z"
+ },
+ {
+  "country_code": "GB",
+  "party_id": "UFX",
+  "id": "4dfa9e4a-d41d-4346-b5ad-b7a4b87a7837",
+  "currency": "GBP",
+  "elements": [
+   {
+    "price_components": [
+     {
+      "type": "ENERGY",
+      "price": 0.36,
+      "vat": 0.0,
+      "step_size": 1
+     }
+    ]
+   }
+  ],
+  "last_updated": "2026-12-08T21:33:30Z"
+ }
+]

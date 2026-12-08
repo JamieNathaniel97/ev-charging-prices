@@ -1,0 +1,323 @@
+[
+ {
+  "id": 100595,
+  "party_id": "POG",
+  "publish": true,
+  "country_code": "GB",
+  "name": "Pedlars Car Park Swaffham",
+  "address": "41A Market Place",
+  "city": "Norfolk",
+  "postal_code": "PE37 7LA",
+  "country": "GBR",
+  "coordinates": {
+   "latitude": "52.648481",
+   "longitude": "0.687153"
+  },
+  "evses": [
+   {
+    "id": "SEC50010",
+    "uid": "SEC50010_1",
+    "evse_id": "GB*POG*ESEC50010*1",
+    "physical_reference": "SEC50010",
+    "location_id": 100595,
+    "status": "AVAILABLE",
+    "capabilities": [
+     "REMOTE_START_STOP_CAPABLE",
+     "RFID_READER"
+    ],
+    "connectors": [
+     {
+      "id": 1,
+      "standard": "IEC_62196_T2_COMBO",
+      "format": "SOCKET",
+      "max_charge_rate": 44,
+      "power_type": "DC",
+      "max_voltage": 220,
+      "max_amperage": 200,
+      "max_electric_power": 44000,
+      "tariff_ids": [
+       "b08d697e-f42f-4b96-944b-4da53fbc2339"
+      ],
+      "last_updated": "2026-12-08T00:05:38"
+     }
+    ],
+    "last_updated": "2026-12-08T00:05:38"
+   },
+   {
+    "id": "SEC50010",
+    "uid": "SEC50010_2",
+    "evse_id": "GB*POG*ESEC50010*2",
+    "physical_reference": "SEC50010",
+    "location_id": 100595,
+    "status": "AVAILABLE",
+    "capabilities": [
+     "REMOTE_START_STOP_CAPABLE",
+     "RFID_READER"
+    ],
+    "connectors": [
+     {
+      "id": 2,
+      "standard": "CHADEMO",
+      "format": "SOCKET",
+      "max_charge_rate": 44,
+      "power_type": "DC",
+      "max_voltage": 220,
+      "max_amperage": 200,
+      "max_electric_power": 44000,
+      "tariff_ids": [
+       "b08d697e-f42f-4b96-944b-4da53fbc2339"
+      ],
+      "last_updated": "2026-12-08T00:05:38"
+     }
+    ],
+    "last_updated": "2026-12-08T00:05:38"
+   },
+   {
+    "id": "SEC50010",
+    "uid": "SEC50010_3",
+    "evse_id": "GB*POG*ESEC50010*3",
+    "physical_reference": "SEC50010",
+    "location_id": 100595,
+    "status": "AVAILABLE",
+    "capabilities": [
+     "REMOTE_START_STOP_CAPABLE",
+     "RFID_READER"
+    ],
+    "connectors": [
+     {
+      "id": 3,
+      "standard": "IEC_62196_T2",
+      "format": "SOCKET",
+      "max_charge_rate": 22,
+      "power_type": "AC_3_PHASE",
+      "max_voltage": 415,
+      "max_amperage": 31,
+      "max_electric_power": 22000,
+      "tariff_ids": [
+       "1d20faaa-d024-4479-911c-5b6d66fee061"
+      ],
+      "last_updated": "2026-12-08T00:05:38"
+     }
+    ],
+    "last_updated": "2026-12-08T00:05:38"
+   }
+  ],
+  "time_zone": "Europe/London",
+  "facility": null,
+  "last_updated": "2026-12-08T00:05:38"
+ },
+ {
+  "id": 100608,
+  "party_id": "POG",
+  "publish": true,
+  "country_code": "GB",
+  "name": "The Quay Harwich",
+  "address": "The Quay",
+  "city": "Harwich",
+  "postal_code": "CO12 3HB",
+  "country": "GBR",
+  "coordinates": {
+   "latitude": "51.948276",
+   "longitude": "1.287449"
+  },
+  "evses": [
+   {
+    "id": "SEC50013",
+    "uid": "SEC50013_1",
+    "evse_id": "GB*POG*ESEC50013*1",
+    "physical_reference": "SEC50013",
+    "location_id": 100608,
+    "status": "CHARGING",
+    "capabilities": [
+     "REMOTE_START_STOP_CAPABLE",
+     "RFID_READER"
+    ],
+    "connectors": [
+     {
+      "id": 1,
+      "standard": "IEC_62196_T2_COMBO",
+      "format": "SOCKET",
+      "max_charge_rate": 50,
+      "power_type": "DC",
+      "max_voltage": 220,
+      "max_amperage": 227,
+      "max_electric_power": 50000,
+      "tariff_ids": [
+       "b08d697e-f42f-4b96-944b-4da53fbc2339"
+      ],
+      "last_updated": "2026-12-08T00:05:38"
+     }
+    ],
+    "last_updated": "2026-12-08T00:05:38"
+   },
+   {
+    "id": "SEC50013",
+    "uid": "SEC50013_2",
+    "evse_id": "GB*POG*ESEC50013*2",
+    "physical_reference": "SEC50013",
+    "location_id": 100608,
+    "status": "AVAILABLE",
+    "capabilities": [
+     "REMOTE_START_STOP_CAPABLE",
+     "RFID_READER"
+    ],
+    "connectors": [
+     {
+      "id": 2,
+      "standard": "CHADEMO",
+      "format": "SOCKET",
+      "max_charge_rate": 50,
+      "power_type": "DC",
+      "max_voltage": 220,
+      "max_amperage": 227,
+      "max_electric_power": 50000,
+      "tariff_ids": [
+       "b08d697e-f42f-4b96-944b-4da53fbc2339"
+      ],
+      "last_updated": "2026-12-08T00:05:38"
+     }
+    ],
+    "last_updated": "2026-12-08T00:05:38"
+   },
+   {
+    "id": "SEC50013",
+    "uid": "SEC50013_3",
+    "evse_id": "GB*POG*ESEC50013*3",
+    "physical_reference": "SEC50013",
+    "location_id": 100608,
+    "status": "AVAILABLE",
+    "capabilities": [
+     "REMOTE_START_STOP_CAPABLE",
+     "RFID_READER"
+    ],
+    "connectors": [
+     {
+      "id": 3,
+      "standard": "IEC_62196_T2",
+      "format": "SOCKET",
+      "max_charge_rate": 22,
+      "power_type": "AC_3_PHASE",
+      "max_voltage": 415,
+      "max_amperage": 31,
+      "max_electric_power": 22000,
+      "tariff_ids": [
+       "1d20faaa-d024-4479-911c-5b6d66fee061"
+      ],
+      "last_updated": "2026-12-08T00:05:38"
+     }
+    ],
+    "last_updated": "2026-12-08T00:05:38"
+   }
+  ],
+  "time_zone": "Europe/London",
+  "facility": null,
+  "last_updated": "2026-12-08T00:05:38"
+ },
+ {
+  "id": 105760,
+  "party_id": "POG",
+  "publish": true,
+  "country_code": "GB",
+  "name": "Cowper Road Car Park Dereham - Norfolk",
+  "address": "Cowper Road",
+  "city": "Norfolk",
+  "postal_code": "NR19 1EA",
+  "country": "GBR",
+  "coordinates": {
+   "latitude": "52.681133",
+   "longitude": "0.942524"
+  },
+  "evses": [
+   {
+    "id": "SEC50011",
+    "uid": "SEC50011_1",
+    "evse_id": "GB*POG*ESEC50011*1",
+    "physical_reference": "SEC50011",
+    "location_id": 105760,
+    "status": "CHARGING",
+    "capabilities": [
+     "REMOTE_START_STOP_CAPABLE",
+     "RFID_READER"
+    ],
+    "connectors": [
+     {
+      "id": 1,
+      "standard": "IEC_62196_T2_COMBO",
+      "format": "SOCKET",
+      "max_charge_rate": 50,
+      "power_type": "DC",
+      "max_voltage": 220,
+      "max_amperage": 227,
+      "max_electric_power": 50000,
+      "tariff_ids": [
+       "b08d697e-f42f-4b96-944b-4da53fbc2339"
+      ],
+      "last_updated": "2026-12-08T00:05:37"
+     }
+    ],
+    "last_updated": "2026-12-08T00:05:37"
+   },
+   {
+    "id": "SEC50011",
+    "uid": "SEC50011_2",
+    "evse_id": "GB*POG*ESEC50011*2",
+    "physical_reference": "SEC50011",
+    "location_id": 105760,
+    "status": "INOPERATIVE",
+    "capabilities": [
+     "REMOTE_START_STOP_CAPABLE",
+     "RFID_READER"
+    ],
+    "connectors": [
+     {
+      "id": 2,
+      "standard": "CHADEMO",
+      "format": "SOCKET",
+      "max_charge_rate": 50,
+      "power_type": "DC",
+      "max_voltage": 220,
+      "max_amperage": 227,
+      "max_electric_power": 50000,
+      "tariff_ids": [
+       "b08d697e-f42f-4b96-944b-4da53fbc2339"
+      ],
+      "last_updated": "2026-12-08T00:05:37"
+     }
+    ],
+    "last_updated": "2026-12-08T00:05:37"
+   },
+   {
+    "id": "SEC50011",
+    "uid": "SEC50011_3",
+    "evse_id": "GB*POG*ESEC50011*3",
+    "physical_reference": "SEC50011",
+    "location_id": 105760,
+    "status": "AVAILABLE",
+    "capabilities": [
+     "REMOTE_START_STOP_CAPABLE",
+     "RFID_READER"
+    ],
+    "connectors": [
+     {
+      "id": 3,
+      "standard": "IEC_62196_T2",
+      "format": "SOCKET",
+      "max_charge_rate": 22,
+      "power_type": "AC_3_PHASE",
+      "max_voltage": 415,
+      "max_amperage": 31,
+      "max_electric_power": 22000,
+      "tariff_ids": [
+       "1d20faaa-d024-4479-911c-5b6d66fee061"
+      ],
+      "last_updated": "2026-12-08T00:05:37"
+     }
+    ],
+    "last_updated": "2026-12-08T00:05:37"
+   }
+  ],
+  "time_zone": "Europe/London",
+  "facility": null,
+  "last_updated": "2026-12-08T00:05:37"
+ }
+]

@@ -1,0 +1,109 @@
+{
+  "_about": "Flat national pay-as-you-go prices for networks with no usable open-data feed. All prices are pence per kWh INCLUDING VAT, as displayed to drivers (PCPR Reg 11 max price). 'verified' = checked against the operator's own website on verified_on; otherwise the figure is an indicative third-party estimate and is shown in the app with the 'community' confidence badge until checked.",
+  "_benchmark": {
+    "source": "https://www.zapmap.com/ev-stats/charging-price-index",
+    "month": "2026-11",
+    "avg_adhoc_p_kwh": { "standard": 54, "rapid_ultra": 83 }
+  },
+  "networks": [
+    {
+      "slug": "instavolt",
+      "name": "InstaVolt",
+      "speed": "rapid",
+      "adhoc_contactless_p_kwh": 92,
+      "app_rates": [
+        { "label": "peak", "p_kwh": 92, "start": "07:00", "end": "20:00" },
+        { "label": "off-peak (app/RFID only)", "p_kwh": 55, "start": "20:00", "end": "07:00" }
+      ],
+      "memberships": [],
+      "verified": true,
+      "verified_on": "2026-12-08",
+      "source_url": "https://instavolt.co.uk/pricing-terms-and-conditions/",
+      "notes": "Off-peak applies to sessions started 20:00-07:00 via app or RFID; contactless is always 92p."
+    },
+    {
+      "slug": "tesla",
+      "name": "Tesla Supercharger (non-Tesla vehicles)",
+      "speed": "rapid",
+      "adhoc_contactless_p_kwh": null,
+      "app_rates": [{ "label": "non-member typical", "p_kwh": 63 }],
+      "memberships": [{ "name": "Supercharging Membership", "monthly_fee_gbp": 8.99, "typical_p_kwh": 47 }],
+      "verified": false,
+      "source_url": "https://www.tesla.com/en_gb/support/charging/supercharger-for-non-tesla",
+      "secondary_sources": ["https://www.evcompared.co.uk/news/tesla-supercharger-vs-instavolt/"],
+      "notes": "App-only payment. Prices vary by site and time of day; check in the Tesla app. Figures from May 2026 third-party reporting."
+    },
+    {
+      "slug": "pogo",
+      "name": "PoGo Charge",
+      "speed": "mixed",
+      "adhoc_contactless_p_kwh": null,
+      "verified": false,
+      "source_url": "https://pogocharge.com/",
+      "notes": "Has a keyless feed, but connector tariff_ids do not resolve to its published tariffs (probe 2026-12-08). Feed tariffs range 49-79p inc VAT; fill in from operator site."
+    },
+    {
+      "slug": "bev",
+      "name": "Be.EV",
+      "speed": "rapid",
+      "adhoc_contactless_p_kwh": 71.5,
+      "verified": false,
+      "source_url": "https://be-ev.co.uk/",
+      "notes": "Third-party trackers give 70-71.5p rapid, ~45p fast, 49p off-peak."
+    },
+    {
+      "slug": "mfg",
+      "name": "MFG EV Power",
+      "speed": "rapid",
+      "adhoc_contactless_p_kwh": 79,
+      "verified": false,
+      "source_url": "https://www.motorfuelgroup.com/ev-power/",
+      "notes": "Third-party trackers disagree (79p vs 84p). Feed exists but was timing out."
+    },
+    {
+      "slug": "applegreen",
+      "name": "Applegreen Electric",
+      "speed": "rapid",
+      "adhoc_contactless_p_kwh": 79,
+      "verified": false,
+      "source_url": "https://www.applegreenfastcharge.com/",
+      "notes": "Single third-party figure."
+    },
+    {
+      "slug": "mer",
+      "name": "Mer",
+      "speed": "mixed",
+      "adhoc_contactless_p_kwh": null,
+      "verified": false,
+      "source_url": "https://uk.mer.eco/",
+      "notes": "Third-party figures 55p AC / 62-75p rapid; conflicting."
+    },
+    {
+      "slug": "connectedkerb",
+      "name": "Connected Kerb",
+      "speed": "slow",
+      "adhoc_contactless_p_kwh": null,
+      "verified": false,
+      "source_url": "https://connectedkerb.com/",
+      "notes": "Varies by council contract: ~35-62p per third-party listings. Not a flat national price."
+    },
+    {
+      "slug": "pod",
+      "name": "Pod (Pod Point)",
+      "speed": "mixed",
+      "adhoc_contactless_p_kwh": null,
+      "verified": false,
+      "source_url": "https://podenergy.com/",
+      "notes": "Site-dependent (host-set) pricing; many sites at supermarkets. Not a flat national price."
+    },
+    {
+      "slug": "eon",
+      "name": "E.ON Drive",
+      "speed": "mixed",
+      "adhoc_contactless_p_kwh": null,
+      "verified": false,
+      "source_url": "https://www.eonenergy.com/electric-vehicle-charging.html",
+      "notes": "No 2026 price found yet."
+    }
+  ]
+}

@@ -1,0 +1,308 @@
+[
+ {
+  "id": "c308783",
+  "country_code": "DK",
+  "party_id": "MON",
+  "publish": true,
+  "publish_allowed_to": [],
+  "name": "Charger 1",
+  "address": "Blenheim Terrace 19",
+  "city": "London",
+  "postal_code": "NW8 0BE",
+  "state": null,
+  "country": "GBR",
+  "coordinates": {
+   "latitude": "51.534977",
+   "longitude": "-0.182200"
+  },
+  "related_locations": null,
+  "parking_type": null,
+  "evses": [
+   {
+    "uid": "308783",
+    "evse_id": "DK*MON*E308783",
+    "status": "REMOVED",
+    "status_schedule": [],
+    "capabilities": [
+     "RFID_READER",
+     "REMOTE_START_STOP_CAPABLE"
+    ],
+    "connectors": [
+     {
+      "id": "295237",
+      "standard": "IEC_62196_T2",
+      "format": "SOCKET",
+      "power_type": "AC_1_PHASE",
+      "max_voltage": 230,
+      "max_amperage": 32,
+      "max_electric_power": 7000,
+      "tariff_ids": [
+       "113177"
+      ],
+      "terms_and_conditions": null,
+      "last_updated": "2026-12-08T16:34:02Z"
+     }
+    ],
+    "floor_level": null,
+    "coordinates": {
+     "latitude": "51.534977",
+     "longitude": "-0.182200"
+    },
+    "physical_reference": "Charger 1",
+    "directions": null,
+    "parking_restrictions": null,
+    "images": null,
+    "last_updated": "2026-12-06T03:11:59Z",
+    "tariffs": [],
+    "ocpp_identity": "UK78SLVB"
+   }
+  ],
+  "directions": null,
+  "operator": {
+   "name": "Monta ApS",
+   "website": "https://monta.com",
+   "logo": {
+    "url": "https://monta.imgix.net/operators/850ff0f0-7167-11f0-a506-61f14454f8e8",
+    "thumbnail": null,
+    "category": "OPERATOR",
+    "type": "png",
+    "width": null,
+    "height": null
+   }
+  },
+  "sub_operator": {
+   "name": "Monta ApS",
+   "website": "https://monta.com",
+   "logo": {
+    "url": "https://monta.imgix.net/operators/850ff0f0-7167-11f0-a506-61f14454f8e8",
+    "thumbnail": null,
+    "category": "OPERATOR",
+    "type": "png",
+    "width": null,
+    "height": null
+   }
+  },
+  "owner": {
+   "name": "19a Blenheim Terrace, London NW8 0EB",
+   "website": null,
+   "logo": null
+  },
+  "facilities": null,
+  "time_zone": "Europe/London",
+  "opening_times": {
+   "twentyfourseven": true,
+   "regular_hours": null,
+   "exceptional_openings": null,
+   "exceptional_closings": null
+  },
+  "charging_when_closed": true,
+  "images": null,
+  "energy_mix": null,
+  "last_updated": "2026-12-06T03:11:59Z"
+ },
+ {
+  "id": "c308947",
+  "country_code": "DK",
+  "party_id": "MON",
+  "publish": true,
+  "publish_allowed_to": [],
+  "name": "Wright2Charge",
+  "address": "Severalls Lane",
+  "city": "Colchester",
+  "postal_code": "CO4 5JS",
+  "state": null,
+  "country": "GBR",
+  "coordinates": {
+   "latitude": "51.924051",
+   "longitude": "0.919341"
+  },
+  "related_locations": null,
+  "parking_type": "PARKING_LOT",
+  "evses": [
+   {
+    "uid": "308947",
+    "evse_id": "DK*MON*E308947",
+    "status": "UNKNOWN",
+    "status_schedule": [],
+    "capabilities": [
+     "RFID_READER",
+     "REMOTE_START_STOP_CAPABLE"
+    ],
+    "connectors": [
+     {
+      "id": "295274",
+      "standard": "IEC_62196_T2",
+      "format": "SOCKET",
+      "power_type": "AC_3_PHASE",
+      "max_voltage": 230,
+      "max_amperage": 32,
+      "max_electric_power": 22080,
+      "tariff_ids": [
+       "GBREPT13265"
+      ],
+      "terms_and_conditions": null,
+      "last_updated": "2026-12-04T14:41:54Z"
+     }
+    ],
+    "floor_level": null,
+    "coordinates": {
+     "latitude": "51.924051",
+     "longitude": "0.919341"
+    },
+    "physical_reference": "Wright2Charge",
+    "directions": null,
+    "parking_restrictions": null,
+    "images": null,
+    "last_updated": "2026-12-03T19:37:57Z",
+    "tariffs": [],
+    "ocpp_identity": "WALLBOX105029"
+   }
+  ],
+  "directions": null,
+  "operator": {
+   "name": "Monta ApS",
+   "website": "https://monta.com",
+   "logo": {
+    "url": "https://monta.imgix.net/operators/850ff0f0-7167-11f0-a506-61f14454f8e8",
+    "thumbnail": null,
+    "category": "OPERATOR",
+    "type": "png",
+    "width": null,
+    "height": null
+   }
+  },
+  "sub_operator": {
+   "name": "Monta ApS",
+   "website": "https://monta.com",
+   "logo": {
+    "url": "https://monta.imgix.net/operators/850ff0f0-7167-11f0-a506-61f14454f8e8",
+    "thumbnail": null,
+    "category": "OPERATOR",
+    "type": "png",
+    "width": null,
+    "height": null
+   }
+  },
+  "owner": {
+   "name": "Replenishh HQ",
+   "website": null,
+   "logo": null
+  },
+  "facilities": null,
+  "time_zone": "Europe/London",
+  "opening_times": {
+   "twentyfourseven": true,
+   "regular_hours": null,
+   "exceptional_openings": null,
+   "exceptional_closings": null
+  },
+  "charging_when_closed": true,
+  "images": null,
+  "energy_mix": null,
+  "last_updated": "2026-12-03T19:37:57Z"
+ },
+ {
+  "id": "c314433",
+  "country_code": "DK",
+  "party_id": "MON",
+  "publish": false,
+  "publish_allowed_to": [],
+  "name": "[redacted]",
+  "address": "Address Hidden",
+  "city": "Anonymous",
+  "postal_code": "00000",
+  "state": null,
+  "country": "GBR",
+  "coordinates": {
+   "latitude": "0.000000",
+   "longitude": "-25.000000"
+  },
+  "related_locations": null,
+  "parking_type": "PARKING_LOT",
+  "evses": [
+   {
+    "uid": "314433",
+    "evse_id": "DK*MON*E314433",
+    "status": "REMOVED",
+    "status_schedule": [],
+    "capabilities": [
+     "RFID_READER",
+     "REMOTE_START_STOP_CAPABLE"
+    ],
+    "connectors": [
+     {
+      "id": "300744",
+      "standard": "IEC_62196_T2",
+      "format": "SOCKET",
+      "power_type": "AC_3_PHASE",
+      "max_voltage": 230,
+      "max_amperage": 32,
+      "max_electric_power": 22080,
+      "tariff_ids": [
+       "GBREPT13265"
+      ],
+      "terms_and_conditions": null,
+      "last_updated": "2026-12-04T14:41:54Z"
+     }
+    ],
+    "floor_level": null,
+    "coordinates": {
+     "latitude": "0.000000",
+     "longitude": "-25.000000"
+    },
+    "physical_reference": "[redacted]",
+    "directions": null,
+    "parking_restrictions": null,
+    "images": null,
+    "last_updated": "2026-08-21T09:54:30Z",
+    "tariffs": [],
+    "ocpp_identity": "[redacted]"
+   }
+  ],
+  "directions": {
+   "language": "en",
+   "text": "[redacted]"
+  },
+  "operator": {
+   "name": "Monta ApS",
+   "website": "https://monta.com",
+   "logo": {
+    "url": "https://monta.imgix.net/operators/850ff0f0-7167-11f0-a506-61f14454f8e8",
+    "thumbnail": null,
+    "category": "OPERATOR",
+    "type": "png",
+    "width": null,
+    "height": null
+   }
+  },
+  "sub_operator": {
+   "name": "Monta ApS",
+   "website": "https://monta.com",
+   "logo": {
+    "url": "https://monta.imgix.net/operators/850ff0f0-7167-11f0-a506-61f14454f8e8",
+    "thumbnail": null,
+    "category": "OPERATOR",
+    "type": "png",
+    "width": null,
+    "height": null
+   }
+  },
+  "owner": {
+   "name": "[redacted]",
+   "website": "[redacted]",
+   "logo": null
+  },
+  "facilities": [],
+  "time_zone": "Europe/London",
+  "opening_times": {
+   "twentyfourseven": true,
+   "regular_hours": null,
+   "exceptional_openings": null,
+   "exceptional_closings": null
+  },
+  "charging_when_closed": true,
+  "images": [],
+  "energy_mix": null,
+  "last_updated": "2026-08-21T09:54:30Z"
+ }
+]

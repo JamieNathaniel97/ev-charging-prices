@@ -1,0 +1,294 @@
+[
+ {
+  "id": 95471,
+  "party_id": "SSM",
+  "publish": true,
+  "country_code": "GB",
+  "name": "Rutland Car Park 1 - County Hall, Glenfield, Leicester",
+  "address": "Rutland Car Park",
+  "city": "Leicester",
+  "postal_code": "LE3 8RA",
+  "country": "GBR",
+  "coordinates": {
+   "latitude": "52.656641",
+   "longitude": "-1.186987"
+  },
+  "evses": [
+   {
+    "id": "SEC10187",
+    "uid": "SEC10187_1",
+    "evse_id": "GB*SSM*ESEC10187*1",
+    "physical_reference": "SEC10187",
+    "location_id": 95471,
+    "status": "UNKNOWN",
+    "capabilities": [
+     "REMOTE_START_STOP_CAPABLE",
+     "RFID_READER"
+    ],
+    "connectors": [
+     {
+      "id": 1,
+      "standard": "IEC_62196_T2",
+      "format": "SOCKET",
+      "max_charge_rate": 22,
+      "power_type": "AC_3_PHASE",
+      "max_voltage": 415,
+      "max_amperage": 31,
+      "max_electric_power": 22000,
+      "tariff_ids": [
+       "8fee1cc4-2f30-435a-9edd-ed704383d38c"
+      ],
+      "last_updated": "2026-04-14T00:04:44"
+     }
+    ],
+    "last_updated": "2026-04-14T00:04:44"
+   },
+   {
+    "id": "SEC10187",
+    "uid": "SEC10187_2",
+    "evse_id": "GB*SSM*ESEC10187*2",
+    "physical_reference": "SEC10187",
+    "location_id": 95471,
+    "status": "UNKNOWN",
+    "capabilities": [
+     "REMOTE_START_STOP_CAPABLE",
+     "RFID_READER"
+    ],
+    "connectors": [
+     {
+      "id": 2,
+      "standard": "IEC_62196_T2",
+      "format": "SOCKET",
+      "max_charge_rate": 22,
+      "power_type": "AC_3_PHASE",
+      "max_voltage": 415,
+      "max_amperage": 31,
+      "max_electric_power": 22000,
+      "tariff_ids": [
+       "8fee1cc4-2f30-435a-9edd-ed704383d38c"
+      ],
+      "last_updated": "2026-04-14T00:04:44"
+     }
+    ],
+    "last_updated": "2026-04-14T00:04:44"
+   }
+  ],
+  "time_zone": "Europe/London",
+  "facility": null,
+  "last_updated": "2026-04-14T00:04:44"
+ },
+ {
+  "id": 95487,
+  "party_id": "SSM",
+  "publish": true,
+  "country_code": "GB",
+  "name": "Loughborough Technology Centre",
+  "address": "Epinal Way",
+  "city": "Leicester",
+  "postal_code": "LE11 3GE",
+  "country": "GBR",
+  "coordinates": {
+   "latitude": "52.768959",
+   "longitude": "-1.223001"
+  },
+  "evses": [
+   {
+    "id": "SEC10087",
+    "uid": "SEC10087_1",
+    "evse_id": "GB*SSM*ESEC10087*1",
+    "physical_reference": "SEC10087",
+    "location_id": 95487,
+    "status": "UNKNOWN",
+    "capabilities": [
+     "REMOTE_START_STOP_CAPABLE",
+     "RFID_READER"
+    ],
+    "connectors": [
+     {
+      "id": 1,
+      "standard": "IEC_62196_T2",
+      "format": "SOCKET",
+      "max_charge_rate": 22,
+      "power_type": "AC_3_PHASE",
+      "max_voltage": 415,
+      "max_amperage": 31,
+      "max_electric_power": 22000,
+      "tariff_ids": [
+       "8fee1cc4-2f30-435a-9edd-ed704383d38c"
+      ],
+      "last_updated": "2026-04-14T00:04:59"
+     }
+    ],
+    "last_updated": "2026-04-14T00:04:59"
+   },
+   {
+    "id": "SEC10087",
+    "uid": "SEC10087_2",
+    "evse_id": "GB*SSM*ESEC10087*2",
+    "physical_reference": "SEC10087",
+    "location_id": 95487,
+    "status": "UNKNOWN",
+    "capabilities": [
+     "REMOTE_START_STOP_CAPABLE",
+     "RFID_READER"
+    ],
+    "connectors": [
+     {
+      "id": 2,
+      "standard": "IEC_62196_T2",
+      "format": "SOCKET",
+      "max_charge_rate": 22,
+      "power_type": "AC_3_PHASE",
+      "max_voltage": 415,
+      "max_amperage": 31,
+      "max_electric_power": 22000,
+      "tariff_ids": [
+       "8fee1cc4-2f30-435a-9edd-ed704383d38c"
+      ],
+      "last_updated": "2026-04-14T00:04:59"
+     }
+    ],
+    "last_updated": "2026-04-14T00:04:59"
+   }
+  ],
+  "time_zone": "Europe/London",
+  "facility": null,
+  "last_updated": "2026-04-14T00:04:59"
+ },
+ {
+  "id": 95491,
+  "party_id": "SSM",
+  "publish": true,
+  "country_code": "GB",
+  "name": "Championship Way Underground Car Park",
+  "address": "Championship Way",
+  "city": "Leicester",
+  "postal_code": "LE3 8RN",
+  "country": "GBR",
+  "coordinates": {
+   "latitude": "52.655991",
+   "longitude": "-1.189132"
+  },
+  "evses": [
+   {
+    "id": "SEC10091",
+    "uid": "SEC10091_1",
+    "evse_id": "GB*SSM*ESEC10091*1",
+    "physical_reference": "SEC10091",
+    "location_id": 95491,
+    "status": "UNKNOWN",
+    "capabilities": [
+     "REMOTE_START_STOP_CAPABLE",
+     "RFID_READER"
+    ],
+    "connectors": [
+     {
+      "id": 1,
+      "standard": "IEC_62196_T2",
+      "format": "SOCKET",
+      "max_charge_rate": 22,
+      "power_type": "AC_3_PHASE",
+      "max_voltage": 415,
+      "max_amperage": 31,
+      "max_electric_power": 22000,
+      "tariff_ids": [
+       "8fee1cc4-2f30-435a-9edd-ed704383d38c"
+      ],
+      "last_updated": "2026-04-14T00:04:44"
+     }
+    ],
+    "last_updated": "2026-04-14T00:04:44"
+   },
+   {
+    "id": "SEC10091",
+    "uid": "SEC10091_2",
+    "evse_id": "GB*SSM*ESEC10091*2",
+    "physical_reference": "SEC10091",
+    "location_id": 95491,
+    "status": "UNKNOWN",
+    "capabilities": [
+     "REMOTE_START_STOP_CAPABLE",
+     "RFID_READER"
+    ],
+    "connectors": [
+     {
+      "id": 2,
+      "standard": "IEC_62196_T2",
+      "format": "SOCKET",
+      "max_charge_rate": 22,
+      "power_type": "AC_3_PHASE",
+      "max_voltage": 415,
+      "max_amperage": 31,
+      "max_electric_power": 22000,
+      "tariff_ids": [
+       "8fee1cc4-2f30-435a-9edd-ed704383d38c"
+      ],
+      "last_updated": "2026-04-14T00:04:44"
+     }
+    ],
+    "last_updated": "2026-04-14T00:04:44"
+   },
+   {
+    "id": "SEC10090",
+    "uid": "SEC10090_1",
+    "evse_id": "GB*SSM*ESEC10090*1",
+    "physical_reference": "SEC10090",
+    "location_id": 95491,
+    "status": "UNKNOWN",
+    "capabilities": [
+     "REMOTE_START_STOP_CAPABLE",
+     "RFID_READER"
+    ],
+    "connectors": [
+     {
+      "id": 1,
+      "standard": "IEC_62196_T2",
+      "format": "SOCKET",
+      "max_charge_rate": 22,
+      "power_type": "AC_3_PHASE",
+      "max_voltage": 415,
+      "max_amperage": 31,
+      "max_electric_power": 22000,
+      "tariff_ids": [
+       "8fee1cc4-2f30-435a-9edd-ed704383d38c"
+      ],
+      "last_updated": "2026-04-14T00:04:44"
+     }
+    ],
+    "last_updated": "2026-04-14T00:04:44"
+   },
+   {
+    "id": "SEC10090",
+    "uid": "SEC10090_2",
+    "evse_id": "GB*SSM*ESEC10090*2",
+    "physical_reference": "SEC10090",
+    "location_id": 95491,
+    "status": "UNKNOWN",
+    "capabilities": [
+     "REMOTE_START_STOP_CAPABLE",
+     "RFID_READER"
+    ],
+    "connectors": [
+     {
+      "id": 2,
+      "standard": "IEC_62196_T2",
+      "format": "SOCKET",
+      "max_charge_rate": 22,
+      "power_type": "AC_3_PHASE",
+      "max_voltage": 415,
+      "max_amperage": 31,
+      "max_electric_power": 22000,
+      "tariff_ids": [
+       "8fee1cc4-2f30-435a-9edd-ed704383d38c"
+      ],
+      "last_updated": "2026-04-14T00:04:44"
+     }
+    ],
+    "last_updated": "2026-04-14T00:04:44"
+   }
+  ],
+  "time_zone": "Europe/London",
+  "facility": null,
+  "last_updated": "2026-04-14T00:04:44"
+ }
+]

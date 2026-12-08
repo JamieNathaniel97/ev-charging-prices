@@ -1,0 +1,543 @@
+[
+ {
+  "country_code": "GB",
+  "party_id": "GPT",
+  "id": "0f7d6969-ed60-4011-907d-a79700d2380f",
+  "publish": true,
+  "publish_allowed_to": null,
+  "name": "Memorial Park & Ride",
+  "address": "Kenilworth Road",
+  "city": "Coventry",
+  "postal_code": "CV3 6PT",
+  "state": null,
+  "country": "GBR",
+  "coordinates": {
+   "latitude": "52.392408",
+   "longitude": "-1.528444"
+  },
+  "related_locations": null,
+  "parking_type": "PARKING_LOT",
+  "evses": [
+   {
+    "uid": "01d9aefe-eeaf-420a-ad04-a79700e1b630",
+    "evse_id": "GB*GPT*EBCKSMWMZDXDJRKHE1L17QJQRU",
+    "status": "OUTOFORDER",
+    "status_schedule": null,
+    "capabilities": [
+     "REMOTE_START_STOP_CAPABLE",
+     "RFID_READER",
+     "UNLOCK_CAPABLE"
+    ],
+    "connectors": [
+     {
+      "id": "1",
+      "standard": "IEC_62196_T2",
+      "format": "SOCKET",
+      "power_type": "AC_1_PHASE",
+      "max_voltage": 240,
+      "max_amperage": 29,
+      "max_electric_power": 7000,
+      "tariff_ids": [
+       "5bf0cb66-cb2b-4321-9658-b50e0077c235"
+      ],
+      "terms_and_conditions": null,
+      "last_updated": "2026-07-01T20:45:04Z"
+     }
+    ],
+    "floor_level": null,
+    "coordinates": {
+     "latitude": "52.392363",
+     "longitude": "-1.528444"
+    },
+    "physical_reference": "GP10199",
+    "directions": [],
+    "parking_restrictions": [],
+    "images": null,
+    "last_updated": "2026-07-01T20:45:04Z"
+   },
+   {
+    "uid": "847304dd-a2df-440a-91d1-a79700e1cae8",
+    "evse_id": "GB*GPT*E1LBCH53NNVC86AAJ41V9SN5MW5",
+    "status": "OUTOFORDER",
+    "status_schedule": null,
+    "capabilities": [
+     "REMOTE_START_STOP_CAPABLE",
+     "RFID_READER",
+     "UNLOCK_CAPABLE"
+    ],
+    "connectors": [
+     {
+      "id": "2",
+      "standard": "IEC_62196_T2",
+      "format": "SOCKET",
+      "power_type": "AC_1_PHASE",
+      "max_voltage": 240,
+      "max_amperage": 29,
+      "max_electric_power": 7000,
+      "tariff_ids": [
+       "5bf0cb66-cb2b-4321-9658-b50e0077c235"
+      ],
+      "terms_and_conditions": null,
+      "last_updated": "2026-07-01T20:45:04Z"
+     }
+    ],
+    "floor_level": null,
+    "coordinates": {
+     "latitude": "52.392363",
+     "longitude": "-1.528444"
+    },
+    "physical_reference": "GP10199",
+    "directions": [],
+    "parking_restrictions": [],
+    "images": null,
+    "last_updated": "2026-07-01T20:45:04Z"
+   },
+   {
+    "uid": "46042bc8-e089-400a-9ab8-a79700e16b10",
+    "evse_id": "GB*GPT*E3UAQ7928VKR4ABMXHQY4VDJ9N",
+    "status": "AVAILABLE",
+    "status_schedule": null,
+    "capabilities": [
+     "REMOTE_START_STOP_CAPABLE",
+     "RFID_READER",
+     "UNLOCK_CAPABLE"
+    ],
+    "connectors": [
+     {
+      "id": "1",
+      "standard": "IEC_62196_T2",
+      "format": "SOCKET",
+      "power_type": "AC_1_PHASE",
+      "max_voltage": 240,
+      "max_amperage": 29,
+      "max_electric_power": 7000,
+      "tariff_ids": [
+       "5bf0cb66-cb2b-4321-9658-b50e0077c235"
+      ],
+      "terms_and_conditions": null,
+      "last_updated": "2026-11-08T10:48:32Z"
+     }
+    ],
+    "floor_level": null,
+    "coordinates": {
+     "latitude": "52.392408",
+     "longitude": "-1.528370"
+    },
+    "physical_reference": "GP10198",
+    "directions": [],
+    "parking_restrictions": [],
+    "images": null,
+    "last_updated": "2026-11-08T10:48:32Z"
+   },
+   {
+    "uid": "736aab10-7a0f-4f0a-a153-a79700e17ef6",
+    "evse_id": "GB*GPT*E1PJ3SUHQUHYQJKPV7851HLMHW8",
+    "status": "AVAILABLE",
+    "status_schedule": null,
+    "capabilities": [
+     "REMOTE_START_STOP_CAPABLE",
+     "RFID_READER",
+     "UNLOCK_CAPABLE"
+    ],
+    "connectors": [
+     {
+      "id": "2",
+      "standard": "IEC_62196_T2",
+      "format": "SOCKET",
+      "power_type": "AC_1_PHASE",
+      "max_voltage": 240,
+      "max_amperage": 29,
+      "max_electric_power": 7000,
+      "tariff_ids": [
+       "5bf0cb66-cb2b-4321-9658-b50e0077c235"
+      ],
+      "terms_and_conditions": null,
+      "last_updated": "2026-11-16T19:53:33Z"
+     }
+    ],
+    "floor_level": null,
+    "coordinates": {
+     "latitude": "52.392408",
+     "longitude": "-1.528370"
+    },
+    "physical_reference": "GP10198",
+    "directions": [],
+    "parking_restrictions": [],
+    "images": null,
+    "last_updated": "2026-11-16T19:53:33Z"
+   }
+  ],
+  "directions": [],
+  "operator": null,
+  "suboperator": null,
+  "owner": {
+   "name": "GeniePoint",
+   "website": "https://drivers.geniepoint.co.uk/",
+   "logo": {
+    "url": "https://geniepoint.co.uk/ds/Content/images/equans-geniepoint-logo.svg",
+    "thumbnail": null,
+    "category": "NETWORK",
+    "type": "svg",
+    "width": 0,
+    "height": 0
+   }
+  },
+  "facilities": [],
+  "time_zone": "Europe/London",
+  "opening_times": null,
+  "charging_when_closed": false,
+  "images": null,
+  "energy_mix": null,
+  "last_updated": "2024-12-02T11:33:11Z"
+ },
+ {
+  "country_code": "GB",
+  "party_id": "GPT",
+  "id": "f8564b6b-9f1c-4711-b06f-abf100555fa4",
+  "publish": true,
+  "publish_allowed_to": null,
+  "name": "Asda Worksop",
+  "address": "Highgrounds Way",
+  "city": "Worksop",
+  "postal_code": "S80 3AF",
+  "state": null,
+  "country": "GBR",
+  "coordinates": {
+   "latitude": "53.312318",
+   "longitude": "-1.141494"
+  },
+  "related_locations": null,
+  "parking_type": "PARKING_LOT",
+  "evses": [
+   {
+    "uid": "bccfbd8a-c215-460a-b0a2-ab7401092cfa",
+    "evse_id": "GB*GPT*E1QD9QSA3CTJBG0Z2NR1GYZ5UV8",
+    "status": "OUTOFORDER",
+    "status_schedule": null,
+    "capabilities": [
+     "REMOTE_START_STOP_CAPABLE",
+     "RFID_READER",
+     "UNLOCK_CAPABLE"
+    ],
+    "connectors": [
+     {
+      "id": "1",
+      "standard": "IEC_62196_T2",
+      "format": "SOCKET",
+      "power_type": "AC_3_PHASE",
+      "max_voltage": 240,
+      "max_amperage": 31,
+      "max_electric_power": 22000,
+      "tariff_ids": [
+       "7fa4a234-9a8c-4821-b1c8-b20a004c2862"
+      ],
+      "terms_and_conditions": null,
+      "last_updated": "2026-05-31T20:10:07Z"
+     }
+    ],
+    "floor_level": null,
+    "coordinates": {
+     "latitude": "53.312318",
+     "longitude": "-1.141419"
+    },
+    "physical_reference": "GP11393",
+    "directions": [],
+    "parking_restrictions": [],
+    "images": null,
+    "last_updated": "2026-05-31T20:10:07Z"
+   },
+   {
+    "uid": "7149655a-9486-480a-80a7-ab7401092cfa",
+    "evse_id": "GB*GPT*E1QD9QSA3CTJKQ48AUYZF8BA4FC",
+    "status": "OUTOFORDER",
+    "status_schedule": null,
+    "capabilities": [
+     "REMOTE_START_STOP_CAPABLE",
+     "RFID_READER",
+     "UNLOCK_CAPABLE"
+    ],
+    "connectors": [
+     {
+      "id": "2",
+      "standard": "CHADEMO",
+      "format": "CABLE",
+      "power_type": "DC",
+      "max_voltage": 400,
+      "max_amperage": 125,
+      "max_electric_power": 50000,
+      "tariff_ids": [
+       "71b47b41-cd87-4e21-9936-b20a004c2862"
+      ],
+      "terms_and_conditions": null,
+      "last_updated": "2026-05-31T20:10:07Z"
+     }
+    ],
+    "floor_level": null,
+    "coordinates": {
+     "latitude": "53.312318",
+     "longitude": "-1.141419"
+    },
+    "physical_reference": "GP11393",
+    "directions": [],
+    "parking_restrictions": [],
+    "images": null,
+    "last_updated": "2026-05-31T20:10:07Z"
+   },
+   {
+    "uid": "f2c31eaf-87e0-4c0a-ab6d-ab7401092cfa",
+    "evse_id": "GB*GPT*E1QD9QSA3CTFNQ7H151MNJ1S303",
+    "status": "OUTOFORDER",
+    "status_schedule": null,
+    "capabilities": [
+     "REMOTE_START_STOP_CAPABLE",
+     "RFID_READER",
+     "UNLOCK_CAPABLE"
+    ],
+    "connectors": [
+     {
+      "id": "3",
+      "standard": "IEC_62196_T2_COMBO",
+      "format": "CABLE",
+      "power_type": "DC",
+      "max_voltage": 400,
+      "max_amperage": 125,
+      "max_electric_power": 50000,
+      "tariff_ids": [
+       "71b47b41-cd87-4e21-9936-b20a004c2862"
+      ],
+      "terms_and_conditions": null,
+      "last_updated": "2026-05-31T20:10:07Z"
+     }
+    ],
+    "floor_level": null,
+    "coordinates": {
+     "latitude": "53.312318",
+     "longitude": "-1.141419"
+    },
+    "physical_reference": "GP11393",
+    "directions": [],
+    "parking_restrictions": [],
+    "images": null,
+    "last_updated": "2026-05-31T20:10:07Z"
+   }
+  ],
+  "directions": [],
+  "operator": null,
+  "suboperator": null,
+  "owner": {
+   "name": "GeniePoint",
+   "website": "https://drivers.geniepoint.co.uk/",
+   "logo": {
+    "url": "https://geniepoint.co.uk/ds/Content/images/equans-geniepoint-logo.svg",
+    "thumbnail": null,
+    "category": "NETWORK",
+    "type": "svg",
+    "width": 0,
+    "height": 0
+   }
+  },
+  "facilities": [],
+  "time_zone": "Europe/London",
+  "opening_times": null,
+  "charging_when_closed": false,
+  "images": null,
+  "energy_mix": null,
+  "last_updated": "2024-11-11T10:52:16Z"
+ },
+ {
+  "country_code": "GB",
+  "party_id": "GPT",
+  "id": "e52bc8ea-4056-4e11-9b60-b07000f60ff3",
+  "publish": true,
+  "publish_allowed_to": null,
+  "name": "Premier Inn Stourbridge Town Centre",
+  "address": "Birmingham Street",
+  "city": "Stourbridge",
+  "postal_code": "DY8 1JR",
+  "state": null,
+  "country": "GBR",
+  "coordinates": {
+   "latitude": "52.457859",
+   "longitude": "-2.140172"
+  },
+  "related_locations": null,
+  "parking_type": "PARKING_LOT",
+  "evses": [
+   {
+    "uid": "e5180e63-066d-420a-b6d3-b07000f61027",
+    "evse_id": "GB*GPT*E940L68CD0L6LXR8YF30EYMZ79",
+    "status": "AVAILABLE",
+    "status_schedule": null,
+    "capabilities": [
+     "REMOTE_START_STOP_CAPABLE",
+     "RFID_READER",
+     "UNLOCK_CAPABLE",
+     "CREDIT_CARD_PAYABLE"
+    ],
+    "connectors": [
+     {
+      "id": "1",
+      "standard": "IEC_62196_T2",
+      "format": "CABLE",
+      "power_type": "AC_3_PHASE",
+      "max_voltage": 240,
+      "max_amperage": 60,
+      "max_electric_power": 43000,
+      "tariff_ids": [
+       "6687b56e-782f-4f21-927d-b4a8017b92a2",
+       "fdca1466-c9d2-4621-b220-b4a8017b92a2"
+      ],
+      "terms_and_conditions": null,
+      "last_updated": "2026-12-08T09:24:34Z"
+     }
+    ],
+    "floor_level": null,
+    "coordinates": {
+     "latitude": "52.457859",
+     "longitude": "-2.140172"
+    },
+    "physical_reference": "GP14648",
+    "directions": [
+     {
+      "language": "en",
+      "text": "Located in Hotel Car Park"
+     }
+    ],
+    "parking_restrictions": [
+     "PLUGGED",
+     "CUSTOMERS"
+    ],
+    "images": null,
+    "last_updated": "2026-12-08T09:24:34Z"
+   },
+   {
+    "uid": "aad10189-8ba4-4e0a-9dc5-b07000f61027",
+    "evse_id": "GB*GPT*E940L68CD0KGGEZ04B44UG909F",
+    "status": "CHARGING",
+    "status_schedule": null,
+    "capabilities": [
+     "REMOTE_START_STOP_CAPABLE",
+     "RFID_READER",
+     "UNLOCK_CAPABLE",
+     "CREDIT_CARD_PAYABLE"
+    ],
+    "connectors": [
+     {
+      "id": "2",
+      "standard": "IEC_62196_T2_COMBO",
+      "format": "CABLE",
+      "power_type": "DC",
+      "max_voltage": 400,
+      "max_amperage": 125,
+      "max_electric_power": 50000,
+      "tariff_ids": [
+       "6687b56e-782f-4f21-927d-b4a8017b92a2",
+       "fdca1466-c9d2-4621-b220-b4a8017b92a2"
+      ],
+      "terms_and_conditions": null,
+      "last_updated": "2026-12-08T19:51:36Z"
+     }
+    ],
+    "floor_level": null,
+    "coordinates": {
+     "latitude": "52.457859",
+     "longitude": "-2.140172"
+    },
+    "physical_reference": "GP14648",
+    "directions": [
+     {
+      "language": "en",
+      "text": "Located in Hotel Car Park"
+     }
+    ],
+    "parking_restrictions": [
+     "PLUGGED",
+     "CUSTOMERS"
+    ],
+    "images": null,
+    "last_updated": "2026-12-08T19:51:36Z"
+   },
+   {
+    "uid": "af0b4d1a-f6b7-4e0a-86a4-b07000f61027",
+    "evse_id": "GB*GPT*E940L68CD0HTUK5HQ8QYZCSXJA",
+    "status": "AVAILABLE",
+    "status_schedule": null,
+    "capabilities": [
+     "REMOTE_START_STOP_CAPABLE",
+     "RFID_READER",
+     "UNLOCK_CAPABLE",
+     "CREDIT_CARD_PAYABLE"
+    ],
+    "connectors": [
+     {
+      "id": "3",
+      "standard": "CHADEMO",
+      "format": "CABLE",
+      "power_type": "DC",
+      "max_voltage": 400,
+      "max_amperage": 125,
+      "max_electric_power": 50000,
+      "tariff_ids": [
+       "6687b56e-782f-4f21-927d-b4a8017b92a2",
+       "fdca1466-c9d2-4621-b220-b4a8017b92a2"
+      ],
+      "terms_and_conditions": null,
+      "last_updated": "2026-12-08T09:24:34Z"
+     }
+    ],
+    "floor_level": null,
+    "coordinates": {
+     "latitude": "52.457859",
+     "longitude": "-2.140172"
+    },
+    "physical_reference": "GP14648",
+    "directions": [
+     {
+      "language": "en",
+      "text": "Located in Hotel Car Park"
+     }
+    ],
+    "parking_restrictions": [
+     "PLUGGED",
+     "CUSTOMERS"
+    ],
+    "images": null,
+    "last_updated": "2026-12-08T09:24:34Z"
+   }
+  ],
+  "directions": [
+   {
+    "language": "en",
+    "text": "Located in Hotel Car Park"
+   }
+  ],
+  "operator": null,
+  "suboperator": null,
+  "owner": {
+   "name": "GeniePoint",
+   "website": "https://drivers.geniepoint.co.uk/",
+   "logo": {
+    "url": "https://geniepoint.co.uk/ds/Content/images/equans-geniepoint-logo.svg",
+    "thumbnail": null,
+    "category": "NETWORK",
+    "type": "svg",
+    "width": 0,
+    "height": 0
+   }
+  },
+  "facilities": [
+   "HOTEL"
+  ],
+  "time_zone": "Europe/London",
+  "opening_times": {
+   "twentyfourseven": true,
+   "regular_hours": [],
+   "exceptional_openings": [],
+   "exceptional_closings": []
+  },
+  "charging_when_closed": false,
+  "images": null,
+  "energy_mix": null,
+  "last_updated": "2024-10-29T13:30:00Z"
+ }
+]

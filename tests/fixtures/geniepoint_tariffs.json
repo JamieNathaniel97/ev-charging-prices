@@ -1,0 +1,702 @@
+[
+ {
+  "country_code": "GB",
+  "party_id": "GPT",
+  "id": "27919255-a686-4921-a522-a92100c65245",
+  "currency": "GBP",
+  "type": "REGULAR",
+  "tariff_alt_text": [
+   {
+    "language": "en",
+    "text": "Tariff_Fast014b9c2a-f7db-410d-85e1-a92001097d2e"
+   }
+  ],
+  "tariff_alt_url": null,
+  "min_price": null,
+  "max_price": null,
+  "elements": [
+   {
+    "price_components": [
+     {
+      "type": "ENERGY",
+      "price": 0.25,
+      "vat": 20.0,
+      "step_size": 1
+     },
+     {
+      "type": "TIME",
+      "price": 0.0,
+      "vat": 20.0,
+      "step_size": 1
+     },
+     {
+      "type": "FLAT",
+      "price": 0.42,
+      "vat": 20.0,
+      "step_size": 1
+     }
+    ],
+    "restrictions": null
+   },
+   {
+    "price_components": [
+     {
+      "type": "PARKING_TIME",
+      "price": 0.0,
+      "vat": 20.0,
+      "step_size": 0
+     }
+    ],
+    "restrictions": {
+     "start_time": null,
+     "end_time": null,
+     "start_date": null,
+     "end_date": null,
+     "min_kwh": null,
+     "max_kwh": null,
+     "min_current": null,
+     "max_current": null,
+     "min_power": null,
+     "max_power": null,
+     "min_duration": 0,
+     "day_of_week": null,
+     "reservation": null
+    }
+   }
+  ],
+  "start_date_time": null,
+  "end_date_time": null,
+  "energy_mix": null,
+  "last_updated": "2018-07-18T12:02:03Z"
+ },
+ {
+  "country_code": "GB",
+  "party_id": "GPT",
+  "id": "195ce413-745a-4f21-bce2-a92100c65245",
+  "currency": "GBP",
+  "type": "REGULAR",
+  "tariff_alt_text": [
+   {
+    "language": "en",
+    "text": "Tariff_Rapid014b9c2a-f7db-410d-85e1-a92001097d2e"
+   }
+  ],
+  "tariff_alt_url": null,
+  "min_price": null,
+  "max_price": null,
+  "elements": [
+   {
+    "price_components": [
+     {
+      "type": "ENERGY",
+      "price": 0.25,
+      "vat": 20.0,
+      "step_size": 1
+     },
+     {
+      "type": "TIME",
+      "price": 0.0,
+      "vat": 20.0,
+      "step_size": 1
+     },
+     {
+      "type": "FLAT",
+      "price": 0.83,
+      "vat": 20.0,
+      "step_size": 1
+     }
+    ],
+    "restrictions": null
+   },
+   {
+    "price_components": [
+     {
+      "type": "PARKING_TIME",
+      "price": 8.33,
+      "vat": 20.0,
+      "step_size": 3600
+     }
+    ],
+    "restrictions": {
+     "start_time": null,
+     "end_time": null,
+     "start_date": null,
+     "end_date": null,
+     "min_kwh": null,
+     "max_kwh": null,
+     "min_current": null,
+     "max_current": null,
+     "min_power": null,
+     "max_power": null,
+     "min_duration": 3600,
+     "day_of_week": null,
+     "reservation": null
+    }
+   }
+  ],
+  "start_date_time": null,
+  "end_date_time": null,
+  "energy_mix": null,
+  "last_updated": "2021-01-19T10:40:21Z"
+ },
+ {
+  "country_code": "GB",
+  "party_id": "GPT",
+  "id": "543309c4-597d-4021-a0c1-b3bc00db992b",
+  "currency": "GBP",
+  "type": "AD_HOC_PAYMENT",
+  "tariff_alt_text": [
+   {
+    "language": "en",
+    "text": "Tariff_Contactless_Rapida17d4e4c-0c35-480d-b593-b3aa00c8fa2d"
+   }
+  ],
+  "tariff_alt_url": null,
+  "min_price": null,
+  "max_price": null,
+  "elements": [
+   {
+    "price_components": [
+     {
+      "type": "ENERGY",
+      "price": 0.69,
+      "vat": 20.0,
+      "step_size": 1
+     },
+     {
+      "type": "TIME",
+      "price": 0.0,
+      "vat": 20.0,
+      "step_size": 1
+     },
+     {
+      "type": "FLAT",
+      "price": 0.0,
+      "vat": 20.0,
+      "step_size": 1
+     }
+    ],
+    "restrictions": null
+   },
+   {
+    "price_components": [
+     {
+      "type": "PARKING_TIME",
+      "price": 5.56,
+      "vat": 20.0,
+      "step_size": 5400
+     }
+    ],
+    "restrictions": {
+     "start_time": null,
+     "end_time": null,
+     "start_date": null,
+     "end_date": null,
+     "min_kwh": null,
+     "max_kwh": null,
+     "min_current": null,
+     "max_current": null,
+     "min_power": null,
+     "max_power": null,
+     "min_duration": 5400,
+     "day_of_week": null,
+     "reservation": null
+    }
+   }
+  ],
+  "start_date_time": null,
+  "end_date_time": null,
+  "energy_mix": null,
+  "last_updated": "2025-12-23T13:19:31Z"
+ },
+ {
+  "country_code": "GB",
+  "party_id": "GPT",
+  "id": "4b58746f-755b-4221-afe1-b3bc00db992b",
+  "currency": "GBP",
+  "type": "REGULAR",
+  "tariff_alt_text": [
+   {
+    "language": "en",
+    "text": "Tariff_Rapida17d4e4c-0c35-480d-b593-b3aa00c8fa2d"
+   }
+  ],
+  "tariff_alt_url": null,
+  "min_price": null,
+  "max_price": null,
+  "elements": [
+   {
+    "price_components": [
+     {
+      "type": "ENERGY",
+      "price": 0.69,
+      "vat": 20.0,
+      "step_size": 1
+     },
+     {
+      "type": "TIME",
+      "price": 0.0,
+      "vat": 20.0,
+      "step_size": 1
+     },
+     {
+      "type": "FLAT",
+      "price": 0.0,
+      "vat": 20.0,
+      "step_size": 1
+     }
+    ],
+    "restrictions": null
+   },
+   {
+    "price_components": [
+     {
+      "type": "PARKING_TIME",
+      "price": 5.56,
+      "vat": 20.0,
+      "step_size": 5400
+     }
+    ],
+    "restrictions": {
+     "start_time": null,
+     "end_time": null,
+     "start_date": null,
+     "end_date": null,
+     "min_kwh": null,
+     "max_kwh": null,
+     "min_current": null,
+     "max_current": null,
+     "min_power": null,
+     "max_power": null,
+     "min_duration": 5400,
+     "day_of_week": null,
+     "reservation": null
+    }
+   }
+  ],
+  "start_date_time": null,
+  "end_date_time": null,
+  "energy_mix": null,
+  "last_updated": "2025-12-23T13:19:31Z"
+ },
+ {
+  "country_code": "GB",
+  "party_id": "GPT",
+  "id": "1860de1a-c9b1-4d21-8f26-b3bc00db992b",
+  "currency": "GBP",
+  "type": "AD_HOC_PAYMENT",
+  "tariff_alt_text": [
+   {
+    "language": "en",
+    "text": "Tariff_Contactless_Fasta17d4e4c-0c35-480d-b593-b3aa00c8fa2d"
+   }
+  ],
+  "tariff_alt_url": null,
+  "min_price": null,
+  "max_price": null,
+  "elements": [
+   {
+    "price_components": [
+     {
+      "type": "ENERGY",
+      "price": 0.69,
+      "vat": 20.0,
+      "step_size": 1
+     },
+     {
+      "type": "TIME",
+      "price": 0.0,
+      "vat": 20.0,
+      "step_size": 1
+     },
+     {
+      "type": "FLAT",
+      "price": 0.0,
+      "vat": 20.0,
+      "step_size": 1
+     }
+    ],
+    "restrictions": null
+   },
+   {
+    "price_components": [
+     {
+      "type": "PARKING_TIME",
+      "price": 5.56,
+      "vat": 20.0,
+      "step_size": 5400
+     }
+    ],
+    "restrictions": {
+     "start_time": null,
+     "end_time": null,
+     "start_date": null,
+     "end_date": null,
+     "min_kwh": null,
+     "max_kwh": null,
+     "min_current": null,
+     "max_current": null,
+     "min_power": null,
+     "max_power": null,
+     "min_duration": 5400,
+     "day_of_week": null,
+     "reservation": null
+    }
+   }
+  ],
+  "start_date_time": null,
+  "end_date_time": null,
+  "energy_mix": null,
+  "last_updated": "2025-12-23T13:19:31Z"
+ },
+ {
+  "country_code": "GB",
+  "party_id": "GPT",
+  "id": "7fa93412-f792-4521-9025-b3bc00db992b",
+  "currency": "GBP",
+  "type": "REGULAR",
+  "tariff_alt_text": [
+   {
+    "language": "en",
+    "text": "Tariff_Fasta17d4e4c-0c35-480d-b593-b3aa00c8fa2d"
+   }
+  ],
+  "tariff_alt_url": null,
+  "min_price": null,
+  "max_price": null,
+  "elements": [
+   {
+    "price_components": [
+     {
+      "type": "ENERGY",
+      "price": 0.69,
+      "vat": 20.0,
+      "step_size": 1
+     },
+     {
+      "type": "TIME",
+      "price": 0.0,
+      "vat": 20.0,
+      "step_size": 1
+     },
+     {
+      "type": "FLAT",
+      "price": 0.0,
+      "vat": 20.0,
+      "step_size": 1
+     }
+    ],
+    "restrictions": null
+   },
+   {
+    "price_components": [
+     {
+      "type": "PARKING_TIME",
+      "price": 5.56,
+      "vat": 20.0,
+      "step_size": 5400
+     }
+    ],
+    "restrictions": {
+     "start_time": null,
+     "end_time": null,
+     "start_date": null,
+     "end_date": null,
+     "min_kwh": null,
+     "max_kwh": null,
+     "min_current": null,
+     "max_current": null,
+     "min_power": null,
+     "max_power": null,
+     "min_duration": 5400,
+     "day_of_week": null,
+     "reservation": null
+    }
+   }
+  ],
+  "start_date_time": null,
+  "end_date_time": null,
+  "energy_mix": null,
+  "last_updated": "2025-12-23T13:19:31Z"
+ },
+ {
+  "country_code": "GB",
+  "party_id": "GPT",
+  "id": "e57cc67f-2cf6-4521-b20a-b20a004c2862",
+  "currency": "GBP",
+  "type": "AD_HOC_PAYMENT",
+  "tariff_alt_text": [
+   {
+    "language": "en",
+    "text": "Tariff_Contactless_Rapidc9d00567-ed6b-480d-9650-abf100547996"
+   }
+  ],
+  "tariff_alt_url": null,
+  "min_price": null,
+  "max_price": null,
+  "elements": [
+   {
+    "price_components": [
+     {
+      "type": "ENERGY",
+      "price": 0.52,
+      "vat": 20.0,
+      "step_size": 1
+     },
+     {
+      "type": "TIME",
+      "price": 0.0,
+      "vat": 20.0,
+      "step_size": 1
+     },
+     {
+      "type": "FLAT",
+      "price": 0.0,
+      "vat": 20.0,
+      "step_size": 1
+     }
+    ],
+    "restrictions": null
+   },
+   {
+    "price_components": [
+     {
+      "type": "PARKING_TIME",
+      "price": 0.0,
+      "vat": 20.0,
+      "step_size": 0
+     }
+    ],
+    "restrictions": {
+     "start_time": null,
+     "end_time": null,
+     "start_date": null,
+     "end_date": null,
+     "min_kwh": null,
+     "max_kwh": null,
+     "min_current": null,
+     "max_current": null,
+     "min_power": null,
+     "max_power": null,
+     "min_duration": 0,
+     "day_of_week": null,
+     "reservation": null
+    }
+   }
+  ],
+  "start_date_time": null,
+  "end_date_time": null,
+  "energy_mix": null,
+  "last_updated": "2024-10-15T04:37:16Z"
+ },
+ {
+  "country_code": "GB",
+  "party_id": "GPT",
+  "id": "71b47b41-cd87-4e21-9936-b20a004c2862",
+  "currency": "GBP",
+  "type": "REGULAR",
+  "tariff_alt_text": [
+   {
+    "language": "en",
+    "text": "Tariff_Rapidc9d00567-ed6b-480d-9650-abf100547996"
+   }
+  ],
+  "tariff_alt_url": null,
+  "min_price": null,
+  "max_price": null,
+  "elements": [
+   {
+    "price_components": [
+     {
+      "type": "ENERGY",
+      "price": 0.52,
+      "vat": 20.0,
+      "step_size": 1
+     },
+     {
+      "type": "TIME",
+      "price": 0.0,
+      "vat": 20.0,
+      "step_size": 1
+     },
+     {
+      "type": "FLAT",
+      "price": 0.0,
+      "vat": 20.0,
+      "step_size": 1
+     }
+    ],
+    "restrictions": null
+   },
+   {
+    "price_components": [
+     {
+      "type": "PARKING_TIME",
+      "price": 0.0,
+      "vat": 20.0,
+      "step_size": 0
+     }
+    ],
+    "restrictions": {
+     "start_time": null,
+     "end_time": null,
+     "start_date": null,
+     "end_date": null,
+     "min_kwh": null,
+     "max_kwh": null,
+     "min_current": null,
+     "max_current": null,
+     "min_power": null,
+     "max_power": null,
+     "min_duration": 0,
+     "day_of_week": null,
+     "reservation": null
+    }
+   }
+  ],
+  "start_date_time": null,
+  "end_date_time": null,
+  "energy_mix": null,
+  "last_updated": "2024-10-15T04:37:16Z"
+ },
+ {
+  "country_code": "GB",
+  "party_id": "GPT",
+  "id": "7fa4a234-9a8c-4821-b1c8-b20a004c2862",
+  "currency": "GBP",
+  "type": "REGULAR",
+  "tariff_alt_text": [
+   {
+    "language": "en",
+    "text": "Tariff_Fastc9d00567-ed6b-480d-9650-abf100547996"
+   }
+  ],
+  "tariff_alt_url": null,
+  "min_price": null,
+  "max_price": null,
+  "elements": [
+   {
+    "price_components": [
+     {
+      "type": "ENERGY",
+      "price": 0.37,
+      "vat": 20.0,
+      "step_size": 1
+     },
+     {
+      "type": "TIME",
+      "price": 0.0,
+      "vat": 20.0,
+      "step_size": 1
+     },
+     {
+      "type": "FLAT",
+      "price": 0.0,
+      "vat": 20.0,
+      "step_size": 1
+     }
+    ],
+    "restrictions": null
+   },
+   {
+    "price_components": [
+     {
+      "type": "PARKING_TIME",
+      "price": 0.0,
+      "vat": 20.0,
+      "step_size": 0
+     }
+    ],
+    "restrictions": {
+     "start_time": null,
+     "end_time": null,
+     "start_date": null,
+     "end_date": null,
+     "min_kwh": null,
+     "max_kwh": null,
+     "min_current": null,
+     "max_current": null,
+     "min_power": null,
+     "max_power": null,
+     "min_duration": 0,
+     "day_of_week": null,
+     "reservation": null
+    }
+   }
+  ],
+  "start_date_time": null,
+  "end_date_time": null,
+  "energy_mix": null,
+  "last_updated": "2024-10-15T04:37:16Z"
+ },
+ {
+  "country_code": "GB",
+  "party_id": "GPT",
+  "id": "33902084-3533-4821-ad39-b20a004c2862",
+  "currency": "GBP",
+  "type": "AD_HOC_PAYMENT",
+  "tariff_alt_text": [
+   {
+    "language": "en",
+    "text": "Tariff_Contactless_Fastc9d00567-ed6b-480d-9650-abf100547996"
+   }
+  ],
+  "tariff_alt_url": null,
+  "min_price": null,
+  "max_price": null,
+  "elements": [
+   {
+    "price_components": [
+     {
+      "type": "ENERGY",
+      "price": 0.37,
+      "vat": 20.0,
+      "step_size": 1
+     },
+     {
+      "type": "TIME",
+      "price": 0.0,
+      "vat": 20.0,
+      "step_size": 1
+     },
+     {
+      "type": "FLAT",
+      "price": 0.0,
+      "vat": 20.0,
+      "step_size": 1
+     }
+    ],
+    "restrictions": null
+   },
+   {
+    "price_components": [
+     {
+      "type": "PARKING_TIME",
+      "price": 0.0,
+      "vat": 20.0,
+      "step_size": 0
+     }
+    ],
+    "restrictions": {
+     "start_time": null,
+     "end_time": null,
+     "start_date": null,
+     "end_date": null,
+     "min_kwh": null,
+     "max_kwh": null,
+     "min_current": null,
+     "max_current": null,
+     "min_power": null,
+     "max_power": null,
+     "min_duration": 0,
+     "day_of_week": null,
+     "reservation": null
+    }
+   }
+  ],
+  "start_date_time": null,
+  "end_date_time": null,
+  "energy_mix": null,
+  "last_updated": "2024-10-15T04:37:16Z"
+ }
+]

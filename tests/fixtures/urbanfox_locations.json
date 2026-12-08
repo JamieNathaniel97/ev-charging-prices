@@ -1,0 +1,284 @@
+[
+ {
+  "country_code": "GB",
+  "party_id": "UFX",
+  "id": "a3fd8158-a28a-4e2e-b5f4-713935d53f64",
+  "publish": true,
+  "name": "Roseangle Car Park",
+  "address": "Roseangle Car Park",
+  "city": "Dundee",
+  "country": "GBR",
+  "coordinates": {
+   "latitude": "56.4527444",
+   "longitude": "-2.986393"
+  },
+  "time_zone": "Europe/London",
+  "evses": [
+   {
+    "uid": "2fbad902-f5d0-42e9-ba85-cd92f8e8d3a7",
+    "status": "CHARGING",
+    "connectors": [
+     {
+      "id": "f66abb00-1d45-4d63-a1db-4cc8e7669c69",
+      "standard": "IEC_62196_T2",
+      "format": "SOCKET",
+      "power_type": "AC_1_PHASE",
+      "max_voltage": 230,
+      "max_amperage": 30,
+      "tariff_ids": [
+       "75815db4-5234-4650-b766-b373f116e7fd"
+      ],
+      "last_updated": "2026-05-04T12:00:12Z"
+     }
+    ],
+    "last_updated": "2026-12-08T21:30:06Z"
+   },
+   {
+    "uid": "4ab9e3da-ef81-49a4-80bb-3661b997ab26",
+    "status": "AVAILABLE",
+    "connectors": [
+     {
+      "id": "831415a6-6ba2-47e6-ae5b-597465283cf5",
+      "standard": "IEC_62196_T2",
+      "format": "SOCKET",
+      "power_type": "AC_1_PHASE",
+      "max_voltage": 230,
+      "max_amperage": 30,
+      "tariff_ids": [
+       "75815db4-5234-4650-b766-b373f116e7fd"
+      ],
+      "last_updated": "2026-05-04T12:00:12Z"
+     }
+    ],
+    "last_updated": "2026-12-08T21:30:06Z"
+   },
+   {
+    "uid": "78efd112-c4a3-4028-92aa-607d42647519",
+    "status": "AVAILABLE",
+    "connectors": [
+     {
+      "id": "42a315f6-8596-4046-8e63-bb2b2c46972b",
+      "standard": "IEC_62196_T2",
+      "format": "SOCKET",
+      "power_type": "AC_1_PHASE",
+      "max_voltage": 230,
+      "max_amperage": 30,
+      "tariff_ids": [
+       "75815db4-5234-4650-b766-b373f116e7fd"
+      ],
+      "last_updated": "2026-05-04T12:00:12Z"
+     }
+    ],
+    "last_updated": "2026-12-08T21:30:06Z"
+   },
+   {
+    "uid": "b345cbe1-e8ab-4527-ac59-45f79ee46f9a",
+    "status": "AVAILABLE",
+    "connectors": [
+     {
+      "id": "d7903340-d415-446b-9a4a-530d03267a1a",
+      "standard": "IEC_62196_T2",
+      "format": "SOCKET",
+      "power_type": "AC_1_PHASE",
+      "max_voltage": 230,
+      "max_amperage": 30,
+      "tariff_ids": [
+       "75815db4-5234-4650-b766-b373f116e7fd"
+      ],
+      "last_updated": "2026-05-04T12:00:12Z"
+     }
+    ],
+    "last_updated": "2026-12-08T21:30:05Z"
+   },
+   {
+    "uid": "d25ab8ab-aa38-40e1-9847-5f0ea3818549",
+    "status": "CHARGING",
+    "connectors": [
+     {
+      "id": "478f44ee-c419-4df4-8227-1e2cc6417368",
+      "standard": "IEC_62196_T2",
+      "format": "SOCKET",
+      "power_type": "AC_1_PHASE",
+      "max_voltage": 230,
+      "max_amperage": 30,
+      "tariff_ids": [
+       "75815db4-5234-4650-b766-b373f116e7fd"
+      ],
+      "last_updated": "2026-05-04T12:00:12Z"
+     }
+    ],
+    "last_updated": "2026-12-08T21:30:05Z"
+   },
+   {
+    "uid": "fe679b54-65af-4c5f-a64c-1891c65a9dc6",
+    "status": "AVAILABLE",
+    "connectors": [
+     {
+      "id": "79c40aeb-8432-4577-9eb0-6da5d50bac27",
+      "standard": "IEC_62196_T2",
+      "format": "SOCKET",
+      "power_type": "AC_1_PHASE",
+      "max_voltage": 230,
+      "max_amperage": 30,
+      "tariff_ids": [
+       "75815db4-5234-4650-b766-b373f116e7fd"
+      ],
+      "last_updated": "2026-05-04T12:00:12Z"
+     }
+    ],
+    "last_updated": "2026-12-08T21:30:06Z"
+   }
+  ],
+  "last_updated": "2026-12-08T21:30:03Z"
+ },
+ {
+  "country_code": "GB",
+  "party_id": "UFX",
+  "id": "46dd65d5-4788-46c3-a411-9054ec75f03c",
+  "publish": true,
+  "name": "Findale Street",
+  "address": "Findale Street",
+  "city": "Dundee",
+  "country": "GBR",
+  "coordinates": {
+   "latitude": "56.485675",
+   "longitude": "-2.934569"
+  },
+  "time_zone": "Europe/London",
+  "evses": [
+   {
+    "uid": "81ae205c-5955-4209-83ca-f6053dc5a1be",
+    "status": "AVAILABLE",
+    "connectors": [
+     {
+      "id": "b9f323da-3c38-4203-9f32-359036e1a5c0",
+      "standard": "IEC_62196_T2",
+      "format": "SOCKET",
+      "power_type": "AC_1_PHASE",
+      "max_voltage": 230,
+      "max_amperage": 30,
+      "tariff_ids": [
+       "75815db4-5234-4650-b766-b373f116e7fd"
+      ],
+      "last_updated": "2026-05-04T12:00:10Z"
+     }
+    ],
+    "last_updated": "2026-12-08T21:30:06Z"
+   },
+   {
+    "uid": "87d3a272-645c-48a4-b1ac-bef9f8bcdbbc",
+    "status": "AVAILABLE",
+    "connectors": [
+     {
+      "id": "080c0787-1384-4d33-940f-c4a72e67e5cf",
+      "standard": "IEC_62196_T2",
+      "format": "SOCKET",
+      "power_type": "AC_1_PHASE",
+      "max_voltage": 230,
+      "max_amperage": 30,
+      "tariff_ids": [
+       "75815db4-5234-4650-b766-b373f116e7fd"
+      ],
+      "last_updated": "2026-05-04T12:00:10Z"
+     }
+    ],
+    "last_updated": "2026-12-08T21:30:06Z"
+   }
+  ],
+  "last_updated": "2026-12-08T21:30:03Z"
+ },
+ {
+  "country_code": "GB",
+  "party_id": "UFX",
+  "id": "9b06898b-7f8c-4399-8dc1-c73924dbc3a9",
+  "publish": true,
+  "name": "Graham Street",
+  "address": "Graham Street",
+  "city": "Dundee",
+  "country": "GBR",
+  "coordinates": {
+   "latitude": "56.480667",
+   "longitude": "-2.968528"
+  },
+  "time_zone": "Europe/London",
+  "evses": [
+   {
+    "uid": "3f651075-0b63-41c5-b600-86ec5a6712c3",
+    "status": "AVAILABLE",
+    "connectors": [
+     {
+      "id": "f193eb13-ef5d-4f13-b58c-1475a970febb",
+      "standard": "IEC_62196_T2",
+      "format": "SOCKET",
+      "power_type": "AC_1_PHASE",
+      "max_voltage": 230,
+      "max_amperage": 30,
+      "tariff_ids": [
+       "75815db4-5234-4650-b766-b373f116e7fd"
+      ],
+      "last_updated": "2026-05-04T12:00:12Z"
+     }
+    ],
+    "last_updated": "2026-12-08T21:30:24Z"
+   },
+   {
+    "uid": "55480a41-1b3c-438d-9977-1eab785b1f4b",
+    "status": "AVAILABLE",
+    "connectors": [
+     {
+      "id": "34631028-ddc4-4e4f-a210-2cd0b7172c04",
+      "standard": "IEC_62196_T2",
+      "format": "SOCKET",
+      "power_type": "AC_1_PHASE",
+      "max_voltage": 230,
+      "max_amperage": 30,
+      "tariff_ids": [
+       "75815db4-5234-4650-b766-b373f116e7fd"
+      ],
+      "last_updated": "2026-05-04T12:00:12Z"
+     }
+    ],
+    "last_updated": "2026-12-08T21:30:24Z"
+   },
+   {
+    "uid": "7263a5e5-0516-4bc1-a3f3-c2337a608a16",
+    "status": "AVAILABLE",
+    "connectors": [
+     {
+      "id": "a02ef93e-0a5d-4b5a-9955-f99aa2d47095",
+      "standard": "IEC_62196_T2",
+      "format": "SOCKET",
+      "power_type": "AC_1_PHASE",
+      "max_voltage": 230,
+      "max_amperage": 30,
+      "tariff_ids": [
+       "75815db4-5234-4650-b766-b373f116e7fd"
+      ],
+      "last_updated": "2026-05-04T12:00:12Z"
+     }
+    ],
+    "last_updated": "2026-12-08T21:30:24Z"
+   },
+   {
+    "uid": "c4a8ae1a-e6d1-4701-84ec-9f4f579786eb",
+    "status": "AVAILABLE",
+    "connectors": [
+     {
+      "id": "44701153-c437-4aee-8d4e-e3b6e196f4b8",
+      "standard": "IEC_62196_T2",
+      "format": "SOCKET",
+      "power_type": "AC_1_PHASE",
+      "max_voltage": 230,
+      "max_amperage": 30,
+      "tariff_ids": [
+       "75815db4-5234-4650-b766-b373f116e7fd"
+      ],
+      "last_updated": "2026-05-04T12:00:12Z"
+     }
+    ],
+    "last_updated": "2026-12-08T21:30:24Z"
+   }
+  ],
+  "last_updated": "2026-12-08T21:30:03Z"
+ }
+]

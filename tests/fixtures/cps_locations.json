@@ -1,0 +1,323 @@
+[
+ {
+  "id": 96214,
+  "party_id": "CPS",
+  "publish": true,
+  "country_code": "GB",
+  "name": "Centre Street, Glasgow",
+  "address": "101 Centre Street",
+  "city": "Glasgow",
+  "postal_code": "G5 8DU",
+  "country": "GBR",
+  "coordinates": {
+   "latitude": "55.853724",
+   "longitude": "-4.261707"
+  },
+  "evses": [
+   {
+    "id": "52118",
+    "uid": "52118_1",
+    "evse_id": "GB*CPS*E52118*1",
+    "physical_reference": "52118",
+    "location_id": 96214,
+    "status": "AVAILABLE",
+    "capabilities": [
+     "REMOTE_START_STOP_CAPABLE",
+     "RFID_READER"
+    ],
+    "connectors": [
+     {
+      "id": 1,
+      "standard": "IEC_62196_T2",
+      "format": "SOCKET",
+      "max_charge_rate": 22,
+      "power_type": "AC_3_PHASE",
+      "max_voltage": 415,
+      "max_amperage": 31,
+      "max_electric_power": 22000,
+      "tariff_ids": [
+       "a899a097-da8b-49b8-abf1-652a11992a1b"
+      ],
+      "last_updated": "2026-12-08T00:04:35"
+     }
+    ],
+    "last_updated": "2026-12-08T00:04:35"
+   },
+   {
+    "id": "52118",
+    "uid": "52118_2",
+    "evse_id": "GB*CPS*E52118*2",
+    "physical_reference": "52118",
+    "location_id": 96214,
+    "status": "AVAILABLE",
+    "capabilities": [
+     "REMOTE_START_STOP_CAPABLE",
+     "RFID_READER"
+    ],
+    "connectors": [
+     {
+      "id": 2,
+      "standard": "IEC_62196_T2",
+      "format": "SOCKET",
+      "max_charge_rate": 22,
+      "power_type": "AC_3_PHASE",
+      "max_voltage": 415,
+      "max_amperage": 31,
+      "max_electric_power": 22000,
+      "tariff_ids": [
+       "a899a097-da8b-49b8-abf1-652a11992a1b"
+      ],
+      "last_updated": "2026-12-08T00:04:35"
+     }
+    ],
+    "last_updated": "2026-12-08T00:04:35"
+   },
+   {
+    "id": "52117",
+    "uid": "52117_1",
+    "evse_id": "GB*CPS*E52117*1",
+    "physical_reference": "52117",
+    "location_id": 96214,
+    "status": "AVAILABLE",
+    "capabilities": [
+     "REMOTE_START_STOP_CAPABLE",
+     "RFID_READER"
+    ],
+    "connectors": [
+     {
+      "id": 1,
+      "standard": "IEC_62196_T2",
+      "format": "SOCKET",
+      "max_charge_rate": 22,
+      "power_type": "AC_3_PHASE",
+      "max_voltage": 415,
+      "max_amperage": 31,
+      "max_electric_power": 22000,
+      "tariff_ids": [
+       "a899a097-da8b-49b8-abf1-652a11992a1b"
+      ],
+      "last_updated": "2026-12-08T00:04:35"
+     }
+    ],
+    "last_updated": "2026-12-08T00:04:35"
+   },
+   {
+    "id": "52117",
+    "uid": "52117_2",
+    "evse_id": "GB*CPS*E52117*2",
+    "physical_reference": "52117",
+    "location_id": 96214,
+    "status": "AVAILABLE",
+    "capabilities": [
+     "REMOTE_START_STOP_CAPABLE",
+     "RFID_READER"
+    ],
+    "connectors": [
+     {
+      "id": 2,
+      "standard": "IEC_62196_T2",
+      "format": "SOCKET",
+      "max_charge_rate": 22,
+      "power_type": "AC_3_PHASE",
+      "max_voltage": 415,
+      "max_amperage": 31,
+      "max_electric_power": 22000,
+      "tariff_ids": [
+       "a899a097-da8b-49b8-abf1-652a11992a1b"
+      ],
+      "last_updated": "2026-12-08T00:04:35"
+     }
+    ],
+    "last_updated": "2026-12-08T00:04:35"
+   }
+  ],
+  "time_zone": "Europe/London",
+  "facility": null,
+  "last_updated": "2026-12-08T00:04:35"
+ },
+ {
+  "id": 422017,
+  "party_id": "CPS",
+  "publish": true,
+  "country_code": "GB",
+  "name": "Castleview Park & Ride",
+  "address": "Castleview Park & Ride",
+  "city": "Stirling",
+  "postal_code": "FK9 4TW",
+  "country": "GBR",
+  "coordinates": {
+   "latitude": "56.131199",
+   "longitude": "-3.967462"
+  },
+  "evses": [
+   {
+    "id": "60762",
+    "uid": "60762_1",
+    "evse_id": "GB*CPS*E60762*1",
+    "physical_reference": "60762",
+    "location_id": 422017,
+    "status": "AVAILABLE",
+    "capabilities": [
+     "REMOTE_START_STOP_CAPABLE",
+     "RFID_READER"
+    ],
+    "connectors": [
+     {
+      "id": 1,
+      "standard": "IEC_62196_T2",
+      "format": "SOCKET",
+      "max_charge_rate": 7,
+      "power_type": "AC_1_PHASE",
+      "max_voltage": 220,
+      "max_amperage": 32,
+      "max_electric_power": 7000,
+      "tariff_ids": [
+       "956a52d6-6440-40a2-8b2c-cf26a36e7f22"
+      ],
+      "last_updated": "2026-12-08T00:05:07"
+     }
+    ],
+    "last_updated": "2026-12-08T00:05:07"
+   },
+   {
+    "id": "60762",
+    "uid": "60762_2",
+    "evse_id": "GB*CPS*E60762*2",
+    "physical_reference": "60762",
+    "location_id": 422017,
+    "status": "AVAILABLE",
+    "capabilities": [
+     "REMOTE_START_STOP_CAPABLE",
+     "RFID_READER"
+    ],
+    "connectors": [
+     {
+      "id": 2,
+      "standard": "IEC_62196_T2",
+      "format": "SOCKET",
+      "max_charge_rate": 7,
+      "power_type": "AC_1_PHASE",
+      "max_voltage": 220,
+      "max_amperage": 32,
+      "max_electric_power": 7000,
+      "tariff_ids": [
+       "956a52d6-6440-40a2-8b2c-cf26a36e7f22"
+      ],
+      "last_updated": "2026-12-08T00:05:07"
+     }
+    ],
+    "last_updated": "2026-12-08T00:05:07"
+   }
+  ],
+  "time_zone": "Europe/London",
+  "facility": null,
+  "last_updated": "2026-12-08T00:05:07"
+ },
+ {
+  "id": 426959,
+  "party_id": "CPS",
+  "publish": true,
+  "country_code": "GB",
+  "name": "Mar Place",
+  "address": "Mar Place",
+  "city": "Sauchie",
+  "postal_code": "FK10 3EA",
+  "country": "GBR",
+  "coordinates": {
+   "latitude": "56.12658",
+   "longitude": "-3.78299"
+  },
+  "evses": [
+   {
+    "id": "52917",
+    "uid": "52917_1",
+    "evse_id": "GB*CPS*E52917*1",
+    "physical_reference": "52917",
+    "location_id": 426959,
+    "status": "AVAILABLE",
+    "capabilities": [
+     "REMOTE_START_STOP_CAPABLE",
+     "RFID_READER"
+    ],
+    "connectors": [
+     {
+      "id": 1,
+      "standard": "IEC_62196_T2_COMBO",
+      "format": "SOCKET",
+      "max_charge_rate": 50,
+      "power_type": "DC",
+      "max_voltage": 220,
+      "max_amperage": 227,
+      "max_electric_power": 50000,
+      "tariff_ids": [
+       "c1fa5d96-4609-44e5-a2a8-73af60aeb6fa"
+      ],
+      "last_updated": "2026-12-08T00:04:57"
+     }
+    ],
+    "last_updated": "2026-12-08T00:04:57"
+   },
+   {
+    "id": "52917",
+    "uid": "52917_2",
+    "evse_id": "GB*CPS*E52917*2",
+    "physical_reference": "52917",
+    "location_id": 426959,
+    "status": "AVAILABLE",
+    "capabilities": [
+     "REMOTE_START_STOP_CAPABLE",
+     "RFID_READER"
+    ],
+    "connectors": [
+     {
+      "id": 2,
+      "standard": "CHADEMO",
+      "format": "SOCKET",
+      "max_charge_rate": 50,
+      "power_type": "DC",
+      "max_voltage": 220,
+      "max_amperage": 227,
+      "max_electric_power": 50000,
+      "tariff_ids": [
+       "c1fa5d96-4609-44e5-a2a8-73af60aeb6fa"
+      ],
+      "last_updated": "2026-12-08T00:04:57"
+     }
+    ],
+    "last_updated": "2026-12-08T00:04:57"
+   },
+   {
+    "id": "52917",
+    "uid": "52917_3",
+    "evse_id": "GB*CPS*E52917*3",
+    "physical_reference": "52917",
+    "location_id": 426959,
+    "status": "AVAILABLE",
+    "capabilities": [
+     "REMOTE_START_STOP_CAPABLE",
+     "RFID_READER"
+    ],
+    "connectors": [
+     {
+      "id": 3,
+      "standard": "IEC_62196_T2",
+      "format": "SOCKET",
+      "max_charge_rate": 22,
+      "power_type": "AC_3_PHASE",
+      "max_voltage": 415,
+      "max_amperage": 31,
+      "max_electric_power": 22000,
+      "tariff_ids": [
+       "1445cb62-35cc-439f-afde-898178e8e093"
+      ],
+      "last_updated": "2026-12-08T00:04:57"
+     }
+    ],
+    "last_updated": "2026-12-08T00:04:57"
+   }
+  ],
+  "time_zone": "Europe/London",
+  "facility": null,
+  "last_updated": "2026-12-08T00:04:57"
+ }
+]

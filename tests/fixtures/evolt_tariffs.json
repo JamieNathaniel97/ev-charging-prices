@@ -1,0 +1,274 @@
+[
+ {
+  "country_code": "GB",
+  "party_id": "SSM",
+  "id": "0060d36a-d9ee-4aa5-bf0e-2ec045624e27",
+  "currency": "GBP",
+  "elements": [
+   {
+    "price_components": [
+     {
+      "type": "ENERGY",
+      "price": 0.25,
+      "vat": 20,
+      "step_size": 1
+     }
+    ],
+    "restrictions": null
+   }
+  ],
+  "last_updated": "2026-06-04T00:02:20"
+ },
+ {
+  "country_code": "GB",
+  "party_id": "SSM",
+  "id": "017c6a92-0d10-4a24-9127-259fcb537060",
+  "currency": "GBP",
+  "elements": [
+   {
+    "price_components": [
+     {
+      "type": "ENERGY",
+      "price": 0.45,
+      "vat": 20,
+      "step_size": 1
+     }
+    ],
+    "restrictions": null
+   }
+  ],
+  "last_updated": "2026-11-27T11:16:32"
+ },
+ {
+  "country_code": "GB",
+  "party_id": "SSM",
+  "id": "01b2ca06-07c6-4db4-ba12-6a2f16c2484b",
+  "currency": "GBP",
+  "elements": [
+   {
+    "price_components": [
+     {
+      "type": "ENERGY",
+      "price": 0.6,
+      "vat": 20,
+      "step_size": 1
+     }
+    ],
+    "restrictions": null
+   }
+  ],
+  "last_updated": "2024-11-25T10:07:39"
+ },
+ {
+  "country_code": "GB",
+  "party_id": "SSM",
+  "id": "022ecedb-9871-4d30-9618-426b27b262b2",
+  "currency": "GBP",
+  "elements": [
+   {
+    "price_components": [
+     {
+      "type": "ENERGY",
+      "price": 0.258,
+      "vat": 20,
+      "step_size": 1
+     }
+    ],
+    "restrictions": null
+   }
+  ],
+  "last_updated": "2024-11-25T10:07:23"
+ },
+ {
+  "country_code": "GB",
+  "party_id": "SSM",
+  "id": "02642502-4ec3-4aac-8c3b-f7da1e94d50a",
+  "currency": "GBP",
+  "elements": [
+   {
+    "price_components": [
+     {
+      "type": "FLAT",
+      "price": 20.833,
+      "vat": 20,
+      "step_size": 1
+     }
+    ],
+    "restrictions": {
+     "min_duration": 4500
+    }
+   },
+   {
+    "price_components": [
+     {
+      "type": "FLAT",
+      "price": 2.083,
+      "vat": 20,
+      "step_size": 1
+     },
+     {
+      "type": "ENERGY",
+      "price": 0.625,
+      "vat": 20,
+      "step_size": 1
+     }
+    ],
+    "restrictions": null
+   }
+  ],
+  "last_updated": "2026-06-23T00:02:34"
+ },
+ {
+  "country_code": "GB",
+  "party_id": "SSM",
+  "id": "032ef002-6125-4b35-94d8-059b41231dbb",
+  "currency": "GBP",
+  "elements": [
+   {
+    "price_components": [
+     {
+      "type": "FLAT",
+      "price": 12.5,
+      "vat": 20,
+      "step_size": 1
+     }
+    ],
+    "restrictions": {
+     "min_duration": 11700
+    }
+   },
+   {
+    "price_components": [
+     {
+      "type": "FLAT",
+      "price": 1.667,
+      "vat": 20,
+      "step_size": 1
+     },
+     {
+      "type": "ENERGY",
+      "price": 0.458,
+      "vat": 20,
+      "step_size": 1
+     }
+    ],
+    "restrictions": null
+   }
+  ],
+  "last_updated": "2026-06-23T00:02:34"
+ },
+ {
+  "country_code": "GB",
+  "party_id": "SSM",
+  "id": "043d61c3-6a27-4e86-8801-7848b330d235",
+  "currency": "GBP",
+  "elements": [
+   {
+    "price_components": [
+     {
+      "type": "FLAT",
+      "price": 8.333,
+      "vat": 20,
+      "step_size": 1
+     }
+    ],
+    "restrictions": {
+     "min_duration": 8100
+    }
+   },
+   {
+    "price_components": [
+     {
+      "type": "ENERGY",
+      "price": 0.5,
+      "vat": 20,
+      "step_size": 1
+     }
+    ],
+    "restrictions": null
+   }
+  ],
+  "last_updated": "2026-08-06T00:02:33",
+  "min_price": {
+   "excl_vat": 0.83,
+   "incl_vat": 1
+  }
+ },
+ {
+  "country_code": "GB",
+  "party_id": "SSM",
+  "id": "04a7e9b8-35a2-4c96-8a8b-80dd71f31ea0",
+  "currency": "GBP",
+  "elements": [
+   {
+    "price_components": [
+     {
+      "type": "FLAT",
+      "price": 25,
+      "vat": 20,
+      "step_size": 1
+     }
+    ],
+    "restrictions": {
+     "min_duration": 7200
+    }
+   },
+   {
+    "price_components": [
+     {
+      "type": "ENERGY",
+      "price": 0.583,
+      "vat": 20,
+      "step_size": 1
+     }
+    ],
+    "restrictions": null
+   }
+  ],
+  "last_updated": "2025-12-31T00:02:27",
+  "min_price": {
+   "excl_vat": 1.75,
+   "incl_vat": 2.1
+  }
+ },
+ {
+  "country_code": "GB",
+  "party_id": "SSM",
+  "id": "0535210e-ea8a-4a3c-a97e-7bd32c3d1ba0",
+  "currency": "GBP",
+  "elements": [
+   {
+    "price_components": [
+     {
+      "type": "ENERGY",
+      "price": 0.542,
+      "vat": 20,
+      "step_size": 1
+     }
+    ],
+    "restrictions": null
+   }
+  ],
+  "last_updated": "2026-03-14T00:02:44"
+ },
+ {
+  "country_code": "GB",
+  "party_id": "SSM",
+  "id": "06ab6b64-7560-4520-8d07-71b9bd570972",
+  "currency": "GBP",
+  "elements": [
+   {
+    "price_components": [
+     {
+      "type": "ENERGY",
+      "price": 0.542,
+      "vat": 20,
+      "step_size": 1
+     }
+    ],
+    "restrictions": null
+   }
+  ],
+  "last_updated": "2024-11-25T10:07:46"
+ }
+]

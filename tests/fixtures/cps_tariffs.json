@@ -1,0 +1,290 @@
+[
+ {
+  "country_code": "GB",
+  "party_id": "CPS",
+  "id": "0039f7b2-802c-4031-a009-cc5526589f0e",
+  "currency": "GBP",
+  "elements": [
+   {
+    "price_components": [
+     {
+      "type": "ENERGY",
+      "price": 0.333,
+      "vat": 20,
+      "step_size": 1
+     }
+    ],
+    "restrictions": null
+   }
+  ],
+  "last_updated": "2024-11-25T10:07:04"
+ },
+ {
+  "country_code": "GB",
+  "party_id": "CPS",
+  "id": "00cf350b-b327-4634-ae28-0aa78982da58",
+  "currency": "GBP",
+  "elements": [
+   {
+    "price_components": [
+     {
+      "type": "FLAT",
+      "price": 0.833,
+      "vat": 20,
+      "step_size": 1
+     },
+     {
+      "type": "ENERGY",
+      "price": 0.375,
+      "vat": 20,
+      "step_size": 1
+     }
+    ],
+    "restrictions": null
+   }
+  ],
+  "last_updated": "2024-11-25T10:07:12"
+ },
+ {
+  "country_code": "GB",
+  "party_id": "CPS",
+  "id": "0141d66c-67c0-456f-8033-7cf385fe2c2f",
+  "currency": "GBP",
+  "elements": [
+   {
+    "price_components": [
+     {
+      "type": "FLAT",
+      "price": 25,
+      "vat": 20,
+      "step_size": 1
+     }
+    ],
+    "restrictions": {
+     "min_duration": 3600
+    }
+   },
+   {
+    "price_components": [
+     {
+      "type": "ENERGY",
+      "price": 0.583,
+      "vat": 20,
+      "step_size": 1
+     }
+    ],
+    "restrictions": null
+   }
+  ],
+  "last_updated": "2024-11-25T10:07:10"
+ },
+ {
+  "country_code": "GB",
+  "party_id": "CPS",
+  "id": "0182eac5-979c-46d0-8ccf-e89f4c5c93e6",
+  "currency": "GBP",
+  "elements": [
+   {
+    "price_components": [
+     {
+      "type": "ENERGY",
+      "price": 0.458,
+      "vat": 20,
+      "step_size": 1
+     }
+    ],
+    "restrictions": null
+   }
+  ],
+  "last_updated": "2024-11-25T10:06:23"
+ },
+ {
+  "country_code": "GB",
+  "party_id": "CPS",
+  "id": "0214637c-66e0-4c8d-857f-8ce2d550d0f8",
+  "currency": "GBP",
+  "elements": [
+   {
+    "price_components": [
+     {
+      "type": "ENERGY",
+      "price": 0.375,
+      "vat": 20,
+      "step_size": 1
+     }
+    ],
+    "restrictions": null
+   }
+  ],
+  "last_updated": "2024-11-25T10:07:08",
+  "min_price": {
+   "excl_vat": 1.25,
+   "incl_vat": 1.5
+  }
+ },
+ {
+  "country_code": "GB",
+  "party_id": "CPS",
+  "id": "02b20e82-28ac-4b73-8871-08d079016b85",
+  "currency": "GBP",
+  "elements": [
+   {
+    "price_components": [
+     {
+      "type": "FLAT",
+      "price": 4.167,
+      "vat": 20,
+      "step_size": 1
+     }
+    ],
+    "restrictions": {
+     "min_duration": 14400
+    }
+   },
+   {
+    "price_components": [
+     {
+      "type": "FLAT",
+      "price": 1.25,
+      "vat": 20,
+      "step_size": 1
+     },
+     {
+      "type": "ENERGY",
+      "price": 0.458,
+      "vat": 20,
+      "step_size": 1
+     }
+    ],
+    "restrictions": null
+   }
+  ],
+  "last_updated": "2025-01-22T00:01:03"
+ },
+ {
+  "country_code": "GB",
+  "party_id": "CPS",
+  "id": "02cb065f-37aa-4e28-ae32-821e467a61eb",
+  "currency": "GBP",
+  "elements": [
+   {
+    "price_components": [
+     {
+      "type": "FLAT",
+      "price": 4.167,
+      "vat": 20,
+      "step_size": 1
+     }
+    ],
+    "restrictions": {
+     "min_duration": 14400
+    }
+   },
+   {
+    "price_components": [
+     {
+      "type": "FLAT",
+      "price": 0.833,
+      "vat": 20,
+      "step_size": 1
+     },
+     {
+      "type": "ENERGY",
+      "price": 0.375,
+      "vat": 20,
+      "step_size": 1
+     }
+    ],
+    "restrictions": null
+   }
+  ],
+  "last_updated": "2025-01-22T00:01:02"
+ },
+ {
+  "country_code": "GB",
+  "party_id": "CPS",
+  "id": "045008f7-d2ad-48e0-b6f6-0bbdfb2e7e52",
+  "currency": "GBP",
+  "elements": [
+   {
+    "price_components": [
+     {
+      "type": "FLAT",
+      "price": 4.167,
+      "vat": 20,
+      "step_size": 1
+     }
+    ],
+    "restrictions": {
+     "min_duration": 28800
+    }
+   },
+   {
+    "price_components": [
+     {
+      "type": "FLAT",
+      "price": 0.833,
+      "vat": 20,
+      "step_size": 1
+     },
+     {
+      "type": "ENERGY",
+      "price": 0.417,
+      "vat": 20,
+      "step_size": 1
+     }
+    ],
+    "restrictions": null
+   }
+  ],
+  "last_updated": "2025-01-22T00:00:57",
+  "min_price": {
+   "excl_vat": 1.46,
+   "incl_vat": 1.75
+  }
+ },
+ {
+  "country_code": "GB",
+  "party_id": "CPS",
+  "id": "04fe57d2-26c6-4171-9203-bdaff7935cb3",
+  "currency": "GBP",
+  "elements": [
+   {
+    "price_components": [
+     {
+      "type": "ENERGY",
+      "price": 0.258,
+      "vat": 20,
+      "step_size": 1
+     }
+    ],
+    "restrictions": null
+   }
+  ],
+  "last_updated": "2024-11-25T10:06:23"
+ },
+ {
+  "country_code": "GB",
+  "party_id": "CPS",
+  "id": "0533b535-f431-4efc-990e-5118d55b0e8d",
+  "currency": "GBP",
+  "elements": [
+   {
+    "price_components": [
+     {
+      "type": "ENERGY",
+      "price": 0.35,
+      "vat": 20,
+      "step_size": 1
+     }
+    ],
+    "restrictions": null
+   }
+  ],
+  "last_updated": "2024-11-25T10:07:10",
+  "min_price": {
+   "excl_vat": 0.83,
+   "incl_vat": 1
+  }
+ }
+]

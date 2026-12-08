@@ -1,0 +1,332 @@
+# Registry of UK charge point operator (CPO) open-data feeds.
+# Required by the Public Charge Point Regulations 2023 (OCPI 2.2.1, Open Government Licence).
+#
+# Fields
+#   id            short slug, used for fixture filenames and record ids
+#   name          display name
+#   tier          A = keyless, B = free key on request, C = impractical/pending, D = no feed found
+#   platform      backend software (feeds on one platform share quirks)
+#   auth          none | token (Authorization: Token <key>) | x-api-key | basic | bearer
+#   key_env       environment variable / GitHub secret holding the credential
+#   locations_url OCPI locations endpoint
+#   tariffs_url   OCPI tariffs endpoint ("" if tariffs are not published separately)
+#   paging        offset (limit/offset) | none (whole network in one response) | monta (per_page)
+#   page_size     page size to request when paging
+#   public_ok     may this feed's data be republished in the public repo?
+#                 true for keyless OGL feeds; false until a keyed feed's T&Cs are checked
+#   request_page  where to ask for access / read the operator's PCPR statement
+#
+# Sources: community register (github.com/osholt/tailendcharlie, docs/ev-charging-open-data-feeds.md, Oct 2026)
+# plus our own probes (see docs/feeds.md for the latest results).
+
+# --------------------------------------------------------------------------- Tier A: keyless
+
+[[feed]]
+id = "chargy"
+name = "char.gy"
+tier = "A"
+platform = "char.gy"
+auth = "none"
+locations_url = "https://char.gy/open-ocpi/locations"
+tariffs_url = "https://char.gy/open-ocpi/tariffs"
+paging = "offset"
+page_size = 50
+public_ok = true
+request_page = "https://help.char.gy/support/solutions/articles/77000576948-public-charge-point-regulations-2023"
+
+[[feed]]
+id = "cps"
+name = "ChargePlace Scotland"
+tier = "A"
+platform = "smartcharging"
+auth = "none"
+locations_url = "https://info.smartcharging.uk/public_feed/locations/2463"
+tariffs_url = "https://info.smartcharging.uk/public_feed/locations/2463/tariffs"
+paging = "offset"
+page_size = 50
+public_ok = true
+request_page = "https://chargeplacescotland.org/network-performance-2/"
+notes = "Partial Scotland: four council areas moved to EZO (no feed)."
+
+[[feed]]
+id = "evolt"
+name = "Evolt (SWARCO E.Connect)"
+tier = "A"
+platform = "smartcharging"
+auth = "none"
+locations_url = "https://info.smartcharging.uk/public_feed/locations/3666"
+tariffs_url = "https://info.smartcharging.uk/public_feed/locations/3666/tariffs"
+paging = "offset"
+page_size = 50
+public_ok = true
+request_page = "https://evoltnetwork.co.uk/faqs/"
+
+[[feed]]
+id = "pogo"
+name = "PoGo Charge"
+tier = "A"
+platform = "smartcharging"
+auth = "none"
+locations_url = "https://info.smartcharging.uk/public_feed/locations/4009"
+tariffs_url = "https://info.smartcharging.uk/public_feed/locations/4009/tariffs"
+paging = "offset"
+page_size = 50
+public_ok = true
+request_page = "https://pogocharge.com/faqs/"
+
+[[feed]]
+id = "urbanfox"
+name = "Urban Fox"
+tier = "A"
+platform = "urbanfox"
+auth = "none"
+locations_url = "https://api.urbanfox.network/api/opendata/locations"
+tariffs_url = "https://api.urbanfox.network/api/opendata/tariffs"
+paging = "offset"
+page_size = 50
+public_ok = true
+request_page = "https://urbanfox.network/public-charge-point-regulations-data-access/"
+
+[[feed]]
+id = "geniepoint"
+name = "GeniePoint (Equans)"
+tier = "A"
+platform = "geniepoint"
+auth = "none"
+locations_url = "https://opendata.geniepoint.co.uk/locations"
+tariffs_url = "https://opendata.geniepoint.co.uk/tariffs"
+paging = "none"
+page_size = 0
+public_ok = true
+request_page = "https://www.equans.co.uk/drivers-geniepoint/open-data"
+notes = "Ignores limit; returns whole network (~1 MB locations, ~0.5 MB tariffs)."
+
+[[feed]]
+id = "monta"
+name = "Monta (platform)"
+tier = "A"
+platform = "monta"
+auth = "none"
+locations_url = "https://public-api.monta.com/api/v1/open-data/locations"
+tariffs_url = ""
+paging = "monta"
+page_size = 50
+public_ok = true
+request_page = "https://docs.public-api.monta.com/reference/get-open-data-locations"
+notes = "Platform hosting many small CPOs; overlaps other networks. Includes non-GB sites."
+
+[[feed]]
+id = "arnoldclark"
+name = "Arnold Clark Charge"
+tier = "A"
+platform = "fuuse"
+auth = "none"
+locations_url = "https://api.fuuse.io/opendata/e6397b95-1624-49cd-824d-ab2f9dfe7294/locations"
+tariffs_url = "https://api.fuuse.io/opendata/e6397b95-1624-49cd-824d-ab2f9dfe7294/tariffs"
+paging = "offset"
+page_size = 50
+public_ok = true
+request_page = "https://www.arnoldclark.com/charge"
+notes = "Fuuse platform sits behind Cloudflare rate limiting (error 1015). Exact path unconfirmed."
+
+# --------------------------------------------------------------------------- Tier B: free key on request
+# Eco-Movement gateway: one token per operator, header "Authorization: Token <key>".
+
+[[feed]]
+id = "ionity"
+name = "IONITY"
+tier = "B"
+platform = "eco-movement"
+auth = "token"
+key_env = "KEY_IONITY"
+locations_url = "https://open-chargepoints.com/api/ocpi/cpo/2.2.1/locations"
+tariffs_url = "https://open-chargepoints.com/api/ocpi/cpo/2.2.1/tariffs/"
+paging = "offset"
+page_size = 50
+public_ok = false
+request_page = "https://www.ionity.eu/open-data-request"
+
+[[feed]]
+id = "bppulse"
+name = "BP Pulse"
+tier = "B"
+platform = "eco-movement"
+auth = "token"
+key_env = "KEY_BPPULSE"
+locations_url = "https://open-chargepoints.com/api/ocpi/cpo/2.2.1/locations"
+tariffs_url = "https://open-chargepoints.com/api/ocpi/cpo/2.2.1/tariffs/"
+paging = "offset"
+page_size = 50
+public_ok = false
+request_page = "https://www.bppulse.com/en-gb/help-and-support/contact"
+
+[[feed]]
+id = "shell"
+name = "Shell Recharge"
+tier = "B"
+platform = "eco-movement"
+auth = "token"
+key_env = "KEY_SHELL"
+locations_url = "https://open-chargepoints.com/api/ocpi/cpo/2.2.1/locations"
+tariffs_url = "https://open-chargepoints.com/api/ocpi/cpo/2.2.1/tariffs/"
+paging = "offset"
+page_size = 50
+public_ok = false
+request_page = "https://www.shell.co.uk/electric-vehicle-charging/shell-recharge-open-data-request.html"
+notes = "Same request route also issues a separate ubitricity token."
+
+[[feed]]
+id = "ubitricity"
+name = "ubitricity (Shell)"
+tier = "B"
+platform = "eco-movement"
+auth = "token"
+key_env = "KEY_UBITRICITY"
+locations_url = "https://open-chargepoints.com/api/ocpi/cpo/2.2.1/locations"
+tariffs_url = "https://open-chargepoints.com/api/ocpi/cpo/2.2.1/tariffs/"
+paging = "offset"
+page_size = 50
+public_ok = false
+request_page = "https://www.shell.co.uk/electric-vehicle-charging/shell-recharge-open-data-request.html"
+
+[[feed]]
+id = "evyve"
+name = "EVYVE"
+tier = "B"
+platform = "eco-movement"
+auth = "token"
+key_env = "KEY_EVYVE"
+locations_url = "https://open-chargepoints.com/api/ocpi/cpo/2.2.1/locations"
+tariffs_url = "https://open-chargepoints.com/api/ocpi/cpo/2.2.1/tariffs/"
+paging = "offset"
+page_size = 50
+public_ok = false
+request_page = "https://evyve.co.uk/"
+
+[[feed]]
+id = "sourceev"
+name = "Source EV"
+tier = "B"
+platform = "eco-movement"
+auth = "token"
+key_env = "KEY_SOURCEEV"
+locations_url = "https://open-chargepoints.com/api/ocpi/cpo/2.2.1/locations"
+tariffs_url = "https://open-chargepoints.com/api/ocpi/cpo/2.2.1/tariffs/"
+paging = "offset"
+page_size = 50
+public_ok = false
+request_page = "https://source-ev.com/legal/request-compliance-data"
+notes = "Requires signed agreement; reuse with attribution."
+
+[[feed]]
+id = "allego"
+name = "Allego"
+tier = "B"
+platform = "eco-movement"
+auth = "token"
+key_env = "KEY_ALLEGO"
+locations_url = "https://open-chargepoints.com/api/ocpi/cpo/2.2.1/locations"
+tariffs_url = "https://open-chargepoints.com/api/ocpi/cpo/2.2.1/tariffs/"
+paging = "offset"
+page_size = 50
+public_ok = false
+request_page = "https://www.allego.eu/charge-point-data/"
+
+[[feed]]
+id = "blink"
+name = "Blink"
+tier = "B"
+platform = "eco-movement"
+auth = "token"
+key_env = "KEY_BLINK"
+locations_url = "https://open-chargepoints.com/api/ocpi/cpo/2.2.1/locations"
+tariffs_url = "https://open-chargepoints.com/api/ocpi/cpo/2.2.1/tariffs/"
+paging = "offset"
+page_size = 50
+public_ok = false
+request_page = "https://blinkcharging.com/en-gb/getintouch/blink-open-data-request"
+
+[[feed]]
+id = "chargepoint"
+name = "ChargePoint (platform)"
+tier = "B"
+platform = "eco-movement"
+auth = "token"
+key_env = "KEY_CHARGEPOINT"
+locations_url = "https://open-chargepoints.com/api/ocpi/cpo/2.2.1/locations"
+tariffs_url = "https://open-chargepoints.com/api/ocpi/cpo/2.2.1/tariffs/"
+paging = "offset"
+page_size = 50
+public_ok = false
+request_page = "https://docs.google.com/forms/d/e/1FAIpQLSeJ9Z3dyMdsBjaQ3pj9F3aOAXE4jstoHFBxwVq3wxs5lU5JLg/viewform"
+notes = "Form also covers Lidl, RAW Charging and EVPoint, but coverage under one token is unconfirmed."
+
+[[feed]]
+id = "gridserve"
+name = "GRIDSERVE Electric Highway"
+tier = "B"
+platform = "gridserve"
+auth = "x-api-key"
+key_env = "KEY_GRIDSERVE"
+locations_url = "https://api.gridserve.com/ocpi/v1/locations"
+tariffs_url = ""
+paging = "none"
+page_size = 0
+public_ok = false
+request_page = "https://www.gridserve.com/open-data/"
+notes = "Whole network as one bare JSON array (~2 MB). 1 request / 30 s per key. Auth header unconfirmed."
+
+[[feed]]
+id = "fastned"
+name = "Fastned"
+tier = "B"
+platform = "fastned"
+auth = "x-api-key"
+key_env = "KEY_FASTNED"
+locations_url = "https://uk-public.api.fastned.nl/uk-public/ocpi/cpo/2.2.1/locations"
+tariffs_url = "https://uk-public.api.fastned.nl/uk-public/ocpi/cpo/2.2.1/tariffs"
+paging = "offset"
+page_size = 50
+public_ok = false
+request_page = "https://www.fastnedcharging.com/en-gb/uk-open-data"
+notes = "Fair-use terms: attribution required, revocable licence."
+
+[[feed]]
+id = "osprey"
+name = "Osprey"
+tier = "B"
+platform = "osprey"
+auth = "basic"
+key_env = "KEY_OSPREY"
+locations_url = "https://apigw.ospreycharging.co.uk/portal/backend/opendata/"
+tariffs_url = ""
+paging = "none"
+page_size = 0
+public_ok = false
+request_page = "https://www.ospreycharging.co.uk/post/consumer-charge-point-regulations"
+notes = "One object containing locations[] plus non-OCPI camelCase tariffs[]. KEY_OSPREY = 'user:password'."
+
+[[feed]]
+id = "evology"
+name = "Evology"
+tier = "B"
+platform = "evology"
+auth = "token"
+key_env = "KEY_EVOLOGY"
+locations_url = "https://opendata.evologyparking.com/evcharging/locations.json"
+tariffs_url = ""
+paging = "none"
+page_size = 0
+public_ok = false
+request_page = "https://evologyparking.com/open-data/"
+
+# --------------------------------------------------------------------------- Tier C: impractical / pending
+# InstaVolt (signed agreement, OCPI 2.1.1, 96 calls/day; no credentials issued as of Oct 2026)
+# Believ (100 calls/day, single-EVSE lookup only), Weev (no network listing),
+# Wenea (bulk ZIP https://wenea.com/apilocation/data.zip), Clenergy / EV Dot (large unpaged bodies),
+# MFG EV Power (https://opendata.motorfuelgroup.net/ timing out), 3ti (site-specific Fuuse URL).
+#
+# --------------------------------------------------------------------------- Tier D: no feed found
+# Tesla, Pod, Mer, Connected Kerb, Be.EV, E.ON Drive, Applegreen, ESB, EZO, JOLT, Sainsbury's (on request),
+# TotalEnergies / Source London, SureCharge, Trojan, Zest (request form), and others.
+# These are covered by network price cards (data/network_cards.json) + Open Charge Map locations.
