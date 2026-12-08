@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-08T22:49:43+00:00",
+ "generated": "2026-12-08T23:30:34+00:00",
  "tile_deg": 1,
  "tiles": {
   "50_-1": 707,
@@ -25,7 +25,7 @@
   "52_1": 36,
   "53_-1": 77,
   "53_-2": 311,
-  "53_-3": 386,
+  "53_-3": 346,
   "53_-4": 56,
   "53_-5": 29,
   "53_0": 12,
@@ -70,8 +70,8 @@
    "id": "chargy",
    "name": "char.gy",
    "ok": true,
-   "updated": "2026-12-08T22:49:43+00:00",
-   "checked": "2026-12-08T22:49:43+00:00",
+   "updated": "2026-12-08T23:30:34+00:00",
+   "checked": "2026-12-08T23:30:34+00:00",
    "notes": null,
    "locations_fetched": 6201,
    "sites": 6200,
@@ -79,14 +79,14 @@
    "tariffs": 1,
    "p_kwh_min": 44.0,
    "p_kwh_max": 44.0,
-   "seconds": 776
+   "seconds": 756
   },
   {
    "id": "cps",
    "name": "ChargePlace Scotland",
    "ok": true,
-   "updated": "2026-12-08T22:49:43+00:00",
-   "checked": "2026-12-08T22:49:43+00:00",
+   "updated": "2026-12-08T23:30:34+00:00",
+   "checked": "2026-12-08T23:30:34+00:00",
    "notes": "Partial Scotland: four council areas moved to EZO (no feed).",
    "locations_fetched": 1477,
    "sites": 1343,
@@ -94,14 +94,14 @@
    "tariffs": 233,
    "p_kwh_min": 12.0,
    "p_kwh_max": 95.0,
-   "seconds": 12
+   "seconds": 17
   },
   {
    "id": "evolt",
    "name": "Evolt (SWARCO E.Connect)",
    "ok": true,
-   "updated": "2026-12-08T22:49:43+00:00",
-   "checked": "2026-12-08T22:49:43+00:00",
+   "updated": "2026-12-08T23:30:34+00:00",
+   "checked": "2026-12-08T23:30:34+00:00",
    "notes": null,
    "locations_fetched": 723,
    "sites": 659,
@@ -109,14 +109,14 @@
    "tariffs": 251,
    "p_kwh_min": 3.0,
    "p_kwh_max": 200.0,
-   "seconds": 8
+   "seconds": 9
   },
   {
    "id": "pogo",
    "name": "PoGo Charge",
    "ok": true,
-   "updated": "2026-12-08T22:49:43+00:00",
-   "checked": "2026-12-08T22:49:43+00:00",
+   "updated": "2026-12-08T23:30:34+00:00",
+   "checked": "2026-12-08T23:30:34+00:00",
    "notes": null,
    "locations_fetched": 163,
    "sites": 159,
@@ -130,8 +130,8 @@
    "id": "urbanfox",
    "name": "Urban Fox",
    "ok": true,
-   "updated": "2026-12-08T22:49:43+00:00",
-   "checked": "2026-12-08T22:49:43+00:00",
+   "updated": "2026-12-08T23:30:34+00:00",
+   "checked": "2026-12-08T23:30:34+00:00",
    "notes": null,
    "locations_fetched": 138,
    "sites": 138,
@@ -144,9 +144,9 @@
   {
    "id": "geniepoint",
    "name": "GeniePoint (Equans)",
-   "ok": false,
-   "updated": "2026-12-08T22:15:01+00:00",
-   "checked": "2026-12-08T22:49:43+00:00",
+   "ok": true,
+   "updated": "2026-12-08T23:30:34+00:00",
+   "checked": "2026-12-08T23:30:34+00:00",
    "notes": "Ignores limit; returns whole network (~1 MB locations, ~0.5 MB tariffs).",
    "locations_fetched": 281,
    "sites": 280,
@@ -154,24 +154,23 @@
    "tariffs": 88,
    "p_kwh_min": 0.0,
    "p_kwh_max": 97.2,
-   "seconds": 6,
-   "error": "HTTP 403: <html>\r\n<head><title>403 Forbidden</title></head>\r\n<body>\r\n<center><h1>403 Forbidden</h1></center>\r\n</body>\r\n</html>"
+   "seconds": 7
   },
   {
    "id": "monta",
    "name": "Monta (platform)",
    "ok": true,
-   "updated": "2026-12-08T22:49:43+00:00",
-   "checked": "2026-12-08T22:49:43+00:00",
+   "updated": "2026-12-08T23:30:34+00:00",
+   "checked": "2026-12-08T23:30:34+00:00",
    "notes": "Platform hosting many small CPOs; overlaps other networks. Includes non-GB sites.",
-   "locations_fetched": 19131,
-   "sites": 2603,
+   "locations_fetched": 19130,
+   "sites": 2563,
    "sites_priced": 0,
    "tariffs": 0,
    "p_kwh_min": null,
    "p_kwh_max": null,
-   "seconds": 307
+   "seconds": 298
   }
  ],
- "total_sites": 11382
+ "total_sites": 11342
 }
