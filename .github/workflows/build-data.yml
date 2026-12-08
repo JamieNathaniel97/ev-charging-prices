@@ -72,7 +72,16 @@ jobs:
           git add data/build
           if git diff --cached --quiet; then echo "No data changes"; exit 0; fi
           git commit -m "Data: daily build $(date -u +%F)"
-          git push
+          # Code may have been pushed to main while this build ran: rebase onto it and retry.
+          # data/build/ is only ever written by this workflow, so the rebase can't conflict.
+          for i in 1 2 3 4 5; do
+            if git push; then exit 0; fi
+            echo "Push rejected (main moved); rebasing and retrying ($i/5)"
+            sleep $((i * 10))
+            git pull --rebase origin main
+          done
+          echo "::error::Could not push data after 5 attempts"
+          exit 1
 
       - name: Fail if any feed failed
         if: steps.build.outcome == 'failure'
