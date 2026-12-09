@@ -5,6 +5,7 @@ Output
   data/build/tiles/<lat>_<lon>.json  sites in each 1x1 degree tile (lat/lon = floor)
   data/build/tariffs/<feed>.json     {tariff_id: profile} (see ocpi_tariff.py)
   data/build/cards.json              copy of data/network_cards.json (fallback prices)
+  data/history/<feed>.json           price change log + daily min/median (history.py)
 
 Site record (short keys keep the files small):
   i  id "feed:location_id"     f  feed id         n  name          a  address, city
@@ -36,10 +37,12 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from ocpi_tariff import headline_p_kwh, profile  # noqa: E402
 from probe_feeds import http_get, items_of, next_link, num, with_params  # noqa: E402
+import history  # noqa: E402
 import ocm  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "data" / "build"
+HISTORY = ROOT / "data" / "history"  # price change log per feed (see history.py)
 CACHE = ROOT / "data" / "build" / "_feeds"  # per-feed normalised output, merged into tiles
 REGISTRY = ROOT / "feeds" / "registry.toml"
 PAUSE = 0.6
@@ -382,6 +385,11 @@ def main(argv: list[str]) -> int:
             feed_meta[f["id"]] = {"id": f["id"], "name": f["name"], "ok": True, "updated": now, "checked": now,
                                   "notes": f.get("notes"), **res["stats"]}
             print(res["stats"])
+            if f.get("platform") != "ocm":  # OCM prices are network-card estimates, not feed prices
+                try:
+                    history.write(HISTORY, f["id"], res["sites"], res["tariffs"], now[:10])
+                except Exception as e:  # noqa: BLE001 - history must never fail the build
+                    print(f"history {f['id']} failed: {e}")
         except Exception as e:  # keep last good data
             prev = feed_meta.get(f["id"], {"id": f["id"], "name": f["name"], "updated": None})
             prev.update({"ok": False, "checked": now, "error": str(e)[:300]})

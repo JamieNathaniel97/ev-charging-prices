@@ -72,10 +72,11 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/build
+          if [ -d data/history ]; then git add data/history; fi
           if git diff --cached --quiet; then echo "No data changes"; exit 0; fi
           git commit -m "Data: daily build $(date -u +%F) [skip ci]"
           # Code may have been pushed to main while this build ran: rebase onto it and retry.
-          # data/build/ is only ever written by this workflow, so the rebase can't conflict.
+          # data/build/ and data/history/ are only ever written by this workflow, so the rebase can't conflict.
           for i in 1 2 3 4 5; do
             if git push; then exit 0; fi
             echo "Push rejected (main moved); rebasing and retrying ($i/5)"
