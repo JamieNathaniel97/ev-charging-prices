@@ -103,3 +103,13 @@ caption { text-align: left; font-weight: 600; padding: .5rem 0; }
 .chip.place .place-del { color: var(--muted); font-size: .75rem; }
 .chip.place-add { font: inherit; font-size: .85rem; color: var(--accent) !important; border-style: dashed; }
 .history { font-size: .85rem; background: var(--bg); border-left: 3px solid var(--mid); padding: .35rem .6rem; margin: .5rem 0; }
+
+/* home charging */
+.home-opt { display: grid; gap: .5rem; }
+.home-opt[hidden], .home-kw[hidden] { display: none !important; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
+.profile-form select { font: inherit; }
+#home-card { background: var(--card); border: 1px solid var(--line); border-left: 5px solid var(--accent); border-radius: .6rem; padding: .6rem .8rem; margin-bottom: .6rem; }
+#home-card h3 { margin-bottom: .2rem; }
+#home-card p { margin: .2rem 0; font-size: .9rem; }
+#home-card .save { color: var(--cheap); font-weight: 600; }

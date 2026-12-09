@@ -64,7 +64,7 @@
   </nav>
 
   <main>
-    <section id="tab-list" class="tab"><ol id="results" class="results"></ol></section>
+    <section id="tab-list" class="tab"><div id="home-card" hidden></div><ol id="results" class="results"></ol></section>
     <section id="tab-map" class="tab" hidden><div id="map"></div></section>
     <section id="tab-watched" class="tab" hidden><div id="watched"></div></section>
     <section id="tab-networks" class="tab" hidden><div id="networks"></div></section>
@@ -98,6 +98,34 @@
         <div id="memberships"></div>
         <datalist id="networks-list"></datalist>
         <button type="button" id="add-membership" class="btn">+ Add membership</button>
+      </fieldset>
+      <fieldset><legend>Home charging (optional)</legend>
+        <p class="small">Compare public prices with charging at home tonight.</p>
+        <label>Home tariff
+          <select name="homeKind">
+            <option value="none">Don't compare</option>
+            <option value="octopus">Octopus Energy (live rates)</option>
+            <option value="flat">Other supplier: one price</option>
+            <option value="tou">Other supplier: peak / off-peak</option>
+          </select></label>
+        <div class="home-opt" data-kind="octopus">
+          <label>Octopus tariff <select name="homeProduct"><option value="">Loading tariffs…</option></select></label>
+          <label>Home postcode <input name="homePostcode" type="text" maxlength="9" placeholder="e.g. G5 8DU">
+            <span class="hint">Only used to find your electricity region (sent to Octopus's public API).</span></label>
+        </div>
+        <div class="home-opt" data-kind="flat">
+          <label>Price (p/kWh) <input name="homeP" type="number" min="0" max="200" step="0.01" placeholder="e.g. 24.5"></label>
+        </div>
+        <div class="home-opt" data-kind="tou">
+          <div class="grid2">
+            <label>Off-peak (p/kWh) <input name="homeOff" type="number" min="0" max="200" step="0.01" placeholder="7"></label>
+            <label>Peak (p/kWh) <input name="homePeak" type="number" min="0" max="200" step="0.01" placeholder="28"></label>
+            <label>Off-peak from <input name="homeOffStart" type="time" value="00:30"></label>
+            <label>until <input name="homeOffEnd" type="time" value="05:30"></label>
+          </div>
+        </div>
+        <label class="home-kw">Home charger speed (kW) <input name="homeKw" type="number" min="1" max="22" step="0.1" placeholder="7">
+          <span class="hint">Enter prices as on your bill (home electricity includes 5% VAT).</span></label>
       </fieldset>
       <div class="row">
         <button type="submit" class="btn primary">Save</button>

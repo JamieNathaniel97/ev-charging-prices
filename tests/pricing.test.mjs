@@ -125,3 +125,50 @@ test("reportUrl builds an encoded GitHub new-issue link", async () => {
   assert.ok(u.startsWith("https://github.com/o/r/issues/new?labels=wrong-price&title=Wrong%20price%3A%20A%20%26%20B&body="));
   assert.ok(decodeURIComponent(u.split("body=")[1]).includes("`cps:1`"));
 });
+
+test("home: manual tariffs make half-hour slots in UK time, windows may cross midnight", async () => {
+  const { manualSlots, parseHHMM } = await import("../pricing.js");
+  assert.equal(parseHHMM("00:30"), 30); assert.equal(parseHHMM("25:00"), null);
+  const from = Date.parse("2026-12-09T18:00:00Z"); // 18:00 GMT
+  const flat = manualSlots({ kind: "flat", p: 24.5 }, from);
+  assert.equal(flat.length, 48);
+  assert.ok(flat.every((s) => s.p === 24.5));
+  const tou = manualSlots({ kind: "tou", peak: 28, offpeak: 7, offStart: "23:30", offEnd: "05:30" }, from);
+  const at = (iso) => tou.find((s) => s.start === Date.parse(iso)).p;
+  assert.equal(at("2026-12-09T23:00:00Z"), 28);
+  assert.equal(at("2026-12-09T23:30:00Z"), 7);
+  assert.equal(at("2026-12-10T05:00:00Z"), 7);
+  assert.equal(at("2026-12-10T05:30:00Z"), 28);
+  // BST: 23:30 local = 22:30 UTC
+  const summer = manualSlots({ kind: "tou", peak: 28, offpeak: 7, offStart: "23:30", offEnd: "05:30" }, Date.parse("2026-07-01T18:00:00Z"));
+  assert.equal(summer.find((s) => s.start === Date.parse("2026-07-01T22:30:00Z")).p, 7);
+});
+
+test("home: Octopus rates to slots, cheapest contiguous window", async () => {
+  const { octopusSlots, cheapestWindow, octopusTariffCode, octopusProducts } = await import("../pricing.js");
+  const from = Date.parse("2026-12-09T20:00:00Z");
+  const results = [ // newest first, as the API returns them
+    { value_inc_vat: 27.5, valid_from: "2026-12-10T05:30:00Z", valid_to: "2026-12-10T23:30:00Z", payment_method: null },
+    { value_inc_vat: 8.5, valid_from: "2026-12-09T23:30:00Z", valid_to: "2026-12-10T05:30:00Z", payment_method: null },
+    { value_inc_vat: 27.5, valid_from: "2026-12-09T05:30:00Z", valid_to: "2026-12-09T23:30:00Z", payment_method: null },
+  ];
+  const slots = octopusSlots(results, from);
+  assert.equal(slots.length, 48);
+  const w = cheapestWindow(slots, 30, 7); // 30 kWh at 7 kW = 258 min, fits in the 6 h off-peak
+  assert.equal(new Date(w.start).toISOString(), "2026-12-09T23:30:00.000Z");
+  assert.equal(Math.round(w.cost), 255); // 30 * 8.5
+  assert.equal(w.avgP, 8.5);
+  const long = cheapestWindow(slots, 60, 7); // 515 min: must spill into peak
+  assert.ok(long.avgP > 8.5 && long.avgP < 27.5);
+  assert.equal(cheapestWindow(slots.slice(0, 3), 30, 7), null); // not enough data
+  const product = { single_register_electricity_tariffs: { _N: { direct_debit_monthly: { code: "E-1R-GO-VAR-22-10-14-N" } } } };
+  assert.equal(octopusTariffCode(product, "_N"), "E-1R-GO-VAR-22-10-14-N");
+  assert.equal(octopusTariffCode(product, "_A"), null);
+  const list = octopusProducts([
+    { code: "VAR-22-11-01", display_name: "Flexible Octopus", direction: "IMPORT" },
+    { code: "AGILE-24-10-01", display_name: "Agile Octopus", direction: "IMPORT" },
+    { code: "OUTGOING-VAR-24", display_name: "Outgoing Octopus", direction: "EXPORT" },
+    { code: "BUS-X", display_name: "Business Go", direction: "IMPORT", is_business: true },
+  ]);
+  assert.deepEqual(list.map((p) => p.code), ["AGILE-24-10-01", "VAR-22-11-01"]);
+});

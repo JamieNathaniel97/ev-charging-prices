@@ -9,6 +9,7 @@ export const DEFAULT_PROFILE = {
   dcKw: 100,      // max rapid charging speed; 0 = car can't rapid charge
   kwh: 30,        // typical top-up
   memberships: [], // [{network: "Tesla", p_kwh: 47, fee: 8.99}]
+  home: null,      // {kind: "octopus"|"flat"|"tou", product, productName, postcode, region, p, peak, offpeak, offStart, offEnd, kw}
 };
 
 /** Minutes since Monday 00:00, UK local time. */
@@ -147,4 +148,90 @@ export function reportUrl(repo, { id, name, operator, shown, date, source }) {
     "", "**Price I saw on the charger / app (p/kWh, any fees):** ", "", "**Anything else:** ",
   ].join("\n");
   return `https://github.com/${repo}/issues/new?labels=wrong-price&title=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}`;
+}
+
+// ------------------------------------------------------------------ home charging (Phase 3)
+const HALF_HOUR = 30 * 60e3;
+
+/** UK local minute of the day (0-1439) for a timestamp. */
+export function ukMinuteOfDay(ms) {
+  return minuteOfWeek(new Date(ms)) % 1440;
+}
+
+/** "HH:MM" -> minutes since midnight (null if invalid). */
+export function parseHHMM(s) {
+  const m = /^(\d{1,2}):(\d{2})$/.exec(String(s || "").trim());
+  return m && +m[1] < 24 && +m[2] < 60 ? +m[1] * 60 + +m[2] : null;
+}
+
+/**
+ * Half-hour price slots [{start, end, p}] (p = p/kWh inc VAT) for the next `hours` from `fromMs`
+ * for a manual home tariff: {kind: "flat", p} or {kind: "tou", peak, offpeak, offStart: "HH:MM", offEnd: "HH:MM"}.
+ */
+export function manualSlots(home, fromMs, hours = 24) {
+  const t0 = Math.ceil(fromMs / HALF_HOUR) * HALF_HOUR, out = [];
+  const a = parseHHMM(home.offStart), b = parseHHMM(home.offEnd);
+  for (let t = t0; t < t0 + hours * 3600e3; t += HALF_HOUR) {
+    let p = home.kind === "flat" ? +home.p : +home.peak;
+    if (home.kind === "tou" && a != null && b != null) {
+      const m = ukMinuteOfDay(t);
+      const off = a <= b ? m >= a && m < b : m >= a || m < b; // window may cross midnight
+      if (off) p = +home.offpeak;
+    }
+    if (Number.isFinite(p)) out.push({ start: t, end: t + HALF_HOUR, p });
+  }
+  return out;
+}
+
+/** Octopus standard-unit-rates results -> half-hour slots between fromMs and fromMs + hours. */
+export function octopusSlots(results, fromMs, hours = 24) {
+  const t0 = Math.ceil(fromMs / HALF_HOUR) * HALF_HOUR, out = [];
+  const rates = (results || []).map((r) => ({
+    from: r.valid_from ? Date.parse(r.valid_from) : -Infinity, to: r.valid_to ? Date.parse(r.valid_to) : Infinity,
+    p: r.value_inc_vat, dd: !r.payment_method || r.payment_method === "DIRECT_DEBIT",
+  })).filter((r) => Number.isFinite(r.p));
+  for (let t = t0; t < t0 + hours * 3600e3; t += HALF_HOUR) {
+    const hits = rates.filter((r) => r.from <= t && t < r.to);
+    const hit = hits.find((r) => r.dd) || hits[0];
+    if (hit) out.push({ start: t, end: t + HALF_HOUR, p: hit.p });
+  }
+  return out;
+}
+
+/**
+ * Cheapest contiguous charging window (a simple timer) for `kwh` at `kw` within the slots.
+ * Returns {cost (pence), start, end, avgP, minutes} or null if the slots don't cover the session.
+ */
+export function cheapestWindow(slots, kwh, kw) {
+  if (!slots?.length || !kwh || !kw) return null;
+  const minutes = Math.ceil((kwh / kw) * 60), n = Math.ceil(minutes / 30);
+  let best = null;
+  for (let i = 0; i + n <= slots.length; i++) {
+    if (slots[i + n - 1].start - slots[i].start !== (n - 1) * HALF_HOUR) continue; // gap in the data
+    let cost = 0, left = kwh;
+    for (let j = 0; j < n; j++) {
+      const e = Math.min(left, kw * 0.5);
+      cost += e * slots[i + j].p;
+      left -= e;
+    }
+    if (!best || cost < best.cost - 1e-9) best = { cost, start: slots[i].start, end: slots[i].start + minutes * 60e3, avgP: cost / kwh, minutes };
+  }
+  return best;
+}
+
+/** Pick the Octopus tariff code for a region ("_A".."_P") from a product detail response. */
+export function octopusTariffCode(product, region) {
+  const regs = product?.single_register_electricity_tariffs || {};
+  const r = regs[region] || {};
+  const pm = r.direct_debit_monthly || r.varying || Object.values(r)[0];
+  return pm?.code || null;
+}
+
+/** Octopus products worth offering for home EV charging: import, not business/prepay; EV/time-of-use first. */
+export function octopusProducts(results) {
+  const ev = /agile|go|flux|cosy|intelligent|tracker/i;
+  return (results || [])
+    .filter((p) => p.direction === "IMPORT" && !p.is_business && !p.is_prepay && !/outgoing|export/i.test(p.display_name || ""))
+    .map((p) => ({ code: p.code, name: p.display_name || p.full_name || p.code, ev: ev.test(`${p.display_name} ${p.code}`) }))
+    .sort((a, b) => b.ev - a.ev || a.name.localeCompare(b.name));
 }

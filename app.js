@@ -1,7 +1,8 @@
 // EV Charging Prices — client. Data is built daily by tools/build_data.py into data/build/.
 import {
-  chargeKw, DC_STANDARDS, DEFAULT_PROFILE, energyNow, fmtPrice, haversineMi, latestChange, membershipFor, minuteOfWeek,
-  nextPenalty, reportUrl, simulate, siteHeadline, tileKeys,
+  chargeKw, cheapestWindow, DC_STANDARDS, DEFAULT_PROFILE, energyNow, fmtPrice, haversineMi, latestChange, manualSlots,
+  membershipFor, minuteOfWeek, nextPenalty, octopusProducts, octopusSlots, octopusTariffCode, reportUrl, simulate,
+  siteHeadline, tileKeys,
 } from "./pricing.js";
 
 const DATA = "data/build/";
@@ -12,6 +13,8 @@ const PROFILE_KEY = "evp.profile.v1";
 const WATCH_KEY = "evp.watch.v1";   // {site id: {n, op, f, la, lo, p: headline p/kWh when last seen, seen: date}}
 const PLACES_KEY = "evp.places.v1"; // [{name, lat, lon, label}]
 const REPO = "JamieNathaniel97/ev-charging-prices";
+const OCTO = "https://api.octopus.energy/v1/";
+const OCTO_CACHE = "evp.octo.v1"; // {url: {at, data}}
 
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -147,7 +150,7 @@ async function search() {
   setStatus(out.length
     ? `${out.length} chargers within ${s.radius} mi of ${here.label} · ${priced} priced for ${prof.kwh} kWh starting ${start.label}`
     : `No matching chargers within ${s.radius} mi of ${here.label}. Try a bigger radius, or see “Other networks”.`);
-  renderList(); renderMap(); renderPlaces();
+  renderList(); renderMap(); renderPlaces(); renderHomeCard();
 }
 
 // ------------------------------------------------------------------ rendering
@@ -342,6 +345,84 @@ function renderAbout() {
     <p class="small">Your car profile and settings are stored only on this device.</p>`;
 }
 
+// ------------------------------------------------------------------ home charging (Octopus public API, no key)
+/** GET an Octopus API URL, cached in localStorage for `ttlH` hours. */
+async function octo(path, ttlH = 3) {
+  const url = path.startsWith("http") ? path : OCTO + path;
+  const cache = readLS(OCTO_CACHE, {});
+  const hit = cache[url];
+  if (hit && Date.now() - hit.at < ttlH * 3600e3) return hit.data;
+  const r = await fetch(url);
+  if (!r.ok) throw new Error(`Octopus API HTTP ${r.status}`);
+  const data = await r.json();
+  for (const [k, v] of Object.entries(cache)) if (Date.now() - v.at > 24 * 3600e3) delete cache[k]; // prune
+  cache[url] = { at: Date.now(), data };
+  writeLS(OCTO_CACHE, cache);
+  return data;
+}
+async function octopusRegion(postcode) {
+  const pc = postcode.replace(/\s+/g, "").toUpperCase();
+  const d = await octo(`industry/grid-supply-points/?postcode=${encodeURIComponent(pc)}`, 24 * 30);
+  return d?.results?.[0]?.group_id || null;
+}
+/** Half-hour home price slots for the next 36 h (Agile publishes tomorrow's rates at ~16:00), from the profile's home tariff. */
+async function homeSlots(home) {
+  const now = Date.now();
+  if (home.kind !== "octopus") return { slots: manualSlots(home, now, 36), label: home.kind === "flat" ? "your home tariff" : "your off-peak tariff" };
+  const product = await octo(`products/${encodeURIComponent(home.product)}/`, 24);
+  const code = octopusTariffCode(product, home.region);
+  if (!code) throw new Error(`no ${home.productName || home.product} tariff for your region`);
+  const from = new Date(Math.floor(now / 1800e3) * 1800e3).toISOString(), to = new Date(now + 36 * 3600e3).toISOString();
+  const rates = await octo(`products/${encodeURIComponent(home.product)}/electricity-tariffs/${encodeURIComponent(code)}/standard-unit-rates/?period_from=${from}&period_to=${to}&page_size=1500`, 3);
+  return { slots: octopusSlots(rates.results, now, 36), label: home.productName || home.product };
+}
+const fmtClock = (ms) => new Date(ms).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: "Europe/London" });
+const fmtDay = (ms) => new Date(ms).toLocaleDateString("en-GB", { weekday: "short", timeZone: "Europe/London" });
+
+async function renderHomeCard() {
+  const el = $("#home-card"), home = state.profile.home, prof = state.profile;
+  if (!home || home.kind === "none" || !home.kind) { el.hidden = true; return; }
+  const pub = state.results.filter((r) => r.best).sort((a, b) => a.best.eff - b.best.eff)[0];
+  const kw = Math.max(1.4, Math.min(+home.kw || 7, prof.acKw || 7));
+  el.hidden = false;
+  el.innerHTML = `<h3>🏠 Charge at home instead?</h3><p class="small">Checking home prices…</p>`;
+  let html;
+  try {
+    const { slots, label } = await homeSlots(home);
+    const w = cheapestWindow(slots, prof.kwh, kw);
+    if (!w) throw new Error("not enough published rates yet");
+    const when = `${fmtDay(w.start)} ${fmtClock(w.start)}–${fmtClock(w.end)}`;
+    const vs = pub ? (pub.best.cost > w.cost
+      ? `<span class="save">Save ${fmtGBP(pub.best.cost - w.cost)}</span> vs the cheapest public charger here (${fmtP(pub.best.eff)}/kWh, ${fmtGBP(pub.best.cost)}).`
+      : `The cheapest public charger here is cheaper: ${fmtP(pub.best.eff)}/kWh, ${fmtGBP(pub.best.cost)}.`) : "No priced public chargers in this search to compare.";
+    html = `<p><strong>${fmtGBP(w.cost)}</strong> for ${prof.kwh} kWh at home, ${esc(when)} (${fmtP(w.avgP)}/kWh avg on ${esc(label)}, ~${kw} kW).</p>
+      <p>${vs}</p><p class="small">Cheapest ${fmtDur(w.minutes)} timer window in the next 36 hours (or as far ahead as rates are published). Excludes your standing charge.</p>`;
+  } catch (e) {
+    html = `<p class="small">Couldn't work out home prices right now (${esc(e.message)}). Public prices below are unaffected.</p>`;
+  }
+  el.innerHTML = `<h3>🏠 Charge at home instead?</h3>${html}`;
+}
+
+async function fillOctopusProducts(selected) {
+  const sel = $("#profile-form").homeProduct;
+  try {
+    const d = await octo("products/?brand=OCTOPUS_ENERGY&is_business=false&page_size=100", 24);
+    const list = octopusProducts(d.results);
+    if (!list.length) throw new Error("no products");
+    sel.innerHTML = list.map((p) => `<option value="${esc(p.code)}"${p.code === selected ? " selected" : ""}>${esc(p.name)}${p.ev ? "" : " (standard)"}</option>`).join("");
+    if (selected && !list.some((p) => p.code === selected)) sel.insertAdjacentHTML("afterbegin", `<option value="${esc(selected)}" selected>${esc(state.profile.home?.productName || selected)} (no longer sold)</option>`);
+  } catch {
+    sel.innerHTML = selected ? `<option value="${esc(selected)}">${esc(state.profile.home?.productName || selected)}</option>`
+      : `<option value="">Couldn't load Octopus tariffs – try again later</option>`;
+  }
+}
+function showHomeKind() {
+  const f = $("#profile-form"), kind = f.homeKind.value;
+  f.querySelectorAll(".home-opt").forEach((d) => (d.hidden = d.dataset.kind !== kind));
+  f.querySelector(".home-kw").hidden = kind === "none";
+  if (kind === "octopus" && !state.octoFilled) { state.octoFilled = true; fillOctopusProducts(state.profile.home?.product); }
+}
+
 // ------------------------------------------------------------------ watchlist
 async function toggleWatch(r) {
   const id = r.site.i;
@@ -448,6 +529,12 @@ function openProfile() {
   f.querySelectorAll("input[name=conn]").forEach((i) => (i.checked = p.connectors.includes(i.value)));
   $("#networks-list").innerHTML = networkOptions().map((n) => `<option value="${esc(n)}">`).join("");
   $("#memberships").innerHTML = p.memberships.map(membershipRow).join("");
+  const h = p.home || {};
+  f.homeKind.value = h.kind || "none"; f.homePostcode.value = h.postcode || ""; f.homeP.value = h.p ?? "";
+  f.homeOff.value = h.offpeak ?? ""; f.homePeak.value = h.peak ?? ""; f.homeOffStart.value = h.offStart || "00:30";
+  f.homeOffEnd.value = h.offEnd || "05:30"; f.homeKw.value = h.kw ?? "";
+  if (h.product && !state.octoFilled) f.homeProduct.innerHTML = `<option value="${esc(h.product)}" selected>${esc(h.productName || h.product)}</option>`;
+  showHomeKind();
   $("#profile").showModal();
 }
 function readProfileForm() {
@@ -464,7 +551,37 @@ function readProfileForm() {
       p_kwh: r.querySelector(".m-p").value === "" ? null : +r.querySelector(".m-p").value,
       fee: r.querySelector(".m-fee").value === "" ? null : +r.querySelector(".m-fee").value,
     })).filter((m) => m.network && m.p_kwh != null),
+    home: readHomeForm(f),
   };
+}
+function readHomeForm(f) {
+  const kind = f.homeKind.value, n = (v) => (v === "" || Number.isNaN(+v) ? null : +v);
+  if (kind === "none") return null;
+  const old = state.profile.home || {};
+  const home = { kind, kw: n(f.homeKw.value) };
+  if (kind === "octopus") {
+    const opt = f.homeProduct.selectedOptions[0];
+    Object.assign(home, { product: f.homeProduct.value, productName: opt ? opt.textContent.replace(/ \(.*\)$/, "") : "",
+      postcode: f.homePostcode.value.trim().toUpperCase(),
+      region: old.postcode === f.homePostcode.value.trim().toUpperCase() ? old.region : null });
+  } else if (kind === "flat") home.p = n(f.homeP.value);
+  else Object.assign(home, { offpeak: n(f.homeOff.value), peak: n(f.homePeak.value), offStart: f.homeOffStart.value, offEnd: f.homeOffEnd.value });
+  return home;
+}
+/** Look up the Octopus region for the home postcode if needed. Returns an error message or null. */
+async function resolveHome(p) {
+  const h = p.home;
+  if (!h) return null;
+  if (h.kind === "flat" && h.p == null) return "Enter your home price per kWh.";
+  if (h.kind === "tou" && (h.peak == null || h.offpeak == null)) return "Enter both peak and off-peak prices.";
+  if (h.kind !== "octopus") return null;
+  if (!h.product) return "Choose an Octopus tariff.";
+  if (!h.postcode) return "Enter your home postcode so we can find your electricity region.";
+  if (!h.region) {
+    try { h.region = await octopusRegion(h.postcode); } catch { /* handled below */ }
+    if (!h.region) return "Couldn't find the electricity region for that postcode (or Octopus is unreachable). Try again later.";
+  }
+  return null;
 }
 function applyProfile(p) {
   state.profile = { ...DEFAULT_PROFILE, ...p };
@@ -568,7 +685,13 @@ function wire() {
   $("#profile-btn").addEventListener("click", openProfile);
   $("#add-membership").addEventListener("click", () => $("#memberships").insertAdjacentHTML("beforeend", membershipRow()));
   $("#memberships").addEventListener("click", (e) => { if (e.target.classList.contains("m-del")) e.target.closest(".mrow").remove(); });
-  $("#profile-form").addEventListener("submit", (e) => { e.preventDefault(); applyProfile(readProfileForm()); $("#profile").close(); });
+  $("#profile-form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const p = readProfileForm(), err = await resolveHome(p);
+    if (err) { alert(err); return; }
+    applyProfile(p); $("#profile").close();
+  });
+  $("#profile-form").homeKind.addEventListener("change", showHomeKind);
   $("#profile-cancel").addEventListener("click", () => {
     if (state.firstRun) applyProfile(state.profile); // "use defaults" on first run
     $("#profile").close();
