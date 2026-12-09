@@ -10,6 +10,7 @@ Site record (short keys keep the files small):
   i  id "feed:location_id"     f  feed id         n  name          a  address, city
   pc postcode                  la/lo  lat, lon    op operator      pk parking type
   c  connector groups: [{s: standard, kw, n: count, t: tariff id or null, ta: [alt tariff ids], bad: n faulty}]
+  dup ids of the same site in other feeds, dropped by dedupe() (optional)
 
 Feeds that fail keep their previous output (last good data) and are marked stale in the manifest.
 Only feeds with public_ok = true are written (the repo is public).
@@ -19,9 +20,11 @@ Usage: python tools/build_data.py [feed_id ...]
 from __future__ import annotations
 
 import datetime as dt
+import difflib
 import json
 import math
 import os
+import re
 import shutil
 import sys
 import time
@@ -201,6 +204,96 @@ def build_feed(feed: dict) -> dict:
     }
 
 
+# ----------------------------------------------------------------------------- dedupe
+
+DUP_METRES = 30
+_OP_NOISE = re.compile(r"\b(ltd|limited|plc|aps|uk|gb|the|charging|charge|network|networks|ev|electric|"
+                       r"recharge|energy|group|services|hospitality|point|points)\b")
+_NAME_NOISE = re.compile(r"\b(ev|charging|charger|chargers|charge|point|points|station|hub|car ?park|the|and|"
+                         r"rapid|ultra|fast)\b")
+
+
+def _norm(text: str | None, noise: re.Pattern) -> str:
+    t = re.sub(r"[^a-z0-9 ]+", " ", (text or "").lower().replace("&", " and "))
+    return " ".join(noise.sub(" ", t).split())
+
+
+def norm_operator(op: str | None) -> str:
+    return _norm(op, _OP_NOISE).replace(" ", "")
+
+
+def similar_name(a: dict, b: dict) -> bool:
+    """Loose name match: same postcode, one name containing the other, shared words, or close spelling."""
+    pa, pb = (a.get("pc") or "").replace(" ", "").upper(), (b.get("pc") or "").replace(" ", "").upper()
+    if pa and pa == pb:
+        return True
+    na, nb = _norm(a.get("n"), _NAME_NOISE), _norm(b.get("n"), _NAME_NOISE)
+    if not na or not nb:
+        return False
+    if na in nb or nb in na:
+        return True
+    ta, tb = set(na.split()), set(nb.split())
+    if len(ta & tb) / len(ta | tb) >= 0.5:
+        return True
+    return difflib.SequenceMatcher(None, na, nb).ratio() >= 0.75
+
+
+def same_operator(a: dict, b: dict) -> bool:
+    oa, ob = norm_operator(a.get("op")), norm_operator(b.get("op"))
+    return bool(oa) and bool(ob) and (oa == ob or (min(len(oa), len(ob)) >= 4 and (oa in ob or ob in oa)))
+
+
+def metres(a: dict, b: dict) -> float:
+    rad = math.pi / 180
+    x = (b["lo"] - a["lo"]) * rad * math.cos((a["la"] + b["la"]) / 2 * rad)
+    y = (b["la"] - a["la"]) * rad
+    return 6371000 * math.hypot(x, y)
+
+
+def site_rank(s: dict, platforms: set) -> tuple:
+    """Higher is better: has prices, then richer record, then a direct operator feed over a platform."""
+    priced = sum(g["n"] for g in s["c"] if g.get("t"))
+    return (priced > 0, priced, sum(g["n"] for g in s["c"]), len(s), s["f"] not in platforms, s["i"])
+
+
+def dedupe(sites: list, platforms: set = frozenset(), metres_max: float = DUP_METRES) -> tuple[list, int]:
+    """Drop the same physical site published by two feeds (e.g. Monta re-publishing Urban Fox).
+
+    Sites are visited best first (see site_rank). Each one is absorbed into the nearest already-kept
+    site from a different feed that is within metres_max and shares its operator or has a similar name;
+    otherwise it is kept. Sites from the same feed are never merged, and matching is not chained, so
+    two neighbouring sites can't collapse into one through a third. Kept sites list the ids they
+    absorbed in "dup". Returns (kept sites, number dropped).
+    """
+    cell = metres_max / 111000 * 1.5  # grid cell in degrees, a little bigger than the match radius
+    grid = defaultdict(list)
+    kept: list = []
+    dropped = 0
+    for s in sorted(sites, key=lambda s: site_rank(s, platforms), reverse=True):
+        gy, gx = math.floor(s["la"] / cell), math.floor(s["lo"] / cell)
+        best, best_d = None, None
+        for dy in (-1, 0, 1):
+            for dx in (-1, 0, 1):
+                for k in grid.get((gy + dy, gx + dx), ()):
+                    if k["f"] == s["f"]:
+                        continue
+                    d = metres(k, s)
+                    if d <= metres_max and (best_d is None or d < best_d) and (same_operator(k, s) or similar_name(k, s)):
+                        best, best_d = k, d
+        if best is not None:
+            best.setdefault("dup", []).append(s["i"])
+            dropped += 1
+            continue
+        s = dict(s)
+        kept.append(s)
+        grid[(gy, gx)].append(s)
+    for s in kept:
+        if "dup" in s:
+            s["dup"].sort()
+    kept.sort(key=lambda s: s["i"])
+    return kept, dropped
+
+
 # ----------------------------------------------------------------------------- main
 
 def main(argv: list[str]) -> int:
@@ -238,14 +331,19 @@ def main(argv: list[str]) -> int:
     (OUT / "tariffs").mkdir(parents=True, exist_ok=True)
     tiles = defaultdict(list)
     live_ids = {f["id"] for f in feeds}
+    platforms = {f["id"] for f in feeds if "platform" in (f.get("name") or "").lower()}
+    all_sites = []
     for path in sorted(CACHE.glob("*.json")):
         fid = path.stem
         if fid not in live_ids:
             continue
         data = json.loads(path.read_text(encoding="utf-8"))
-        (OUT / "tariffs" / f"{fid}.json").write_text(json.dumps(data["tariffs"], separators=(",", ":")), encoding="utf-8")
-        for s in data["sites"]:
-            tiles[f"{math.floor(s['la'])}_{math.floor(s['lo'])}"].append(s)
+        (OUT / "tariffs" / f"{fid}.json").write_text(json.dumps(data.get("tariffs") or {}, separators=(",", ":")), encoding="utf-8")
+        all_sites += [{k: v for k, v in s.items() if k != "dup"} for s in data.get("sites") or []]
+    all_sites, dropped = dedupe(all_sites, platforms)
+    print(f"dedupe: dropped {dropped} duplicate sites")
+    for s in all_sites:
+        tiles[f"{math.floor(s['la'])}_{math.floor(s['lo'])}"].append(s)
     for key, sites in tiles.items():
         (OUT / "tiles" / f"{key}.json").write_text(json.dumps(sites, separators=(",", ":"), ensure_ascii=False), encoding="utf-8")
     shutil.copyfile(ROOT / "data" / "network_cards.json", OUT / "cards.json")
@@ -253,7 +351,7 @@ def main(argv: list[str]) -> int:
     manifest = {
         "generated": now, "tile_deg": 1, "tiles": {k: len(v) for k, v in sorted(tiles.items())},
         "feeds": [feed_meta[f["id"]] for f in feeds if f["id"] in feed_meta],
-        "total_sites": sum(len(v) for v in tiles.values()),
+        "total_sites": sum(len(v) for v in tiles.values()), "duplicates_removed": dropped,
     }
     manifest_path.write_text(json.dumps(manifest, indent=1), encoding="utf-8")
     print(f"\n{manifest['total_sites']} sites in {len(tiles)} tiles")
