@@ -75,16 +75,58 @@ def connector_kw(con: dict) -> float | None:
 # ----------------------------------------------------------------------------- fetching
 
 def http_get_retry(url: str, feed: dict) -> dict:
-    """GET with backoff for rate limiting (403/429) and server errors."""
+    """GET with backoff for rate limiting (403/429) and server errors.
+
+    feed["min_interval"] (seconds) is the operator's minimum gap between requests (GRIDSERVE: 30);
+    retries never come sooner than that.
+    """
     res = {}
+    floor = feed.get("min_interval") or 0
     for wait in (0, 15, 45, 90):
         if wait:
+            wait = max(wait, floor)
             print(f"[{res.get('status')} retry in {wait}s]", end=" ", flush=True)
             time.sleep(wait)
         res = http_get(url, feed)
         if res["status"] not in (403, 429, 500, 502, 503, 504) and res["status"] is not None:
             return res
     return res
+
+def camel_to_snake(obj):
+    """Recursively convert camelCase keys to snake_case (Osprey publishes OCPI-like camelCase tariffs)."""
+    if isinstance(obj, list):
+        return [camel_to_snake(x) for x in obj]
+    if isinstance(obj, dict):
+        return {re.sub(r"(?<=[a-z0-9])([A-Z])", r"_\1", k).lower(): camel_to_snake(v) for k, v in obj.items()}
+    return obj
+
+
+def fetch_bundle(feed: dict) -> tuple[list, list]:
+    """One request returning {locations: [...], tariffs: [...]} (Osprey). Returns (locations, raw tariffs)."""
+    res = http_get_retry(feed["locations_url"], feed)
+    if res["status"] != 200:
+        raise RuntimeError(res["error"] or f"HTTP {res['status']}")
+    body = res["body"]
+    tariffs = body.get("tariffs") if isinstance(body, dict) else None
+    return items_of(body), tariffs if isinstance(tariffs, list) else []
+
+
+def parse_tariffs(raw: list, camel: bool = False) -> tuple[dict, int]:
+    """OCPI tariff objects -> {id: profile}. Unknown shapes are skipped, never fatal. Returns (profiles, skipped)."""
+    out, skipped = {}, 0
+    for t in raw:
+        if camel:
+            t = camel_to_snake(t)
+        try:
+            p = profile(t) if isinstance(t, dict) and isinstance(t.get("elements"), list) else None
+        except Exception:  # noqa: BLE001 - a tariff in an unexpected format must not sink the feed
+            p = None
+        if p is not None and t.get("id"):
+            out[str(t["id"])] = p
+        else:
+            skipped += 1
+    return out, skipped
+
 
 def fetch_all(url: str, feed: dict, kind: str) -> list:
     paging, size = feed["paging"], feed.get("page_size") or 50
@@ -153,7 +195,7 @@ def normalise(feed: dict, locations: list, tariffs: dict) -> list:
             for con in evse.get("connectors") or []:
                 std = STANDARDS.get(con.get("standard"), con.get("standard") or "?")
                 kw = connector_kw(con)
-                ids = [t for t in (con.get("tariff_ids") or []) if t in tariffs]
+                ids = [str(t) for t in (con.get("tariff_ids") or con.get("tariffIds") or []) if str(t) in tariffs]
                 # prefer an ad-hoc (contactless / no account) tariff for the headline price
                 ids.sort(key=lambda t: tariffs[t].get("type") != "AD_HOC_PAYMENT")
                 key = (std, kw, ids[0] if ids else None)
@@ -184,12 +226,14 @@ def normalise(feed: dict, locations: list, tariffs: dict) -> list:
 def build_feed(feed: dict) -> dict:
     t0 = time.monotonic()
     tariffs: dict = {}
-    if feed.get("tariffs_url"):
-        for t in fetch_all(feed["tariffs_url"], feed, "tariffs"):
-            p = profile(t)
-            if p is not None and t.get("id"):
-                tariffs[t["id"]] = p
-    locations = fetch_all(feed["locations_url"], feed, "locations")
+    skipped = 0
+    if feed.get("paging") == "bundle":  # Osprey: one object with locations[] and (non-OCPI) tariffs[]
+        locations, raw = fetch_bundle(feed)
+        tariffs, skipped = parse_tariffs(raw, camel=True)
+    else:
+        if feed.get("tariffs_url"):
+            tariffs, skipped = parse_tariffs(fetch_all(feed["tariffs_url"], feed, "tariffs"))
+        locations = fetch_all(feed["locations_url"], feed, "locations")
     sites = normalise(feed, locations, tariffs)
     used = {g["t"] for s in sites for g in s["c"] if g.get("t")} | {t for s in sites for g in s["c"] for t in g.get("ta", [])}
     tariffs = {k: v for k, v in tariffs.items() if k in used}
@@ -199,7 +243,7 @@ def build_feed(feed: dict) -> dict:
     return {
         "sites": sites, "tariffs": tariffs,
         "stats": {"locations_fetched": len(locations), "sites": len(sites), "sites_priced": priced,
-                  "tariffs": len(tariffs), "p_kwh_min": min(prices) if prices else None,
+                  "tariffs": len(tariffs), **({"tariffs_skipped": skipped} if skipped else {}), "p_kwh_min": min(prices) if prices else None,
                   "p_kwh_max": max(prices) if prices else None, "seconds": round(time.monotonic() - t0)},
     }
 

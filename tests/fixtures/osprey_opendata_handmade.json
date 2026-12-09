@@ -1,0 +1,58 @@
+{
+ "locations": [
+  {
+   "id": "OS1",
+   "name": "Site OS1",
+   "address": "1 Road",
+   "city": "Town",
+   "postal_code": "AB1 2CD",
+   "coordinates": {
+    "latitude": "53.4",
+    "longitude": "-2.2"
+   },
+   "operator": {
+    "name": "Osprey"
+   },
+   "evses": [
+    {
+     "uid": "OS1-1",
+     "status": "AVAILABLE",
+     "connectors": [
+      {
+       "id": "1",
+       "standard": "IEC_62196_T2_COMBO",
+       "power_type": "DC",
+       "max_electric_power": 350000,
+       "tariffIds": [
+        "OSP-79"
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "tariffs": [
+  {
+   "id": "OSP-79",
+   "currency": "GBP",
+   "type": "AD_HOC_PAYMENT",
+   "elements": [
+    {
+     "priceComponents": [
+      {
+       "type": "ENERGY",
+       "price": 0.6583,
+       "vat": 20,
+       "stepSize": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "tariffId": "weird",
+   "pricePerKwh": 79
+  }
+ ]
+}

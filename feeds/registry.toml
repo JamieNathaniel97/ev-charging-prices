@@ -11,6 +11,8 @@
 #   locations_url OCPI locations endpoint
 #   tariffs_url   OCPI tariffs endpoint ("" if tariffs are not published separately)
 #   paging        offset (limit/offset) | none (whole network in one response) | monta (per_page)
+#                 | bundle (one object holding locations[] and tariffs[]; Osprey)
+#   min_interval  minimum seconds between any two requests, including retries (GRIDSERVE: 30)
 #   page_size     page size to request when paging
 #   public_ok     may this feed's data be republished in the public repo?
 #                 true for keyless OGL feeds; false until a keyed feed's T&Cs are checked
@@ -276,6 +278,7 @@ locations_url = "https://api.gridserve.com/ocpi/v1/locations"
 tariffs_url = ""
 paging = "none"
 page_size = 0
+min_interval = 30
 public_ok = false
 request_page = "https://www.gridserve.com/open-data/"
 notes = "Whole network as one bare JSON array (~2 MB). 1 request / 30 s per key. Auth header unconfirmed."
@@ -304,11 +307,11 @@ auth = "basic"
 key_env = "KEY_OSPREY"
 locations_url = "https://apigw.ospreycharging.co.uk/portal/backend/opendata/"
 tariffs_url = ""
-paging = "none"
+paging = "bundle"
 page_size = 0
 public_ok = false
 request_page = "https://www.ospreycharging.co.uk/post/consumer-charge-point-regulations"
-notes = "One object containing locations[] plus non-OCPI camelCase tariffs[]. KEY_OSPREY = 'user:password'."
+notes = "One object containing locations[] plus non-OCPI camelCase tariffs[]. KEY_OSPREY = 'user:password'. Tariffs are tried as camelCase OCPI and skipped if not (format unverified)."
 
 [[feed]]
 id = "evology"

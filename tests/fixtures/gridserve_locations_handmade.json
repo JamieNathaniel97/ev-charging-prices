@@ -1,0 +1,95 @@
+[
+ {
+  "id": "GS1",
+  "name": "Site GS1",
+  "address": "1 Road",
+  "city": "Town",
+  "postal_code": "AB1 2CD",
+  "coordinates": {
+   "latitude": "51.87",
+   "longitude": "0.58"
+  },
+  "operator": {
+   "name": "GRIDSERVE"
+  },
+  "evses": [
+   {
+    "uid": "GS1-1",
+    "status": "AVAILABLE",
+    "connectors": [
+     {
+      "id": "1",
+      "standard": "IEC_62196_T2_COMBO",
+      "power_type": "DC",
+      "max_electric_power": 350000,
+      "tariff_ids": [
+       "T1"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "GS2",
+  "name": "Site GS2",
+  "address": "1 Road",
+  "city": "Town",
+  "postal_code": "AB1 2CD",
+  "coordinates": {
+   "latitude": "52.2",
+   "longitude": "-1.1"
+  },
+  "operator": {
+   "name": "GRIDSERVE"
+  },
+  "evses": [
+   {
+    "uid": "GS2-1",
+    "status": "AVAILABLE",
+    "connectors": [
+     {
+      "id": "1",
+      "standard": "IEC_62196_T2_COMBO",
+      "power_type": "DC",
+      "max_electric_power": 350000,
+      "tariff_ids": [
+       "T1"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "FR1",
+  "name": "Site FR1",
+  "address": "1 Road",
+  "city": "Town",
+  "postal_code": "AB1 2CD",
+  "coordinates": {
+   "latitude": "48.85",
+   "longitude": "2.35"
+  },
+  "operator": {
+   "name": "GRIDSERVE"
+  },
+  "evses": [
+   {
+    "uid": "FR1-1",
+    "status": "AVAILABLE",
+    "connectors": [
+     {
+      "id": "1",
+      "standard": "IEC_62196_T2_COMBO",
+      "power_type": "DC",
+      "max_electric_power": 350000,
+      "tariff_ids": [
+       "T1"
+      ]
+     }
+    ]
+   }
+  ]
+ }
+]
