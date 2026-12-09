@@ -71,7 +71,13 @@ Reliability figures were not verified either, for the same reason. The search re
 
 ## The 03:17 nightly build
 
-Pending: this report was first committed at 02:51 UTC, before the build started. The result is added below once the build finishes.
+**The scheduled 03:17 build did not run tonight.** At 04:20 UTC GitHub showed no scheduled run for this workflow at all, and nothing was queued. GitHub often delays or skips scheduled jobs, especially on new workflows. The last build was the one at 23:30 on 8 December, so my work never overlapped with a build.
+
+What this means:
+- None of tonight's build changes have run on GitHub yet: duplicate removal, failure issues, price history, and the Open Charge Map hook. They pass all local tests.
+- The app works with the existing data, and was tested against it.
+- The new features show up after the next build. That is either tomorrow's 03:17 run (if GitHub runs it) or a manual run: **Actions tab → "Build charger data" → Run workflow**.
+- If that first run fails, the new failure-alert step should open an issue. Otherwise, check the run's log.
 
 ## Risks and follow-ups
 
