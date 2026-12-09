@@ -205,24 +205,29 @@ Known MVP simplifications: the session estimate uses the price at the start time
 - [x] Shareable search link `?pc=POSTCODE`. Headless Edge used for UI checks (`msedge --headless=new --screenshot/--dump-dom`).
 - Power/kWh-conditional energy prices: none in current data, deferred until the keyed feeds arrive.
 
+**Done 2026-12-09 (overnight run, see `docs/overnight-report-2026-12-09.md`):**
+- [x] Dedupe across feeds (`dedupe()` in `build_data.py`, tests in `tests/test_dedupe.py`): same operator, or similar name/same postcode, within 30 m; never within one feed; no chaining. Keeps the priced, then richer, record; dropped ids go in an optional `dup` field. Against the 2026-12-08 data it removes ~173 duplicates (mostly Monta re-publishing Urban Fox). Feed records always beat OCM estimates.
+- [x] Failure alerts: `tools/feed_alerts.py` runs after each build and opens one `feed-failure` issue per failing feed (comments if already open, closes on recovery). GeniePoint was OK in the 2026-12-08 23:30 Actions run, so no header changes were needed.
+- [x] Keyed-feed quirks: GRIDSERVE single request with a 30 s floor on retries (`min_interval`); Osprey `paging = "bundle"` reads `locations[]` and tries `tariffs[]` as camelCase OCPI, skipping unknown shapes; Eco-Movement tariffs URL keeps its trailing slash. **Untested live** (no keys): hand-written fixtures in `tests/fixtures/*_handmade.json`.
+- [x] Open Charge Map adapter (`tools/ocm.py`, feed id `ocm`, secret `KEY_OCM`): GB locations for networks with no feed, priced from the network cards and shown as grey hatched "estimate" sites. **Untested against the live API** (no key yet); built to the documented v3 shape.
+
 **Remaining:**
-- [ ] Full tariff engine with restrictions, time-of-day, and idle/flat fees.
-- [ ] Eco-Movement, GRIDSERVE, Fastned and Osprey adapters as keys arrive.
-- [ ] Car profile, memberships and session-cost estimate.
-- [ ] Dedupe across feeds, Monta/ChargePoint platforms and OCM.
-- [ ] Run report: per-feed counts, failures, and stale warnings (an Action summary plus a GitHub issue on failure).
+- [ ] Full tariff engine with restrictions (kWh/power-conditional prices, dates).
+- [ ] Get the keys (owner), then check the keyed adapters against real responses and each key's T&Cs before setting `public_ok`.
 
 ### Phase 3: Home vs public, history, alerts
-- [ ] Octopus tariff comparison (product codes for Agile / Go / Intelligent Go per region, region derived from postcode).
-- [ ] Price history: keep a daily snapshot of each network's ad-hoc price in `data/history/` and add a sparkline per site.
-- [ ] Watchlist plus alerts. Options: an email from the Action, matching the pending email-alerts idea in Claude_Mountains; or Web Push (needs a VAPID key and a tiny Worker).
-- [ ] Optional: a route mode ("cheapest ≥150 kW within 3 mi of my route to X"), using OSRM / OpenRouteService for the route line.
+- [x] Home tariff in the car profile (2026-12-09): Octopus product picker (public API, region from postcode via grid-supply-points, rates cached 3 h in localStorage) or manual flat / peak-off-peak. "Charge at home instead?" card compares the cheapest timer window in the next 36 h with the cheapest public charger. Octopus calls were tested against mocked responses only (the API is blocked from the dev sandbox), so check it on a phone.
+- [x] Price history (2026-12-09): `tools/history.py` writes `data/history/<feed>.json` (tariff/site price changes with dates, plus a daily min/median per feed) and a snapshot in `data/history/_state/`. Only the workflow writes these. Site detail shows "Price changed on <date> from X to Y". No sparkline yet.
+- [x] Watchlist (2026-12-09): star chargers, "Watched" tab, "price changed since your last visit" badges (localStorage).
+- [ ] Future: Web Push alerts for watched sites. Needs a server (a VAPID key plus a small Worker), so it needs the owner. In-app badges cover v1.
+- [ ] Future (needs the owner): route mode ("cheapest ≥150 kW within 3 mi of my route to X") using OSRM / OpenRouteService.
 
 ### Phase 4: Nice-to-haves
-- Live status on demand via a Worker proxy.
-- Operator reliability badge, scraped from each operator's published 99% compliance page.
-- "Report a price" button that opens a prefilled GitHub issue, updating the network cards.
-- Offline mode for saved places.
+- [x] "Report a wrong price" button in site detail: opens a prefilled GitHub new-issue page (site id, name, shown price, date, source). No backend.
+- [x] Saved places (Home, Work…) as quick chips; their tiles and tariffs are prefetched into a separate service-worker data cache (`evp-data-v1`) for offline use.
+- [~] Operator reliability badge from `data/reliability.json` (only figures verified on operators' own sites; see that file).
+- [ ] Needs the owner: live availability on demand via a Cloudflare Worker proxy (needs a Cloudflare account).
+- [ ] Needs the owner: route mode and push notifications (see Phase 3).
 
 ---
 

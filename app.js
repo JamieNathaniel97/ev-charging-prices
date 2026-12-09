@@ -174,6 +174,8 @@ function badges(r) {
   if (r.changed) out.push(`<span class="badge warn" title="Your watched site's price is different from when you last looked">price changed since your last visit: ${fmtP(r.changed.from)} → ${fmtP(r.changed.to)}</span>`);
   const bad = r.groups.reduce((n, g) => n + (g.bad || 0), 0), all = r.groups.reduce((n, g) => n + g.n, 0);
   if (bad) out.push(`<span class="badge bad" title="Reported faulty at last data build">${bad}/${all} faulty</span>`);
+  const rel = r.groups.some((g) => (g.kw || 0) >= 50) ? reliabilityFor(r.site) : null; // the figure covers rapid (50 kW+) chargers
+  if (rel) out.push(`<span class="badge" title="${esc(rel.name)}'s published reliability for its rapid network (${esc(rel.period)}), checked ${esc(rel.checked_on)}">${esc(String(rel.pct))}% reliable</span>`);
   return out.join("");
 }
 function connectorSummary(groups) {
@@ -421,6 +423,14 @@ function showHomeKind() {
   f.querySelectorAll(".home-opt").forEach((d) => (d.hidden = d.dataset.kind !== kind));
   f.querySelector(".home-kw").hidden = kind === "none";
   if (kind === "octopus" && !state.octoFilled) { state.octoFilled = true; fillOctopusProducts(state.profile.home?.product); }
+}
+
+// ------------------------------------------------------------------ reliability (data/reliability.json, optional)
+function reliabilityFor(site) {
+  const ops = state.reliability?.operators;
+  if (!ops?.length || !site) return null;
+  const hay = `${site.op || ""} ${feedName(site.f)}`.toLowerCase();
+  return ops.find((o) => o.pct != null && (o.match || [o.name]).some((m) => hay.includes(m.toLowerCase()))) || null;
 }
 
 // ------------------------------------------------------------------ watchlist
@@ -704,6 +714,7 @@ async function init() {
   loadSettings(); wire();
   try {
     [state.manifest, state.cards] = await Promise.all([getJSON("manifest.json"), getJSON("cards.json")]);
+    state.reliability = await fetch("data/reliability.json").then((r) => (r.ok ? r.json() : null)).catch(() => null);
   } catch (e) {
     return setStatus(`Couldn't load charger data (${e.message}).`);
   }
