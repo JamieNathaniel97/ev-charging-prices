@@ -1,0 +1,34 @@
+{
+ "Operators": [
+  {
+   "ID": 23,
+   "Title": "Tesla (Tesla-only charging)"
+  },
+  {
+   "ID": 3534,
+   "Title": "Tesla (including non-tesla)"
+  },
+  {
+   "ID": 3296,
+   "Title": "InstaVolt Ltd"
+  },
+  {
+   "ID": 3,
+   "Title": "POD Point (UK)"
+  },
+  {
+   "ID": 99,
+   "Title": "GeniePoint"
+  },
+  {
+   "ID": 5,
+   "Title": "Mer UK"
+  }
+ ],
+ "ConnectionTypes": [
+  {
+   "ID": 33,
+   "Title": "CCS (Type 2)"
+  }
+ ]
+}

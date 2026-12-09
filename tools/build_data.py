@@ -11,6 +11,7 @@ Site record (short keys keep the files small):
   pc postcode                  la/lo  lat, lon    op operator      pk parking type
   c  connector groups: [{s: standard, kw, n: count, t: tariff id or null, ta: [alt tariff ids], bad: n faulty}]
   dup ids of the same site in other feeds, dropped by dedupe() (optional)
+  est 1 = price is a network-card estimate (Open Charge Map locations, see ocm.py); nw card slug; uc OCM cost text
 
 Feeds that fail keep their previous output (last good data) and are marked stale in the manifest.
 Only feeds with public_ok = true are written (the repo is public).
@@ -35,6 +36,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from ocpi_tariff import headline_p_kwh, profile  # noqa: E402
 from probe_feeds import http_get, items_of, next_link, num, with_params  # noqa: E402
+import ocm  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "data" / "build"
@@ -223,18 +225,35 @@ def normalise(feed: dict, locations: list, tariffs: dict) -> list:
     return sites
 
 
+def build_ocm(feed: dict) -> tuple[list, list, dict]:
+    """Open Charge Map: locations for networks without a feed, priced from the network cards."""
+    cards = json.loads((ROOT / "data" / "network_cards.json").read_text(encoding="utf-8"))["networks"]
+
+    def get(url):
+        res = http_get_retry(url, feed)
+        if res["status"] != 200:
+            raise RuntimeError(res["error"] or f"HTTP {res['status']}")
+        return res["body"]
+
+    res = ocm.build(feed, cards, get, in_gb)
+    return [None] * res["locations_fetched"], res["sites"], res["tariffs"]
+
+
 def build_feed(feed: dict) -> dict:
     t0 = time.monotonic()
     tariffs: dict = {}
     skipped = 0
-    if feed.get("paging") == "bundle":  # Osprey: one object with locations[] and (non-OCPI) tariffs[]
+    if feed.get("platform") == "ocm":
+        locations, sites, tariffs = build_ocm(feed)
+    elif feed.get("paging") == "bundle":  # Osprey: one object with locations[] and (non-OCPI) tariffs[]
         locations, raw = fetch_bundle(feed)
         tariffs, skipped = parse_tariffs(raw, camel=True)
     else:
         if feed.get("tariffs_url"):
             tariffs, skipped = parse_tariffs(fetch_all(feed["tariffs_url"], feed, "tariffs"))
         locations = fetch_all(feed["locations_url"], feed, "locations")
-    sites = normalise(feed, locations, tariffs)
+    if feed.get("platform") != "ocm":
+        sites = normalise(feed, locations, tariffs)
     used = {g["t"] for s in sites for g in s["c"] if g.get("t")} | {t for s in sites for g in s["c"] for t in g.get("ta", [])}
     tariffs = {k: v for k, v in tariffs.items() if k in used}
     priced = sum(1 for s in sites if any(g.get("t") for g in s["c"]))
@@ -297,7 +316,8 @@ def metres(a: dict, b: dict) -> float:
 def site_rank(s: dict, platforms: set) -> tuple:
     """Higher is better: has prices, then richer record, then a direct operator feed over a platform."""
     priced = sum(g["n"] for g in s["c"] if g.get("t"))
-    return (priced > 0, priced, sum(g["n"] for g in s["c"]), len(s), s["f"] not in platforms, s["i"])
+    est = bool(s.get("est"))  # Open Charge Map + network card: always below a real feed record
+    return (priced > 0 and not est, not est, priced > 0, priced, sum(g["n"] for g in s["c"]), len(s), s["f"] not in platforms, s["i"])
 
 
 def dedupe(sites: list, platforms: set = frozenset(), metres_max: float = DUP_METRES) -> tuple[list, int]:

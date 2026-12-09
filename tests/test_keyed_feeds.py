@@ -23,7 +23,7 @@ def ok(body, headers=None):
 class KeyedFeeds(unittest.TestCase):
     def test_no_keyed_feed_is_public(self):
         for f in REG.values():
-            if f.get("key_env"):
+            if f.get("key_env") and f.get("platform") != "ocm":  # OCM is CC BY 4.0, not an operator feed
                 self.assertFalse(f.get("public_ok"), f["id"])
 
     def test_eco_movement_tariffs_url_has_trailing_slash(self):

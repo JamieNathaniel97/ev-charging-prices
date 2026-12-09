@@ -1,0 +1,120 @@
+[
+ {
+  "ID": 1001,
+  "StatusTypeID": 50,
+  "OperatorID": 3296,
+  "UsageCost": "92p/kWh contactless",
+  "AddressInfo": {
+   "Title": "InstaVolt Leeds",
+   "AddressLine1": "1 Ring Road",
+   "Town": "Leeds",
+   "Postcode": "LS1 1AA",
+   "Latitude": 53.8,
+   "Longitude": -1.55
+  },
+  "Connections": [
+   {
+    "ConnectionTypeID": 33,
+    "PowerKW": 160,
+    "Quantity": 4,
+    "StatusTypeID": 50,
+    "CurrentTypeID": 30
+   },
+   {
+    "ConnectionTypeID": 2,
+    "PowerKW": 50,
+    "Quantity": 1,
+    "StatusTypeID": 100
+   }
+  ]
+ },
+ {
+  "ID": 1002,
+  "StatusTypeID": 50,
+  "OperatorID": 3534,
+  "AddressInfo": {
+   "Title": "Tesla Supercharger Hotel",
+   "Town": "York",
+   "Latitude": 53.96,
+   "Longitude": -1.08
+  },
+  "Connections": [
+   {
+    "ConnectionTypeID": 33,
+    "PowerKW": 250,
+    "Quantity": 8
+   },
+   {
+    "ConnectionTypeID": 1036,
+    "PowerKW": 11,
+    "Quantity": 2
+   }
+  ]
+ },
+ {
+  "ID": 1003,
+  "StatusTypeID": 50,
+  "OperatorID": 3534,
+  "AddressInfo": {
+   "Title": "Tesla Destination",
+   "Latitude": 52.0,
+   "Longitude": -1.0
+  },
+  "Connections": [
+   {
+    "ConnectionTypeID": 1036,
+    "PowerKW": 11,
+    "Quantity": 2
+   }
+  ]
+ },
+ {
+  "ID": 1004,
+  "StatusTypeID": 200,
+  "OperatorID": 3296,
+  "AddressInfo": {
+   "Title": "Removed",
+   "Latitude": 53.0,
+   "Longitude": -1.0
+  },
+  "Connections": [
+   {
+    "ConnectionTypeID": 33,
+    "PowerKW": 50
+   }
+  ]
+ },
+ {
+  "ID": 1005,
+  "StatusTypeID": 50,
+  "OperatorID": 3,
+  "AddressInfo": {
+   "Title": "Tesco Pod",
+   "Latitude": 51.0,
+   "Longitude": -0.5
+  },
+  "Connections": [
+   {
+    "ConnectionTypeID": 25,
+    "PowerKW": 7,
+    "Quantity": 2
+   }
+  ]
+ },
+ {
+  "ID": 1006,
+  "StatusTypeID": 50,
+  "OperatorID": 3296,
+  "AddressInfo": {
+   "Title": "Belfast",
+   "Latitude": 54.6,
+   "Longitude": -5.93
+  },
+  "Connections": [
+   {
+    "ConnectionTypeID": 33,
+    "PowerKW": 120
+   }
+  ]
+ }
+]

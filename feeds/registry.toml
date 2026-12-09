@@ -327,6 +327,27 @@ page_size = 0
 public_ok = false
 request_page = "https://evologyparking.com/open-data/"
 
+# --------------------------------------------------------------------------- Open Charge Map (fallback locations)
+# Not an operator feed: community locations for networks with no feed, priced from data/network_cards.json
+# as estimates (tools/ocm.py). Licence CC BY 4.0, so it may be republished with attribution (Data tab).
+# Free key from https://openchargemap.org/site/develop/api, stored as the KEY_OCM secret.
+
+[[feed]]
+id = "ocm"
+name = "Open Charge Map (estimated prices)"
+tier = "B"
+platform = "ocm"
+auth = "x-api-key"
+key_env = "KEY_OCM"
+locations_url = "https://api.openchargemap.io/v3/poi/"
+tariffs_url = ""
+paging = "none"
+page_size = 0
+pause = 2.0
+public_ok = true  # CC BY 4.0 (attribution in the app's Data tab); not an operator feed
+request_page = "https://openchargemap.org/site/develop/api"
+notes = "Locations only; prices are network-card estimates. Untested against the live API (no key yet)."
+
 # --------------------------------------------------------------------------- Tier C: impractical / pending
 # InstaVolt (signed agreement, OCPI 2.1.1, 96 calls/day; no credentials issued as of Oct 2026)
 # Believ (100 calls/day, single-EVSE lookup only), Weev (no network listing),
