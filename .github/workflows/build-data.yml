@@ -15,6 +15,7 @@ on:
 
 permissions:
   contents: write
+  issues: write   # tools/feed_alerts.py opens/closes one issue per failing feed
 
 concurrency:
   group: build-data
@@ -51,6 +52,7 @@ jobs:
           KEY_FASTNED: ${{ secrets.KEY_FASTNED }}
           KEY_OSPREY: ${{ secrets.KEY_OSPREY }}
           KEY_EVOLOGY: ${{ secrets.KEY_EVOLOGY }}
+          KEY_OCM: ${{ secrets.KEY_OCM }}
         run: python tools/build_data.py ${{ github.event.inputs.feeds }}
 
       - name: Summary
@@ -71,7 +73,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/build
           if git diff --cached --quiet; then echo "No data changes"; exit 0; fi
-          git commit -m "Data: daily build $(date -u +%F)"
+          git commit -m "Data: daily build $(date -u +%F) [skip ci]"
           # Code may have been pushed to main while this build ran: rebase onto it and retry.
           # data/build/ is only ever written by this workflow, so the rebase can't conflict.
           for i in 1 2 3 4 5; do
@@ -82,6 +84,14 @@ jobs:
           done
           echo "::error::Could not push data after 5 attempts"
           exit 1
+
+      - name: Feed failure issues
+        if: always()
+        continue-on-error: true   # alerting must never block the data commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: python tools/feed_alerts.py
 
       - name: Fail if any feed failed
         if: steps.build.outcome == 'failure'
