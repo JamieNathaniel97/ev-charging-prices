@@ -53,6 +53,9 @@ main { padding: .75rem 1rem 2rem; max-width: 900px; margin: 0 auto; }
 .badge.live { border-color: var(--cheap); color: var(--cheap); }
 .badge.warn { border-color: var(--mid); color: var(--mid); }
 .badge.bad { border-color: var(--dear); color: var(--dear); }
+.badge.est { border-style: dashed; color: var(--muted); background: repeating-linear-gradient(135deg, transparent 0 4px, var(--line) 4px 6px); }
+.result.est { border-left-style: dashed; background: repeating-linear-gradient(135deg, var(--card) 0 10px, var(--bg) 10px 14px); }
+.result.est .price strong { color: var(--muted) !important; }
 
 #map { height: calc(100vh - 280px); min-height: 360px; border-radius: .6rem; border: 1px solid var(--line); }
 

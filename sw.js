@@ -1,5 +1,5 @@
 // Bump CACHE when app shell files change.
-const CACHE = "evp-v2";
+const CACHE = "evp-v3";
 const SHELL = ["./", "index.html", "app.js", "pricing.js", "styles.css", "manifest.webmanifest", "icons/icon.svg",
   "https://unpkg.com/leaflet@1.9.4/dist/leaflet.css", "https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"];
 

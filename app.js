@@ -142,8 +142,9 @@ const band = (eff) => (eff == null ? "unknown" : eff < 45 ? "cheap" : eff < 65 ?
 function badges(r) {
   const out = [];
   const b = r.best, flags = b?.p.flags || [];
-  if (b) out.push(`<span class="badge live" title="From the operator's statutory open-data feed">live feed</span>`);
-  else out.push(`<span class="badge unk">price unknown</span>`);
+  if (r.site.est) out.push(`<span class="badge est" title="Location from Open Charge Map; price is this network's typical national price, not a live feed">estimate</span>`);
+  if (b && !r.site.est) out.push(`<span class="badge live" title="From the operator's statutory open-data feed">live feed</span>`);
+  else if (!b) out.push(`<span class="badge unk">price unknown</span>`);
   if (b?.member) out.push(`<span class="badge live" title="Your membership price">${esc(b.member.network)} member</span>`);
   if (b?.penalties.length) out.push(`<span class="badge bad" title="This session runs long enough to trigger an overstay fee">incl. ${fmtGBP(b.penalties.reduce((n, x) => n + x.amount, 0))} overstay fee</span>`);
   else if (b?.next) out.push(`<span class="badge warn" title="Fee if the session runs longer">${b.next.flat ? fmtGBP(b.next.flat) : fmtGBP(b.next.per_hr) + "/h"} fee after ${b.next.after_min} min</span>`);
@@ -161,7 +162,7 @@ function connectorSummary(groups) {
 function renderList() {
   const prof = state.profile;
   $("#results").innerHTML = state.results.slice(0, 200).map((r, i) => `
-    <li class="result ${band(r.best?.eff)}" data-i="${i}" tabindex="0">
+    <li class="result ${band(r.best?.eff)}${r.site.est ? " est" : ""}" data-i="${i}" tabindex="0">
       <div class="price"><strong>${fmtP(r.best?.eff)}</strong><small>/kWh</small>
         ${r.best ? `<span class="cost">${fmtGBP(r.best.cost)} for ${prof.kwh} kWh<br>~${fmtDur(r.best.minutes)}</span>` : ""}</div>
       <div class="info">
@@ -180,8 +181,10 @@ function renderMap() {
   const pts = [[state.here.lat, state.here.lon]];
   L.circleMarker([state.here.lat, state.here.lon], { radius: 7, color: "#1d4ed8", fillOpacity: 1 }).addTo(state.layer).bindTooltip("You");
   state.results.forEach((r, i) => {
-    const m = L.circleMarker([r.site.la, r.site.lo], { radius: 8, weight: 1, color: "#fff", fillColor: colours[band(r.best?.eff)], fillOpacity: 0.9 });
-    m.bindTooltip(`${fmtP(r.best?.eff)} · ${esc(r.site.n)}`);
+    const m = L.circleMarker([r.site.la, r.site.lo], r.site.est
+      ? { radius: 8, weight: 2, color: colours[band(r.best?.eff)], dashArray: "3 3", fillColor: colours.unknown, fillOpacity: 0.5 }
+      : { radius: 8, weight: 1, color: "#fff", fillColor: colours[band(r.best?.eff)], fillOpacity: 0.9 });
+    m.bindTooltip(`${fmtP(r.best?.eff)}${r.site.est ? " (estimate)" : ""} · ${esc(r.site.n)}`);
     m.on("click", () => showDetail(i));
     m.addTo(state.layer);
     pts.push([r.site.la, r.site.lo]);
@@ -230,6 +233,15 @@ async function showDetail(i) {
       · ~${fmtDur(b.minutes)} at ~${b.kw.toFixed(0)} kW (your car) · starting ${start.label}
       <br><small>energy ${fmtGBP(b.energy)}${b.fees ? ` + fees ${fmtGBP(b.fees)}` : ""}${b.member ? ` · using your ${esc(b.member.network)} price` : ""}</small></div>` : "";
   const nav = `https://www.google.com/maps/dir/?api=1&destination=${site.la},${site.lo}`;
+  const card = site.est ? state.cards?.networks.find((n) => n.slug === site.nw) : null;
+  const source = site.est
+    ? `Location from <a href="https://openchargemap.org/" target="_blank" rel="noopener">Open Charge Map</a> (CC BY 4.0).
+      The price is ${esc(card?.name || "this network")}'s typical national price from our price card
+      (${card?.verified ? `checked on the operator's site ${esc(card.verified_on)}` : "not yet checked against the operator's site"}), not a live feed.
+      ${site.uc ? `Open Charge Map users say: “${esc(site.uc)}”.` : ""}`
+    : `Source: ${esc(feed?.name || site.f)} open data, fetched ${feed?.updated ? new Date(feed.updated).toLocaleString("en-GB") : "?"}.`;
+  const also = (site.dup || []).map((id) => feedName(id.split(":")[0]));
+  const alsoLine = also.length ? ` Also listed by ${esc([...new Set(also)].join(", "))}.` : "";
   $("#detail-body").innerHTML = `
     <h2>${esc(site.n)}</h2>
     <p class="meta">${esc(site.op)} · ${esc(site.a || "")} ${esc(site.pc || "")}</p>
@@ -240,7 +252,7 @@ async function showDetail(i) {
     <p><a class="btn primary" href="${nav}" target="_blank" rel="noopener">Directions</a></p>
     <p class="small">Prices include VAT and are the operator's published price (contactless/ad-hoc where the feed distinguishes it).
       Time estimates assume a typical charging curve for your car's limits. Overstay fees are included when the estimated session triggers them.
-      Source: ${esc(feed?.name || site.f)} open data, fetched ${feed?.updated ? new Date(feed.updated).toLocaleString("en-GB") : "?"}.
+      ${source}${alsoLine}
       Always check the price on the charger before starting.</p>`;
   $("#detail").showModal();
 }
@@ -262,7 +274,7 @@ function renderNetworks() {
   }).join("");
   const b = c._benchmark;
   $("#networks").innerHTML = `
-    <p class="small">These networks don't publish usable open data yet, so their chargers aren't on the map. Prices are typical national pay-as-you-go rates.
+    <p class="small">These networks don't publish usable open data yet. Prices are typical national pay-as-you-go rates. Where Open Charge Map has their locations, they appear in results with a grey “estimate” badge using these prices.
     UK average (Zapmap, ${esc(b.month)}): <strong>${b.avg_adhoc_p_kwh.standard}p</strong> standard, <strong>${b.avg_adhoc_p_kwh.rapid_ultra}p</strong> rapid.</p>
     <ul class="cards">${rows}</ul>`;
 }
@@ -277,6 +289,9 @@ function renderAbout() {
     <p class="small">Operators must publish this data under the Public Charge Point Regulations 2023 (OCPI 2.2.1), licensed under the
     <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/" target="_blank" rel="noopener">Open Government Licence v3.0</a>.
     Many networks (Tesla, InstaVolt, BP Pulse, Shell, IONITY, GRIDSERVE…) aren't included yet; see “Other networks”.
+    Locations marked “estimate” come from <a href="https://openchargemap.org/" target="_blank" rel="noopener">Open Charge Map</a>
+    (© Open Charge Map contributors, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>)
+    and are priced from our network price cards.
     Postcode lookup by <a href="https://postcodes.io" target="_blank" rel="noopener">postcodes.io</a>. Map © OpenStreetMap contributors.</p>
     <p class="small">Your car profile and settings are stored only on this device.</p>`;
 }
