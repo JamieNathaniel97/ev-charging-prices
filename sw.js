@@ -1,5 +1,5 @@
 // Bump CACHE when app shell files change.
-const CACHE = "evp-v6";
+const CACHE = "evp-v7";
 const DATA_CACHE = "evp-data-v1"; // charger data, kept across app updates (offline use of saved places)
 const SHELL = ["./", "index.html", "app.js", "pricing.js", "styles.css", "manifest.webmanifest", "icons/icon.svg",
   "https://unpkg.com/leaflet@1.9.4/dist/leaflet.css", "https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"];

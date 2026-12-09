@@ -3,7 +3,10 @@
   "_benchmark": {
     "source": "https://www.zapmap.com/ev-stats/charging-price-index",
     "month": "2026-11",
-    "avg_adhoc_p_kwh": { "standard": 54, "rapid_ultra": 83 }
+    "avg_adhoc_p_kwh": {
+      "standard": 54,
+      "rapid_ultra": 83
+    }
   },
   "networks": [
     {
@@ -12,26 +15,49 @@
       "speed": "rapid",
       "adhoc_contactless_p_kwh": 92,
       "app_rates": [
-        { "label": "peak", "p_kwh": 92, "start": "07:00", "end": "20:00" },
-        { "label": "off-peak (app/RFID only)", "p_kwh": 55, "start": "20:00", "end": "07:00" }
+        {
+          "label": "peak",
+          "p_kwh": 92,
+          "start": "07:00",
+          "end": "20:00"
+        },
+        {
+          "label": "off-peak (app/RFID only)",
+          "p_kwh": 55,
+          "start": "20:00",
+          "end": "07:00"
+        }
       ],
       "memberships": [],
       "verified": true,
       "verified_on": "2026-12-08",
       "source_url": "https://instavolt.co.uk/pricing-terms-and-conditions/",
-      "notes": "Off-peak applies to sessions started 20:00-07:00 via app or RFID; contactless is always 92p."
+      "notes": "Off-peak applies to sessions started 20:00-07:00 via app or RFID; contactless is always 92p. Re-check 2026-12-09: search index of the same operator page still shows 92p (all times contactless) and 55p off-peak 20:00-07:00 app/RFID; page not directly reloaded."
     },
     {
       "slug": "tesla",
       "name": "Tesla Supercharger (non-Tesla vehicles)",
       "speed": "rapid",
       "adhoc_contactless_p_kwh": null,
-      "app_rates": [{ "label": "non-member typical", "p_kwh": 63 }],
-      "memberships": [{ "name": "Supercharging Membership", "monthly_fee_gbp": 8.99, "typical_p_kwh": 47 }],
+      "app_rates": [
+        {
+          "label": "non-member typical",
+          "p_kwh": 63
+        }
+      ],
+      "memberships": [
+        {
+          "name": "Supercharging Membership",
+          "monthly_fee_gbp": 8.99,
+          "typical_p_kwh": 47
+        }
+      ],
       "verified": false,
-      "source_url": "https://www.tesla.com/en_gb/support/charging/supercharger-for-non-tesla",
-      "secondary_sources": ["https://www.evcompared.co.uk/news/tesla-supercharger-vs-instavolt/"],
-      "notes": "App-only payment. Prices vary by site and time of day; check in the Tesla app. Figures from May 2026 third-party reporting."
+      "source_url": "https://www.tesla.com/en_gb/support/charging/supercharging-other-evs",
+      "secondary_sources": [
+        "https://www.evcompared.co.uk/news/tesla-supercharger-vs-instavolt/"
+      ],
+      "notes": "App-only payment. Tesla's own page says prices vary by site and time of day (see the Tesla app / Find Us map); no UK national price is stated, and the membership fee could not be confirmed (2021 launch text said £10.99/month). Figures shown are May 2026 third-party reporting."
     },
     {
       "slug": "pogo",
@@ -39,8 +65,18 @@
       "speed": "mixed",
       "adhoc_contactless_p_kwh": null,
       "verified": false,
-      "source_url": "https://pogocharge.com/",
-      "notes": "Has a keyless feed, but connector tariff_ids do not resolve to its published tariffs (probe 2026-12-08). Feed tariffs range 49-79p inc VAT; fill in from operator site."
+      "source_url": "https://pogocharge.com/pricing/",
+      "notes": "Operator's own page per search index 2026-12-09; the page itself could not be loaded from the build sandbox, so still unverified. Pricing page indicates 56p/kWh AC and 65p/kWh DC, but prices vary by site (older pages show 69-79p DC); the charger screen/app is definitive. Feed tariff_ids don't resolve (probe 2026-12-08).",
+      "app_rates": [
+        {
+          "label": "AC (typical)",
+          "p_kwh": 56
+        },
+        {
+          "label": "DC (typical)",
+          "p_kwh": 65
+        }
+      ]
     },
     {
       "slug": "bev",
@@ -48,8 +84,8 @@
       "speed": "rapid",
       "adhoc_contactless_p_kwh": 71.5,
       "verified": false,
-      "source_url": "https://be-ev.co.uk/",
-      "notes": "Third-party trackers give 70-71.5p rapid, ~45p fast, 49p off-peak."
+      "source_url": "https://help.be-ev.co.uk/how-much-will-it-cost-to-charge-my-vehicle",
+      "notes": "Operator's own page per search index 2026-12-09; the page itself could not be loaded from the build sandbox, so still unverified. Help centre gives ranges by site: ultra-rapid 59-89p, rapid 59-79p, fast 25-65p; members 49p off-peak 19:00-07:00; Flexi Pass £13.99/month for 39p. 71.5p is a third-party rapid figure. Be.EV now owns Mer UK."
     },
     {
       "slug": "mfg",
@@ -58,7 +94,13 @@
       "adhoc_contactless_p_kwh": 79,
       "verified": false,
       "source_url": "https://www.motorfuelgroup.com/ev-power/",
-      "notes": "Third-party trackers disagree (79p vs 84p). Feed exists but was timing out."
+      "notes": "Operator's own page per search index 2026-12-09; the page itself could not be loaded from the build sandbox, so still unverified. 79p/kWh contactless; 59p/kWh via the free MFG Connect app at all bays from 1 Oct 2026. One MFG page still says 69-79p.",
+      "app_rates": [
+        {
+          "label": "MFG Connect app (free)",
+          "p_kwh": 59
+        }
+      ]
     },
     {
       "slug": "applegreen",
@@ -66,8 +108,8 @@
       "speed": "rapid",
       "adhoc_contactless_p_kwh": 79,
       "verified": false,
-      "source_url": "https://www.applegreenfastcharge.com/",
-      "notes": "Single third-party figure."
+      "source_url": "https://applegreenelectric.com/",
+      "notes": "Operator site states no UK price (only 'competitive kWh rates', app cheaper than tap-to-pay, idle fee applies). 79p is a single third-party figure."
     },
     {
       "slug": "mer",
@@ -75,8 +117,18 @@
       "speed": "mixed",
       "adhoc_contactless_p_kwh": null,
       "verified": false,
-      "source_url": "https://uk.mer.eco/",
-      "notes": "Third-party figures 55p AC / 62-75p rapid; conflicting."
+      "source_url": "https://uk.mer.eco/public-charging/pricing/",
+      "notes": "Operator's own page per search index 2026-12-09; the page itself could not be loaded from the build sandbox, so still unverified. Mer-owned points: fast 55p registered / 56p guest; rapid 76p registered / 78p guest; app night rates 00:00-07:00. Mer UK was acquired by Be.EV (no immediate price change).",
+      "app_rates": [
+        {
+          "label": "fast, guest",
+          "p_kwh": 56
+        },
+        {
+          "label": "rapid, guest",
+          "p_kwh": 78
+        }
+      ]
     },
     {
       "slug": "connectedkerb",
@@ -84,8 +136,8 @@
       "speed": "slow",
       "adhoc_contactless_p_kwh": null,
       "verified": false,
-      "source_url": "https://connectedkerb.com/",
-      "notes": "Varies by council contract: ~35-62p per third-party listings. Not a flat national price."
+      "source_url": "https://connectedkerb.com/charge-your-car/how-to-charge/",
+      "notes": "Operator's own page per search index 2026-12-09; the page itself could not be loaded from the build sandbox, so still unverified. Typical 54p day (07:00-00:00) / 44p night (00:00-07:00), but varies by location (another page says 52p/45p); app is definitive. 35p figures are council/NHS contract rates."
     },
     {
       "slug": "pod",
@@ -93,8 +145,8 @@
       "speed": "mixed",
       "adhoc_contactless_p_kwh": null,
       "verified": false,
-      "source_url": "https://podenergy.com/",
-      "notes": "Site-dependent (host-set) pricing; many sites at supermarkets. Not a flat national price."
+      "source_url": "https://podenergy.com/solutions/network",
+      "notes": "Operator states no network price: per-site (host-set) pricing, some sites free; see the Pod app/map."
     },
     {
       "slug": "eon",
@@ -103,7 +155,7 @@
       "adhoc_contactless_p_kwh": null,
       "verified": false,
       "source_url": "https://www.eonenergy.com/electric-vehicle-charging.html",
-      "notes": "No 2026 price found yet."
+      "notes": "No public-charging price found on E.ON's site (search results were home tariffs only)."
     }
   ]
 }

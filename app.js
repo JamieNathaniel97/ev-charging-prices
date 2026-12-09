@@ -335,7 +335,7 @@ function renderAbout() {
   const rows = m.feeds.map((f) => `<tr><td>${esc(f.name)}</td><td>${f.ok ? "✅" : "⚠️ stale"}</td><td>${f.sites ?? "-"}</td>
     <td>${f.sites_priced ?? "-"}</td><td>${f.updated ? new Date(f.updated).toLocaleDateString("en-GB") : "never"}</td></tr>`).join("");
   $("#about").innerHTML = `
-    <p>Data rebuilt ${new Date(m.generated).toLocaleString("en-GB")} · ${m.total_sites.toLocaleString()} sites.</p>
+    <p>Data rebuilt ${new Date(m.generated).toLocaleString("en-GB")} · ${m.total_sites.toLocaleString()} sites${m.duplicates_removed ? ` (${m.duplicates_removed.toLocaleString()} duplicates listed by more than one source merged)` : ""}.</p>
     <table class="feeds"><thead><tr><th>Source</th><th>Status</th><th>Sites</th><th>Priced</th><th>Updated</th></tr></thead><tbody>${rows}</tbody></table>
     <p class="small">Operators must publish this data under the Public Charge Point Regulations 2023 (OCPI 2.2.1), licensed under the
     <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/" target="_blank" rel="noopener">Open Government Licence v3.0</a>.
