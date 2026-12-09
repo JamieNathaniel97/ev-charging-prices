@@ -91,3 +91,60 @@ export function haversineMi(a, b) {
   const h = Math.sin(dLat / 2) ** 2 + Math.cos(a.lat * rad) * Math.cos(b.lat * rad) * Math.sin(dLon / 2) ** 2;
   return 2 * R * Math.asin(Math.sqrt(h));
 }
+
+/** Lowest energy price (p/kWh) in a profile: the flat price, or the cheapest half-hour. */
+export function headlineP(p) {
+  if (!p || p.e == null) return null;
+  if (!Array.isArray(p.e)) return p.e;
+  const vals = p.e.filter((v) => v != null);
+  return vals.length ? Math.min(...vals) : null;
+}
+
+/** Cheapest headline price among a site's connector groups that this car can use. */
+export function siteHeadline(site, tariffs, car) {
+  let best = null;
+  for (const g of site.c || []) {
+    if (!g.t || (car && chargeKw(g, car) == null)) continue;
+    const h = headlineP(tariffs?.[g.t]);
+    if (h != null && (best == null || h < best)) best = h;
+  }
+  return best;
+}
+
+/** Tile keys ("lat_lon", 1-degree, floor) covering a radius in miles around a point. */
+export function tileKeys(lat, lon, radiusMi) {
+  const dLat = radiusMi / 69, dLon = radiusMi / (69 * Math.cos(lat * Math.PI / 180));
+  const keys = [];
+  for (let la = Math.floor(lat - dLat); la <= Math.floor(lat + dLat); la++)
+    for (let lo = Math.floor(lon - dLon); lo <= Math.floor(lon + dLon); lo++) keys.push(`${la}_${lo}`);
+  return keys;
+}
+
+/** Most recent logged price change affecting a site (history file from tools/history.py), or null. */
+export function latestChange(hist, site) {
+  if (!hist?.changes?.length || !site) return null;
+  const tids = new Set((site.c || []).flatMap((g) => [g.t, ...(g.ta || [])]).filter(Boolean));
+  for (let i = hist.changes.length - 1; i >= 0; i--) {
+    const c = hist.changes[i];
+    if (c.s === site.i || (c.t && tids.has(c.t))) return c;
+  }
+  return null;
+}
+
+/** "44p" or "40–60p" for a history price (number or [min, max]). */
+export function fmtPrice(v) {
+  const one = (x) => `${Number.isInteger(x) ? x : x.toFixed(1)}p`;
+  if (v == null) return "?";
+  return Array.isArray(v) ? `${one(v[0])}–${one(v[1])}` : one(v);
+}
+
+/** Prefilled GitHub "new issue" link for reporting a wrong price (no backend). */
+export function reportUrl(repo, { id, name, operator, shown, date, source }) {
+  const title = `Wrong price: ${name}`.slice(0, 120);
+  const body = [
+    "**Site:** " + name, "**Site id:** `" + id + "`", "**Operator:** " + (operator || "?"),
+    "**Price shown in the app:** " + shown, "**Data source:** " + (source || "?"), "**Date:** " + date,
+    "", "**Price I saw on the charger / app (p/kWh, any fees):** ", "", "**Anything else:** ",
+  ].join("\n");
+  return `https://github.com/${repo}/issues/new?labels=wrong-price&title=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}`;
+}

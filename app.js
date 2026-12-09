@@ -1,6 +1,7 @@
 // EV Charging Prices — client. Data is built daily by tools/build_data.py into data/build/.
 import {
-  chargeKw, DC_STANDARDS, DEFAULT_PROFILE, energyNow, haversineMi, membershipFor, minuteOfWeek, nextPenalty, simulate,
+  chargeKw, DC_STANDARDS, DEFAULT_PROFILE, energyNow, fmtPrice, haversineMi, latestChange, membershipFor, minuteOfWeek,
+  nextPenalty, reportUrl, simulate, siteHeadline, tileKeys,
 } from "./pricing.js";
 
 const DATA = "data/build/";
@@ -8,6 +9,9 @@ const CONNECTORS = ["Type 2", "CCS", "CHAdeMO", "3-pin"];
 const DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 const SETTINGS_KEY = "evp.settings.v1";
 const PROFILE_KEY = "evp.profile.v1";
+const WATCH_KEY = "evp.watch.v1";   // {site id: {n, op, f, la, lo, p: headline p/kWh when last seen, seen: date}}
+const PLACES_KEY = "evp.places.v1"; // [{name, lat, lon, label}]
+const REPO = "JamieNathaniel97/ev-charging-prices";
 
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -18,7 +22,12 @@ const state = {
   settings: { radius: 5, minkw: 0, start: "now", sort: "price", unknown: false, connectors: null, here: null },
   profile: null, firstRun: false,
   results: [], map: null, layer: null,
+  history: new Map(), watch: {}, places: [], watchRows: [],
 };
+const readLS = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
+const writeLS = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* storage full or blocked */ } };
+const today = () => new Date().toISOString().slice(0, 10);
+const fmtDate = (d) => new Date(d + "T12:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
 
 // ------------------------------------------------------------------ settings & profile
 function loadSettings() {
@@ -35,6 +44,8 @@ function loadSettings() {
   renderConnectorChips();
   renderProfileButton();
   state.here = s.here;
+  state.watch = readLS(WATCH_KEY, {});
+  state.places = readLS(PLACES_KEY, []);
 }
 function renderConnectorChips() {
   const s = state.settings;
@@ -81,6 +92,13 @@ async function tariffsFor(feed) {
   if (!state.tariffs.has(feed)) state.tariffs.set(feed, getJSON(`tariffs/${feed}.json`).catch(() => ({})));
   return state.tariffs.get(feed);
 }
+/** Price change log for a feed (data/history/<feed>.json, written by the build); null if none yet. */
+async function historyFor(feed) {
+  if (!state.history.has(feed)) {
+    state.history.set(feed, fetch(`data/history/${feed}.json`).then((r) => (r.ok ? r.json() : null)).catch(() => null));
+  }
+  return state.history.get(feed);
+}
 const feedName = (id) => state.manifest.feeds.find((f) => f.id === id)?.name || id;
 
 // ------------------------------------------------------------------ search
@@ -104,10 +122,7 @@ function priceSite(site, groups, tariffs, startMin) {
 async function search() {
   if (!state.here || !state.manifest) return;
   const s = state.settings, here = state.here, prof = state.profile;
-  const dLat = s.radius / 69, dLon = s.radius / (69 * Math.cos(here.lat * Math.PI / 180));
-  const keys = [];
-  for (let la = Math.floor(here.lat - dLat); la <= Math.floor(here.lat + dLat); la++)
-    for (let lo = Math.floor(here.lon - dLon); lo <= Math.floor(here.lon + dLon); lo++) keys.push(`${la}_${lo}`);
+  const keys = tileKeys(here.lat, here.lon, s.radius);
   setStatus(`Searching within ${s.radius} miles of ${here.label}…`);
   const sites = (await Promise.all(keys.map(tile))).flat();
   const start = startMinute();
@@ -121,7 +136,9 @@ async function search() {
     if (!groups.length) continue;
     const best = priceSite(site, groups, await tariffsFor(site.f), start.min);
     if (!best && !s.unknown) continue;
-    out.push({ site, dist, best, groups });
+    const row = { site, dist, best, groups };
+    if (state.watch[site.i]) row.changed = watchChange(row, await tariffsFor(site.f));
+    out.push(row);
   }
   out.sort(s.sort === "dist" ? (a, b) => a.dist - b.dist
     : (a, b) => (a.best?.eff ?? 1e9) - (b.best?.eff ?? 1e9) || a.dist - b.dist);
@@ -130,7 +147,7 @@ async function search() {
   setStatus(out.length
     ? `${out.length} chargers within ${s.radius} mi of ${here.label} · ${priced} priced for ${prof.kwh} kWh starting ${start.label}`
     : `No matching chargers within ${s.radius} mi of ${here.label}. Try a bigger radius, or see “Other networks”.`);
-  renderList(); renderMap();
+  renderList(); renderMap(); renderPlaces();
 }
 
 // ------------------------------------------------------------------ rendering
@@ -151,6 +168,7 @@ function badges(r) {
   if (flags.includes("vat_assumed")) out.push(`<span class="badge warn" title="Feed omits VAT; 20% added">VAT assumed</span>`);
   if (flags.includes("suspect_price")) out.push(`<span class="badge warn" title="Price outside the normal range – check on site">check price</span>`);
   if (flags.includes("free")) out.push(`<span class="badge" title="Feed lists 0p/kWh">free?</span>`);
+  if (r.changed) out.push(`<span class="badge warn" title="Your watched site's price is different from when you last looked">price changed since your last visit: ${fmtP(r.changed.from)} → ${fmtP(r.changed.to)}</span>`);
   const bad = r.groups.reduce((n, g) => n + (g.bad || 0), 0), all = r.groups.reduce((n, g) => n + g.n, 0);
   if (bad) out.push(`<span class="badge bad" title="Reported faulty at last data build">${bad}/${all} faulty</span>`);
   return out.join("");
@@ -159,18 +177,35 @@ function connectorSummary(groups) {
   return groups.map((g) => `${g.n}× ${esc(g.s)}${g.kw ? ` ${g.kw} kW` : ""}`).join(" · ");
 }
 
+function starBtn(id, i) {
+  const on = !!state.watch[id];
+  return `<button type="button" class="star${on ? " on" : ""}" data-star="${i}" data-id="${esc(id)}" aria-pressed="${on}" title="${on ? "Stop watching" : "Watch this charger"}" aria-label="${on ? "Stop watching" : "Watch this charger"}">${on ? "★" : "☆"}</button>`;
+}
+
+/** Compare a watched site's current headline price with the one stored at the last visit. */
+function watchChange(r, tariffs) {
+  const w = state.watch[r.site.i];
+  if (!w || w.p == null) return null;
+  const now = siteHeadline(r.site, tariffs, state.profile);
+  return now != null && Math.abs(now - w.p) >= 0.5 ? { from: w.p, to: now } : null;
+}
+
 function renderList() {
   const prof = state.profile;
-  $("#results").innerHTML = state.results.slice(0, 200).map((r, i) => `
+  $("#results").innerHTML = resultRows(state.results.slice(0, 200), prof);
+}
+function resultRows(rows, prof) {
+  return rows.map((r, i) => `
     <li class="result ${band(r.best?.eff)}${r.site.est ? " est" : ""}" data-i="${i}" tabindex="0">
       <div class="price"><strong>${fmtP(r.best?.eff)}</strong><small>/kWh</small>
         ${r.best ? `<span class="cost">${fmtGBP(r.best.cost)} for ${prof.kwh} kWh<br>~${fmtDur(r.best.minutes)}</span>` : ""}</div>
       <div class="info">
         <h3>${esc(r.site.n)}</h3>
-        <p class="meta">${esc(r.site.op)} · ${r.dist.toFixed(1)} mi${r.site.pc ? ` · ${esc(r.site.pc)}` : ""}</p>
+        <p class="meta">${esc(r.site.op)}${r.dist != null ? ` · ${r.dist.toFixed(1)} mi` : ""}${r.site.pc ? ` · ${esc(r.site.pc)}` : ""}</p>
         <p class="cons">${connectorSummary(r.groups)}</p>
         <p class="badges">${badges(r)}</p>
       </div>
+      ${starBtn(r.site.i, i)}
     </li>`).join("");
 }
 
@@ -216,8 +251,10 @@ function feeLines(p) {
   ].filter(Boolean);
 }
 
-async function showDetail(i) {
-  const r = state.results[i];
+async function showDetail(i) { return showSite(state.results[i]); }
+
+async function showSite(r) {
+  state.detail = r;
   const site = r.site, tariffs = await tariffsFor(site.f), prof = state.profile;
   const feed = state.manifest.feeds.find((f) => f.id === site.f);
   const start = startMinute(), slot = Math.floor(start.min / 30);
@@ -240,16 +277,25 @@ async function showDetail(i) {
       (${card?.verified ? `checked on the operator's site ${esc(card.verified_on)}` : "not yet checked against the operator's site"}), not a live feed.
       ${site.uc ? `Open Charge Map users say: “${esc(site.uc)}”.` : ""}`
     : `Source: ${esc(feed?.name || site.f)} open data, fetched ${feed?.updated ? new Date(feed.updated).toLocaleString("en-GB") : "?"}.`;
+  const hist = site.est ? null : latestChange(await historyFor(site.f), site);
+  const histLine = hist ? `<p class="history">${hist.note ? esc(hist.note) + ` on ${fmtDate(hist.d)}`
+    : `Price changed on ${fmtDate(hist.d)} from ${fmtPrice(hist.from)} to ${fmtPrice(hist.to)}/kWh`}.</p>` : "";
+  const report = reportUrl(REPO, {
+    id: site.i, name: site.n, operator: site.op, date: today(), source: site.est ? "Open Charge Map + network card" : feed?.name || site.f,
+    shown: b ? `${fmtP(b.eff)}/kWh (${fmtGBP(b.cost)} for ${prof.kwh} kWh starting ${start.label})` : "price unknown",
+  });
   const also = (site.dup || []).map((id) => feedName(id.split(":")[0]));
   const alsoLine = also.length ? ` Also listed by ${esc([...new Set(also)].join(", "))}.` : "";
   $("#detail-body").innerHTML = `
-    <h2>${esc(site.n)}</h2>
+    <div class="detail-head"><h2>${esc(site.n)}</h2>${starBtn(site.i, "detail")}</div>
     <p class="meta">${esc(site.op)} · ${esc(site.a || "")} ${esc(site.pc || "")}</p>
     ${est}
     <p class="badges">${badges(r)}</p>
     <ul class="groups">${groupRows}</ul>
+    ${histLine}
     ${b ? bandsTable(b.p) : ""}
-    <p><a class="btn primary" href="${nav}" target="_blank" rel="noopener">Directions</a></p>
+    <p class="row"><a class="btn primary" href="${nav}" target="_blank" rel="noopener">Directions</a>
+      <a class="btn" href="${esc(report)}" target="_blank" rel="noopener" title="Opens a pre-filled GitHub issue">Report a wrong price</a></p>
     <p class="small">Prices include VAT and are the operator's published price (contactless/ad-hoc where the feed distinguishes it).
       Time estimates assume a typical charging curve for your car's limits. Overstay fees are included when the estimated session triggers them.
       ${source}${alsoLine}
@@ -294,6 +340,89 @@ function renderAbout() {
     and are priced from our network price cards.
     Postcode lookup by <a href="https://postcodes.io" target="_blank" rel="noopener">postcodes.io</a>. Map © OpenStreetMap contributors.</p>
     <p class="small">Your car profile and settings are stored only on this device.</p>`;
+}
+
+// ------------------------------------------------------------------ watchlist
+async function toggleWatch(r) {
+  const id = r.site.i;
+  if (state.watch[id]) delete state.watch[id];
+  else {
+    const site = r.site;
+    state.watch[id] = { n: site.n, op: site.op, f: site.f, la: site.la, lo: site.lo,
+      p: siteHeadline(site, await tariffsFor(site.f), state.profile), seen: today() };
+  }
+  writeLS(WATCH_KEY, state.watch);
+  document.querySelectorAll(`.star[data-id="${CSS.escape(id)}"]`).forEach((b) => b.replaceWith(starEl(id, b.dataset.star)));
+  renderWatchCount();
+}
+function starEl(id, i) {
+  const t = document.createElement("template");
+  t.innerHTML = starBtn(id, i).trim();
+  t.content.firstChild.dataset.id = id;
+  return t.content.firstChild;
+}
+function renderWatchCount() {
+  const n = Object.keys(state.watch).length;
+  $("#watch-tab").textContent = n ? `★ Watched (${n})` : "★ Watched";
+}
+
+/** Watched tab: current price of each starred site, flagging changes since the last visit. */
+async function renderWatched() {
+  const ids = Object.keys(state.watch);
+  if (!ids.length) {
+    $("#watched").innerHTML = `<p class="small">Tap ☆ on any charger to watch it. Watched chargers are listed here with their current price,
+      and get a “price changed since your last visit” badge when the price moves. Stored only on this device.</p>`;
+    return;
+  }
+  $("#watched").innerHTML = `<p class="small">Loading ${ids.length} watched chargers…</p>`;
+  const start = startMinute(), rows = [];
+  for (const id of ids) {
+    const w = state.watch[id];
+    const sites = await tile(`${Math.floor(w.la)}_${Math.floor(w.lo)}`).catch(() => []);
+    const site = sites.find((x) => x.i === id);
+    if (!site) { rows.push({ site: { i: id, n: w.n, op: w.op, f: w.f, la: w.la, lo: w.lo, c: [] }, groups: [], best: null, gone: true }); continue; }
+    const tariffs = await tariffsFor(site.f);
+    const groups = site.c.filter((g) => chargeKw(g, state.profile) != null);
+    const r = { site, groups, best: priceSite(site, groups, tariffs, start.min),
+      dist: state.here ? haversineMi(state.here, { lat: site.la, lon: site.lo }) : null };
+    r.changed = watchChange(r, tariffs);
+    r.now = siteHeadline(site, tariffs, state.profile);
+    rows.push(r);
+  }
+  state.watchRows = rows;
+  $("#watched").innerHTML = `<ol class="results">${resultRows(rows, state.profile)}</ol>
+    <p class="small">Prices for your car's ${state.profile.kwh} kWh top-up starting ${start.label}. “Changed since your last visit” compares the cheapest
+    energy price with the last time you opened this tab.</p>`;
+  $("#watched").querySelectorAll(".result").forEach((li, i) => { if (rows[i].gone) li.querySelector(".badges").innerHTML = `<span class="badge bad">no longer in the data</span>`; });
+  // This visit is now "seen": store current prices for next time
+  for (const r of rows) if (!r.gone && r.now != null) Object.assign(state.watch[r.site.i], { p: r.now, seen: today() });
+  writeLS(WATCH_KEY, state.watch);
+}
+
+// ------------------------------------------------------------------ saved places
+function renderPlaces() {
+  const chips = state.places.map((p, i) => `<span class="chip place"><button type="button" class="place-go" data-place="${i}">${esc(p.name)}</button><button type="button" class="place-del" data-place="${i}" aria-label="Remove ${esc(p.name)}">✕</button></span>`).join("");
+  const canSave = state.here && !state.places.some((p) => Math.abs(p.lat - state.here.lat) < 1e-4 && Math.abs(p.lon - state.here.lon) < 1e-4);
+  $("#places").innerHTML = chips + (canSave ? `<button type="button" id="place-save" class="chip place-add">+ Save this place</button>` : "");
+  $("#places").hidden = !chips && !canSave;
+}
+function savePlace() {
+  if (!state.here) return;
+  const guess = ["Home", "Work"].find((n) => !state.places.some((p) => p.name === n)) || state.here.label;
+  const name = (prompt("Name this place (e.g. Home, Work)", guess) || "").trim().slice(0, 24);
+  if (!name) return;
+  state.places.push({ name, lat: state.here.lat, lon: state.here.lon, label: state.here.label });
+  writeLS(PLACES_KEY, state.places);
+  renderPlaces();
+  prefetchPlaces();
+}
+/** Load the tiles and tariffs around saved places so the service worker keeps them for offline use. */
+async function prefetchPlaces() {
+  if (!state.manifest || !state.places.length) return;
+  const keys = new Set(state.places.flatMap((p) => tileKeys(p.lat, p.lon, Math.max(10, state.settings.radius))));
+  const feeds = new Set();
+  for (const k of keys) (await tile(k).catch(() => [])).forEach((site) => feeds.add(site.f));
+  await Promise.all([...feeds].map((f) => tariffsFor(f)));
 }
 
 function setStatus(t) { $("#status").textContent = t; }
@@ -388,6 +517,7 @@ function locateGPS() {
 function switchTab(name) {
   document.querySelectorAll(".tabs button").forEach((b) => b.setAttribute("aria-selected", b.dataset.tab === name));
   document.querySelectorAll(".tab").forEach((t) => (t.hidden = t.id !== `tab-${name}`));
+  if (name === "watched") renderWatched();
   if (name === "map") {
     if (!state.map) {
       state.map = L.map("map").setView([54.5, -3], 6);
@@ -413,7 +543,25 @@ function wire() {
     saveSettings(); search();
   });
   document.querySelectorAll(".tabs button").forEach((b) => b.addEventListener("click", () => switchTab(b.dataset.tab)));
-  $("#results").addEventListener("click", (e) => { const li = e.target.closest(".result"); if (li) showDetail(+li.dataset.i); });
+  $("#results").addEventListener("click", (e) => {
+    const star = e.target.closest(".star");
+    if (star) { e.stopPropagation(); toggleWatch(state.results[+star.dataset.star]); return; }
+    const li = e.target.closest(".result"); if (li) showDetail(+li.dataset.i);
+  });
+  $("#watched").addEventListener("click", (e) => {
+    const star = e.target.closest(".star");
+    if (star) { e.stopPropagation(); toggleWatch(state.watchRows[+star.dataset.star]).then(renderWatched); return; }
+    const li = e.target.closest(".result"); if (li && !state.watchRows[+li.dataset.i].gone) showSite(state.watchRows[+li.dataset.i]);
+  });
+  $("#detail-body").addEventListener("click", (e) => {
+    if (e.target.closest(".star") && state.detail) toggleWatch(state.detail).then(() => { if (!$("#tab-watched").hidden) renderWatched(); });
+  });
+  $("#places").addEventListener("click", (e) => {
+    const go = e.target.closest(".place-go"), del = e.target.closest(".place-del");
+    if (go) { const p = state.places[+go.dataset.place]; state.here = { lat: p.lat, lon: p.lon, label: p.name }; saveSettings(); renderPlaces(); search(); }
+    else if (del) { state.places.splice(+del.dataset.place, 1); writeLS(PLACES_KEY, state.places); renderPlaces(); }
+    else if (e.target.id === "place-save") savePlace();
+  });
   $("#results").addEventListener("keydown", (e) => { if (e.key === "Enter") { const li = e.target.closest(".result"); if (li) showDetail(+li.dataset.i); } });
 
   // profile dialog
@@ -436,7 +584,8 @@ async function init() {
   } catch (e) {
     return setStatus(`Couldn't load charger data (${e.message}).`);
   }
-  renderNetworks(); renderAbout();
+  renderNetworks(); renderAbout(); renderWatchCount(); renderPlaces();
+  setTimeout(prefetchPlaces, 4000);
   if (state.firstRun) openProfile();
   const pc = new URLSearchParams(location.search).get("pc"); // shareable link: ?pc=G5+8DU
   if (pc) { $("#postcode").value = pc; locatePostcode(pc); }

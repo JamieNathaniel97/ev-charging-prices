@@ -24,6 +24,7 @@
       <input id="postcode" type="text" inputmode="text" placeholder="or postcode, e.g. G5 8DU" aria-label="Postcode">
       <button type="submit" class="btn">Go</button>
     </form>
+    <div id="places" class="chips places" aria-label="Saved places" hidden></div>
     <p id="status" class="status" role="status"></p>
   </header>
 
@@ -57,6 +58,7 @@
   <nav class="tabs" role="tablist">
     <button role="tab" data-tab="list" aria-selected="true">List</button>
     <button role="tab" data-tab="map">Map</button>
+    <button role="tab" data-tab="watched" id="watch-tab">★ Watched</button>
     <button role="tab" data-tab="networks">Other networks</button>
     <button role="tab" data-tab="about">Data</button>
   </nav>
@@ -64,6 +66,7 @@
   <main>
     <section id="tab-list" class="tab"><ol id="results" class="results"></ol></section>
     <section id="tab-map" class="tab" hidden><div id="map"></div></section>
+    <section id="tab-watched" class="tab" hidden><div id="watched"></div></section>
     <section id="tab-networks" class="tab" hidden><div id="networks"></div></section>
     <section id="tab-about" class="tab" hidden><div id="about"></div></section>
   </main>

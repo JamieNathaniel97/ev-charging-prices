@@ -89,3 +89,17 @@ caption { text-align: left; font-weight: 600; padding: .5rem 0; }
 .row .spacer { flex: 1; }
 .estimate { background: var(--bg); border: 1px solid var(--line); border-radius: .6rem; padding: .6rem .7rem; margin: .5rem 0; }
 .estimate strong { font-size: 1.3rem; }
+
+/* watchlist, saved places, history */
+.result { position: relative; }
+.result .info { flex: 1; padding-right: 1.6rem; }
+.star { position: absolute; top: .35rem; right: .35rem; font-size: 1.25rem; line-height: 1; background: none; border: 0; color: var(--muted); cursor: pointer; padding: .25rem; }
+.star.on { color: #d97706; }
+.detail-head { display: flex; align-items: flex-start; justify-content: space-between; gap: .5rem; }
+.detail-head .star { position: static; }
+.places { margin: .45rem 0 0; }
+.chip.place { display: inline-flex; align-items: center; gap: .1rem; padding: 0 .2rem 0 .6rem; }
+.chip.place button { font: inherit; font-size: .85rem; background: none; border: 0; color: var(--fg); cursor: pointer; padding: .2rem .2rem; }
+.chip.place .place-del { color: var(--muted); font-size: .75rem; }
+.chip.place-add { font: inherit; font-size: .85rem; color: var(--accent) !important; border-style: dashed; }
+.history { font-size: .85rem; background: var(--bg); border-left: 3px solid var(--mid); padding: .35rem .6rem; margin: .5rem 0; }

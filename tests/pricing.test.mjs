@@ -86,3 +86,42 @@ test("built data: every priced connector resolves to a profile", () => {
   }
   assert.ok(checked > 1000, `only ${checked} priced connector groups`);
 });
+
+test("headline prices and site headline respect the car", async () => {
+  const { headlineP, siteHeadline } = await import("../pricing.js");
+  assert.equal(headlineP({ e: 45 }), 45);
+  assert.equal(headlineP({ e: [60, null, 40] }), 40);
+  assert.equal(headlineP({ e: null }), null);
+  const site = { c: [{ s: "CCS", kw: 50, t: "R" }, { s: "Type 2", kw: 7, t: "A" }] };
+  const t = { R: { e: 70 }, A: { e: 45 } };
+  assert.equal(siteHeadline(site, t, { ...DEFAULT_PROFILE }), 45);
+  assert.equal(siteHeadline(site, t, { ...DEFAULT_PROFILE, acKw: 0 }), 70);
+});
+
+test("tileKeys covers the radius", async () => {
+  const { tileKeys } = await import("../pricing.js");
+  assert.deepEqual(tileKeys(55.5, -4.5, 5), ["55_-5"]);
+  assert.deepEqual(tileKeys(55.99, -4.01, 5).sort(), ["55_-4", "55_-5", "56_-4", "56_-5"]);
+});
+
+test("latestChange finds site or tariff changes, newest first", async () => {
+  const { latestChange, fmtPrice } = await import("../pricing.js");
+  const hist = { changes: [
+    { d: "2026-12-01", t: "A", from: 40, to: 44 },
+    { d: "2026-12-05", s: "x:2", from: 44, to: 50 },
+    { d: "2026-12-07", t: "A", from: 44, to: [45, 60] },
+  ] };
+  assert.equal(latestChange(hist, { i: "x:1", c: [{ t: "A" }] }).d, "2026-12-07");
+  assert.equal(latestChange(hist, { i: "x:2", c: [{ t: "B" }] }).d, "2026-12-05");
+  assert.equal(latestChange(hist, { i: "x:3", c: [{ t: "B" }] }), null);
+  assert.equal(latestChange(null, { i: "x" }), null);
+  assert.equal(fmtPrice([45, 60.5]), "45p–60.5p");
+  assert.equal(fmtPrice(44), "44p");
+});
+
+test("reportUrl builds an encoded GitHub new-issue link", async () => {
+  const { reportUrl } = await import("../pricing.js");
+  const u = reportUrl("o/r", { id: "cps:1", name: "A & B", operator: "CPS", shown: "45p/kWh", date: "2026-12-09", source: "CPS" });
+  assert.ok(u.startsWith("https://github.com/o/r/issues/new?labels=wrong-price&title=Wrong%20price%3A%20A%20%26%20B&body="));
+  assert.ok(decodeURIComponent(u.split("body=")[1]).includes("`cps:1`"));
+});
