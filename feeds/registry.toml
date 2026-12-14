@@ -105,6 +105,9 @@ page_size = 0
 public_ok = true
 request_page = "https://www.equans.co.uk/drivers-geniepoint/open-data"
 notes = "Ignores limit; returns whole network (~1 MB locations, ~0.5 MB tariffs)."
+# Blocks GitHub Actions IPs (403) most nights, which failed the build and emailed the owner.
+# Frozen 2026-12-14: the app keeps serving the last good data. Set fetch = true once access is granted.
+fetch = false
 
 [[feed]]
 id = "monta"

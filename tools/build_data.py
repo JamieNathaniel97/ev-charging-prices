@@ -377,6 +377,11 @@ def main(argv: list[str]) -> int:
         if f.get("key_env") and not os.environ.get(f["key_env"]):
             print(f"skip {f['id']} (no key)")
             continue
+        if f.get("fetch", True) is False:  # frozen: serve the last good data, don't contact the server
+            print(f"skip {f['id']} (fetch = false; keeping last good data)")
+            if f["id"] in feed_meta:
+                feed_meta[f["id"]]["frozen"] = True
+            continue
         print(f"build {f['id']:<12}", end=" ", flush=True)
         try:
             res = build_feed(f)
