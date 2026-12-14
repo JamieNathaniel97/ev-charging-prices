@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-14T19:29:44+00:00",
+ "generated": "2026-12-14T20:04:40+00:00",
  "tile_deg": 1,
  "tiles": {
   "50_-1": 741,
@@ -70,8 +70,8 @@
    "id": "chargy",
    "name": "char.gy",
    "ok": true,
-   "updated": "2026-12-14T19:29:44+00:00",
-   "checked": "2026-12-14T19:29:44+00:00",
+   "updated": "2026-12-14T20:04:40+00:00",
+   "checked": "2026-12-14T20:04:40+00:00",
    "notes": null,
    "locations_fetched": 6256,
    "sites": 6255,
@@ -80,14 +80,14 @@
    "tariffs_skipped": 2,
    "p_kwh_min": 44.0,
    "p_kwh_max": 44.0,
-   "seconds": 785
+   "seconds": 779
   },
   {
    "id": "cps",
    "name": "ChargePlace Scotland",
    "ok": true,
-   "updated": "2026-12-14T19:29:44+00:00",
-   "checked": "2026-12-14T19:29:44+00:00",
+   "updated": "2026-12-14T20:04:40+00:00",
+   "checked": "2026-12-14T20:04:40+00:00",
    "notes": "Partial Scotland: four council areas moved to EZO (no feed).",
    "locations_fetched": 1477,
    "sites": 1343,
@@ -96,14 +96,14 @@
    "tariffs_skipped": 2,
    "p_kwh_min": 12.0,
    "p_kwh_max": 95.0,
-   "seconds": 13
+   "seconds": 12
   },
   {
    "id": "evolt",
    "name": "Evolt (SWARCO E.Connect)",
    "ok": true,
-   "updated": "2026-12-14T19:29:44+00:00",
-   "checked": "2026-12-14T19:29:44+00:00",
+   "updated": "2026-12-14T20:04:40+00:00",
+   "checked": "2026-12-14T20:04:40+00:00",
    "notes": null,
    "locations_fetched": 723,
    "sites": 659,
@@ -112,14 +112,14 @@
    "tariffs_skipped": 1,
    "p_kwh_min": 3.0,
    "p_kwh_max": 200.0,
-   "seconds": 13
+   "seconds": 7
   },
   {
    "id": "pogo",
    "name": "PoGo Charge",
    "ok": true,
-   "updated": "2026-12-14T19:29:44+00:00",
-   "checked": "2026-12-14T19:29:44+00:00",
+   "updated": "2026-12-14T20:04:40+00:00",
+   "checked": "2026-12-14T20:04:40+00:00",
    "notes": null,
    "locations_fetched": 163,
    "sites": 159,
@@ -134,8 +134,8 @@
    "id": "urbanfox",
    "name": "Urban Fox",
    "ok": true,
-   "updated": "2026-12-14T19:29:44+00:00",
-   "checked": "2026-12-14T19:29:44+00:00",
+   "updated": "2026-12-14T20:04:40+00:00",
+   "checked": "2026-12-14T20:04:40+00:00",
    "notes": null,
    "locations_fetched": 138,
    "sites": 138,
@@ -158,22 +158,23 @@
    "tariffs": 88,
    "p_kwh_min": 0.0,
    "p_kwh_max": 97.2,
-   "seconds": 7
+   "seconds": 7,
+   "frozen": true
   },
   {
    "id": "monta",
    "name": "Monta (platform)",
    "ok": true,
-   "updated": "2026-12-14T19:29:44+00:00",
-   "checked": "2026-12-14T19:29:44+00:00",
+   "updated": "2026-12-14T20:04:40+00:00",
+   "checked": "2026-12-14T20:04:40+00:00",
    "notes": "Platform hosting many small CPOs; overlaps other networks. Includes non-GB sites.",
-   "locations_fetched": 19225,
+   "locations_fetched": 19191,
    "sites": 2642,
    "sites_priced": 0,
    "tariffs": 0,
    "p_kwh_min": null,
    "p_kwh_max": null,
-   "seconds": 291
+   "seconds": 266
   }
  ],
  "total_sites": 11303,
