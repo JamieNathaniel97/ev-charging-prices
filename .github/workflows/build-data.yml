@@ -1,11 +1,13 @@
 name: Build charger data
 
 on:
-  schedule:
-    - cron: "17 3 * * *"   # daily 03:17 UTC
-  push:
-    branches: [main]
-    paths: ["tools/**", "feeds/**", "data/network_cards.json", ".github/workflows/build-data.yml"]
+  # Paused 2026-12-15 at the owner's request: no scheduled or on-push builds, manual runs only.
+  # To resume, put these back under "on:":
+  #   schedule:
+  #     - cron: "17 3 * * *"   # daily 03:17 UTC
+  #   push:
+  #     branches: [main]
+  #     paths: ["tools/**", "feeds/**", "data/network_cards.json", ".github/workflows/build-data.yml"]
   workflow_dispatch:
     inputs:
       feeds:
